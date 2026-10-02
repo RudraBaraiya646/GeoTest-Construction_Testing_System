@@ -116,6 +116,7 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\GeoTest\login.css" />
+    <Content Include="Content\GeoTest\machines.css" />
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
     <Content Include="Content\GeoTest\signup.css" />
@@ -124,6 +125,7 @@
     <Content Include="Global.asax" />
     <Content Include="Images\GeoTest - logo.png" />
     <Content Include="Pages\Application\Dashboard.aspx" />
+    <Content Include="Pages\Application\Machines.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\SignUp.aspx" />
     <Content Include="Pages\Authentication\OTPVerification.aspx" />
@@ -200,6 +202,13 @@
     </Compile>
     <Compile Include="Pages\Application\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Application\Machines.aspx.cs">
+      <DependentUpon>Machines.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Application\Machines.aspx.designer.cs">
+      <DependentUpon>Machines.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Authentication\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
