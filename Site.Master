@@ -45,13 +45,29 @@
 
             <!-- GEO TEST LOGO -->
 
-            <div class="sidebar-brand">
+<div class="geotest-brand">
 
-                <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
-                     alt="GeoTest Logo"
-                     class="sidebar-logo" />
+    <div class="geotest-logo-circle">
 
-            </div>
+        <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
+             alt="GeoTest"
+             class="geotest-logo-image" />
+
+    </div>
+
+    <div class="geotest-brand-text">
+
+        <div class="geotest-brand-name">
+            GeoTest
+        </div>
+
+        <div class="geotest-brand-subtitle">
+            Geo Consultancy Solutions
+        </div>
+
+    </div>
+
+</div>
 
 
             <!-- NAVIGATION -->

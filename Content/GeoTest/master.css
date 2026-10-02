@@ -1,6 +1,12 @@
-﻿/* =========================================
+﻿/* =========================================================
+   GEOTEST MASTER CSS
+   Sidebar + Header + Main Layout
+   ========================================================= */
+
+
+/* =========================================================
    RESET
-========================================= */
+   ========================================================= */
 
 * {
     margin: 0;
@@ -11,181 +17,269 @@
 html,
 body {
     width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
+    min-height: 100%;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #172033;
+    background: #f7f8fc;
+    color: #17233a;
 }
 
 
-/* =========================================
+/* =========================================================
    APPLICATION LAYOUT
-========================================= */
+   ========================================================= */
 
 .application-layout {
+    display: flex;
     width: 100%;
     min-height: 100vh;
-    display: flex;
-    background: #ffffff;
 }
 
 
-/* =========================================
+/* =========================================================
    SIDEBAR
-========================================= */
+   ========================================================= */
 
 .sidebar {
-    width: 300px;
-    min-height: 100vh;
     position: fixed;
-    left: 0;
     top: 0;
-    bottom: 0;
-    background: #102f55;
+    left: 0;
+    width: 206px;
+    height: 100vh;
+    background: #102f53;
     display: flex;
     flex-direction: column;
-    z-index: 100;
+    padding: 20px 6px;
+    z-index: 1000;
 }
 
 
-/* =========================================
-   SIDEBAR LOGO
-========================================= */
+/* =========================================================
+   GEOTEST BRAND
+   ========================================================= */
 
-.sidebar-brand {
-    height: 120px;
+.geotest-brand {
+    width: 100%;
     display: flex;
     align-items: center;
-    padding: 15px 25px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 10px;
+    margin-bottom: 38px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   LOGO CIRCLE
+   ========================================================= */
+
+.geotest-logo-circle {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+    border-radius: 50%;
+    background: #365b8a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
 }
 
-.sidebar-logo {
-    width: 190px;
-    max-width: 100%;
-    height: 75px;
+
+/* =========================================================
+   COMPASS IMAGE
+   ========================================================= */
+
+.geotest-logo-image {
+    width: 36px !important;
+    height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
     object-fit: contain;
-    object-position: left center;
     display: block;
 }
 
 
-/* =========================================
-   SIDEBAR NAVIGATION
-========================================= */
+/* =========================================================
+   BRAND TEXT
+   ========================================================= */
 
-.sidebar-navigation {
-    padding: 30px 18px;
+.geotest-brand-text {
+    margin-left: 13px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    justify-content: center;
+    min-width: 0;
 }
+
+
+/* =========================================================
+   GEOTEST NAME
+   ========================================================= */
+
+.geotest-brand-name {
+    color: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BRAND SUBTITLE
+   ========================================================= */
+
+.geotest-brand-subtitle {
+    color: #aebdd1 !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 14px;
+    margin-top: 2px;
+    white-space: normal;
+    max-width: 155px;
+}
+
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+   ========================================================= */
+
+.sidebar-navigation {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+/* =========================================================
+   NAVIGATION ITEM
+   ========================================================= */
 
 .nav-item {
     width: 100%;
-    height: 55px;
+    height: 42px;
     display: flex;
     align-items: center;
-    padding: 0 20px;
-    gap: 18px;
-    border-radius: 9px;
+    padding: 0 18px;
+    border-radius: 22px;
     color: #ffffff;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 500;
-    transition: background 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+
+    /* =========================================================
+   NAVIGATION ICON
+   ========================================================= */
+
     .nav-item i {
-        width: 22px;
-        text-align: center;
-        font-size: 20px;
+        width: 18px;
+        margin-right: 12px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
+
+
+    /* =========================================================
+   NAVIGATION HOVER
+   ========================================================= */
 
     .nav-item:hover {
-        background: rgba(255, 255, 255, 0.08);
+        background: #183b66;
+        color: #ffffff;
+        text-decoration: none;
     }
 
+
+    /* =========================================================
+   ACTIVE NAVIGATION ITEM
+   ========================================================= */
+
     .nav-item.active {
-        background: #092344;
+        background: #0b2647;
         color: #ffffff;
     }
 
 
-/* =========================================
-   LOGOUT
-========================================= */
+/* =========================================================
+   SIDEBAR BOTTOM
+   ========================================================= */
 
 .sidebar-bottom {
     margin-top: auto;
-    padding: 20px 18px 30px;
+    width: 100%;
 }
 
 
-/* =========================================
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.logout-item {
+    margin-top: 10px;
+}
+
+    .logout-item:hover {
+        background: #183b66;
+    }
+
+
+/* =========================================================
    MAIN AREA
-========================================= */
+   ========================================================= */
 
 .main-area {
-    width: calc(100% - 300px);
+    margin-left: 206px;
+    width: calc(100% - 206px);
     min-height: 100vh;
-    margin-left: 300px;
-    background: #ffffff;
+    background: #f7f8fc;
+    display: flex;
+    flex-direction: column;
 }
 
 
-/* =========================================
-   HEADER
-========================================= */
+/* =========================================================
+   APPLICATION HEADER
+   ========================================================= */
 
 .application-header {
     width: 100%;
-    height: 105px;
+    height: 81px;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7ed;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 45px;
-    background: #ffffff;
-    border-bottom: 1px solid #e6e9ee;
+    padding: 0 28px;
+    flex-shrink: 0;
 }
 
 
-/* =========================================
+/* =========================================================
    HEADER LEFT
-========================================= */
+   ========================================================= */
 
 .header-left {
     display: flex;
     align-items: center;
+    min-width: 0;
 }
 
 
-/* =========================================
-   PAGE TITLE
-========================================= */
-
-.page-title {
-    font-size: 25px;
-    font-weight: 600;
-    color: #172033;
-}
-
-.page-subtitle {
-    margin-top: 6px;
-    font-size: 13px;
-    color: #7c8493;
-}
-
-
-/* =========================================
+/* =========================================================
    HEADER RIGHT
-========================================= */
+   ========================================================= */
 
 .header-right {
     display: flex;
@@ -193,214 +287,208 @@ body {
     gap: 25px;
 }
 
+
+/* =========================================================
+   NOTIFICATION
+   ========================================================= */
+
 .notification-icon {
-    width: 42px;
-    height: 42px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #60718a;
+    cursor: pointer;
     border-radius: 50%;
-    background: #f2f5fa;
-    color: #33445e;
-    font-size: 18px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+    .notification-icon:hover {
+        background: #f1f3f7;
+        color: #263b58;
+    }
 
-/* =========================================
-   PROFILE
-========================================= */
+    .notification-icon i {
+        font-size: 17px;
+    }
+
+
+/* =========================================================
+   HEADER PROFILE
+   ========================================================= */
 
 .header-profile {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
+
+/* =========================================================
+   PROFILE AVATAR
+   ========================================================= */
+
 .profile-avatar {
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e2eaf7;
+    color: #28558a;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    background: #e7efff;
-    color: #4c6fa8;
-    font-size: 18px;
+    font-size: 13px;
+    font-weight: 600;
 }
+
+
+/* =========================================================
+   PROFILE DETAILS
+   ========================================================= */
 
 .profile-details {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
     .profile-details strong {
-        font-size: 14px;
-        color: #172033;
+        color: #202b3c;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 14px;
     }
 
     .profile-details span {
-        font-size: 11px;
-        color: #7c8493;
+        color: #8993a5;
+        font-size: 9px;
+        line-height: 12px;
     }
 
 
-/* =========================================
+/* =========================================================
    PAGE CONTENT
-========================================= */
+   ========================================================= */
 
 .page-content {
     width: 100%;
-    min-height: calc(100vh - 105px);
-    padding: 38px 45px 50px;
-    background: #ffffff;
+    flex: 1;
+    background: #f7f8fc;
+    overflow-x: hidden;
 }
 
 
-/* =========================================
-   DASHBOARD CARDS
-========================================= */
+/* =========================================================
+   GENERAL LINKS
+   ========================================================= */
 
-.dashboard-cards {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    margin-top: 30px;
-}
-
-.dashboard-card {
-    min-height: 155px;
-    padding: 22px;
-    background: #ffffff;
-    border: 1px solid #e5e9ef;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.04);
-}
-
-.dashboard-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.dashboard-card-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background: #edf4ff;
-    color: #18548c;
-    font-size: 21px;
-}
-
-.dashboard-card-label {
-    margin-top: 22px;
-    font-size: 13px;
-    color: #7b8493;
-}
-
-.dashboard-card-number {
-    margin-top: 5px;
-    font-size: 27px;
-    font-weight: 600;
-    color: #172033;
+a {
+    text-decoration: none;
 }
 
 
-/* =========================================
-   DASHBOARD SECTION
-========================================= */
-
-.dashboard-section {
-    margin-top: 25px;
-    padding: 25px;
-    background: #ffffff;
-    border: 1px solid #e5e9ef;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(20, 40, 70, 0.04);
-}
-
-.dashboard-section-title {
-    font-size: 19px;
-    font-weight: 600;
-    color: #172033;
-}
-
-.dashboard-section-text {
-    margin-top: 9px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #7b8493;
-}
-
-
-/* =========================================
+/* =========================================================
    RESPONSIVE
-========================================= */
+   ========================================================= */
 
 @media (max-width: 1100px) {
 
     .sidebar {
-        width: 240px;
+        width: 190px;
     }
 
     .main-area {
-        width: calc(100% - 240px);
-        margin-left: 240px;
+        margin-left: 190px;
+        width: calc(100% - 190px);
     }
 
-    .dashboard-cards {
-        grid-template-columns: repeat(2, 1fr);
+    .geotest-brand-subtitle {
+        font-size: 9px;
     }
 }
 
 
-@media (max-width: 700px) {
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
 
     .sidebar {
-        width: 75px;
+        width: 70px;
+        padding-left: 6px;
+        padding-right: 6px;
     }
 
-    .sidebar-brand {
+    .geotest-brand {
         justify-content: center;
-        padding: 15px 5px;
+        padding-left: 0;
     }
 
-    .sidebar-logo {
+    .geotest-logo-circle {
         width: 48px;
-        height: 55px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .geotest-logo-image {
+        width: 30px !important;
+        height: 30px !important;
+        max-width: 30px !important;
+        max-height: 30px !important;
+    }
+
+    .geotest-brand-text {
+        display: none;
     }
 
     .nav-item {
         justify-content: center;
-        padding: 0;
+        padding-left: 0;
+        padding-right: 0;
     }
 
         .nav-item span {
             display: none;
         }
 
-    .main-area {
-        width: calc(100% - 75px);
-        margin-left: 75px;
-    }
+        .nav-item i {
+            margin-right: 0;
+        }
 
-    .application-header {
-        padding: 0 20px;
+    .main-area {
+        margin-left: 70px;
+        width: calc(100% - 70px);
     }
 
     .profile-details {
         display: none;
     }
 
-    .page-content {
-        padding: 25px 20px;
+    .header-right {
+        gap: 5px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .application-header {
+        height: 65px;
+        padding: 0 15px;
     }
 
-    .dashboard-cards {
-        grid-template-columns: 1fr;
+    .header-profile {
+        display: none;
+    }
+
+    .notification-icon {
+        margin-left: auto;
     }
 }

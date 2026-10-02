@@ -1,0 +1,651 @@
+﻿/* =========================================================
+   MACHINES PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE CONTAINER
+   ========================================================= */
+
+.machines-page {
+    width: 100%;
+    padding: 28px 28px 40px;
+    background: #f7f8fc;
+    min-height: calc(100vh - 72px);
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.machines-header {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+
+/* LEFT SIDE */
+
+.machines-header-left h1 {
+    margin: 0;
+    color: #18243a;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+}
+
+.machines-header-left p {
+    margin: 5px 0 0;
+    color: #7b8494;
+    font-size: 11px;
+    line-height: 17px;
+}
+
+
+/* RIGHT SIDE */
+
+.machines-header-right {
+    display: flex;
+    align-items: center;
+}
+
+
+/* =========================================================
+   ADD MACHINE BUTTON
+   ========================================================= */
+
+.add-machine-btn {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 5px;
+    background: #2864e6;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+    .add-machine-btn:hover {
+        background: #1f55c9;
+    }
+
+    .add-machine-btn:active {
+        transform: translateY(1px);
+    }
+
+    .add-machine-btn i {
+        font-size: 11px;
+    }
+
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.machine-statistics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================================
+   STAT CARD
+   ========================================================= */
+
+.stat-card {
+    min-height: 64px;
+    background: #ffffff;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   STAT ICON
+   ========================================================= */
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 14px;
+}
+
+
+/* BLUE */
+
+.stat-icon-blue {
+    background: #e2e9ff;
+    color: #2864e6;
+}
+
+
+/* GREEN */
+
+.stat-icon-green {
+    background: #ddf5ea;
+    color: #0da46e;
+}
+
+
+/* ORANGE */
+
+.stat-icon-orange {
+    background: #fff0dc;
+    color: #ed951e;
+}
+
+
+/* RED */
+
+.stat-icon-red {
+    background: #ffe2e2;
+    color: #dc3b3b;
+}
+
+
+/* =========================================================
+   STAT CONTENT
+   ========================================================= */
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+}
+
+
+/* TITLE */
+
+.stat-title {
+    color: #515968;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 12px;
+}
+
+
+/* NUMBER */
+
+.stat-number {
+    color: #2864e6;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.stat-number-green {
+    color: #0da46e;
+}
+
+.stat-number-orange {
+    color: #ed951e;
+}
+
+.stat-number-red {
+    color: #dc3b3b;
+}
+
+
+/* =========================================================
+   FILTER BAR
+   ========================================================= */
+
+.machine-filters {
+    width: 100%;
+    min-height: 47px;
+    background: #ffffff;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.machine-search {
+    position: relative;
+    width: 215px;
+    flex-shrink: 0;
+}
+
+    .machine-search i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7d8797;
+        font-size: 11px;
+        pointer-events: none;
+    }
+
+.machine-search-input {
+    width: 100%;
+    height: 28px;
+    padding: 0 10px 0 28px;
+    border: 1px solid #d0d5df;
+    border-radius: 5px;
+    outline: none;
+    background: #ffffff;
+    color: #343b49;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+}
+
+    .machine-search-input::placeholder {
+        color: #9aa2af;
+    }
+
+    .machine-search-input:focus {
+        border-color: #2864e6;
+    }
+
+
+/* =========================================================
+   FILTER SELECT
+   ========================================================= */
+
+.machine-filter {
+    height: 28px;
+    min-width: 110px;
+    padding: 0 9px;
+    border: 1px solid #d0d5df;
+    border-radius: 5px;
+    outline: none;
+    background: #ffffff;
+    color: #424957;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+    .machine-filter:focus {
+        border-color: #2864e6;
+    }
+
+
+/* =========================================================
+   CLEAR FILTER BUTTON
+   ========================================================= */
+
+.clear-filters-btn {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 11px;
+    margin-left: auto;
+    border: 1px solid #d0d5df;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #596171;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+    .clear-filters-btn:hover {
+        background: #f5f6f9;
+    }
+
+    .clear-filters-btn i {
+        font-size: 10px;
+    }
+
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+
+.machines-table-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cfd4df;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.machines-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+    /* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+    .machines-table thead {
+        background: #f0f2fa;
+    }
+
+        .machines-table thead th {
+            height: 52px;
+            padding: 0 15px;
+            text-align: left;
+            vertical-align: middle;
+            color: #687286;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 12px;
+            border-bottom: 1px solid #cfd4df;
+        }
+
+
+    /* =========================================================
+   TABLE BODY
+   ========================================================= */
+
+    .machines-table tbody td {
+        height: 50px;
+        padding: 8px 15px;
+        vertical-align: middle;
+        color: #303746;
+        font-size: 9px;
+        line-height: 13px;
+        border-bottom: 1px solid #d9dde5;
+    }
+
+    .machines-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .machines-table tbody tr:hover {
+        background: #fafbfe;
+    }
+
+
+    /* =========================================================
+   COLUMN WIDTHS
+   ========================================================= */
+
+    .machines-table th:nth-child(1),
+    .machines-table td:nth-child(1) {
+        width: 10%;
+    }
+
+    .machines-table th:nth-child(2),
+    .machines-table td:nth-child(2) {
+        width: 18%;
+    }
+
+    .machines-table th:nth-child(3),
+    .machines-table td:nth-child(3) {
+        width: 15%;
+    }
+
+    .machines-table th:nth-child(4),
+    .machines-table td:nth-child(4) {
+        width: 15%;
+    }
+
+    .machines-table th:nth-child(5),
+    .machines-table td:nth-child(5) {
+        width: 15%;
+    }
+
+    .machines-table th:nth-child(6),
+    .machines-table td:nth-child(6) {
+        width: 12%;
+    }
+
+    .machines-table th:nth-child(7),
+    .machines-table td:nth-child(7) {
+        width: 15%;
+    }
+
+
+/* =========================================================
+   MACHINE ID
+   ========================================================= */
+
+.machine-id {
+    color: #185bd6;
+    font-weight: 600;
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   MACHINE NAME
+   ========================================================= */
+
+.machine-name {
+    color: #202633;
+    font-weight: 500;
+    line-height: 14px;
+}
+
+
+/* =========================================================
+   MACHINE TYPE
+   ========================================================= */
+
+.machine-type {
+    color: #555e6e;
+    line-height: 14px;
+}
+
+
+/* =========================================================
+   DATES
+   ========================================================= */
+
+.calibration-date,
+.due-date {
+    color: #343b48;
+    line-height: 14px;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    height: 19px;
+    padding: 0 9px;
+    border-radius: 10px;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+
+/* ACTIVE */
+
+.status-active {
+    background: #d9f4e8;
+    color: #0ca36c;
+}
+
+
+/* INACTIVE */
+
+.status-inactive {
+    background: #fff0dc;
+    color: #e9931d;
+}
+
+
+/* MAINTENANCE */
+
+.status-maintenance {
+    background: #ffe0e0;
+    color: #d93a3a;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.machine-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+/* =========================================================
+   ACTION BUTTON
+   ========================================================= */
+
+.action-btn {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #747d8d;
+    font-size: 10px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+    .action-btn:hover {
+        color: #2864e6;
+    }
+
+.delete-action:hover {
+    color: #dc3b3b;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .machine-statistics {
+        gap: 15px;
+    }
+
+    .machine-filters {
+        gap: 10px;
+    }
+
+    .machine-search {
+        width: 180px;
+    }
+
+    .machines-table {
+        min-width: 850px;
+    }
+
+    .machines-table-container {
+        overflow-x: auto;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .machine-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .machine-filters {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    .clear-filters-btn {
+        margin-left: 0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .machines-page {
+        padding: 20px 15px 30px;
+    }
+
+    .machines-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .machines-header-left h1 {
+        font-size: 21px;
+    }
+
+    .machine-statistics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .machine-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .machine-search {
+        width: 100%;
+    }
+
+    .machine-filter {
+        width: 100%;
+    }
+
+    .clear-filters-btn {
+        width: 100%;
+    }
+}
