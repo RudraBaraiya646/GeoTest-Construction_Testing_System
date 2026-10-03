@@ -31,10 +31,11 @@
     <div class="login-page">
 
 
-        <!-- LEFT SIDE -->
+        <!-- =====================================
+             LEFT SIDE
+        ====================================== -->
 
         <div class="login-left">
-
 
             <!-- BRAND -->
 
@@ -76,14 +77,14 @@
 
             </div>
 
-
         </div>
 
 
-        <!-- RIGHT SIDE -->
+        <!-- =====================================
+             RIGHT SIDE
+        ====================================== -->
 
         <div class="login-right">
-
 
             <!-- LOGIN CARD -->
 
@@ -121,9 +122,23 @@
 
                 <div class="form-group">
 
-                    <label>
-                        Password
-                    </label>
+                    <div class="password-label-row">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <!-- FORGOT PASSWORD -->
+
+                        <a href="ForgotPassword.aspx"
+                           class="forgot-password">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
 
                     <div class="password-box">
 
@@ -163,7 +178,8 @@
                     ID="btnLogin"
                     runat="server"
                     Text="Sign In"
-                    CssClass="login-button" />
+                    CssClass="login-button"
+                    PostBackUrl="../Application/Dashboard.aspx" />
 
 
                 <!-- SIGN UP -->
@@ -181,9 +197,7 @@
 
             </div>
 
-
         </div>
-
 
     </div>
 
