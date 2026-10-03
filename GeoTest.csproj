@@ -115,11 +115,14 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\GeoTest\forgot-password-otp.css" />
+    <Content Include="Content\GeoTest\forgot-password.css" />
     <Content Include="Content\GeoTest\landing.css" />
     <Content Include="Content\GeoTest\login.css" />
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
     <Content Include="Content\GeoTest\signup.css" />
+    <Content Include="Content\GeoTest\reset-password.css" />
     <Content Include="Content\Site.css" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
@@ -127,7 +130,10 @@
     <Content Include="Images\GeoTest - logo.png" />
     <Content Include="Images\testing-laboratory.png" />
     <Content Include="Pages\Application\Dashboard.aspx" />
+    <Content Include="Pages\Authentication\ForgotPassOtp.aspx" />
+    <Content Include="Pages\Authentication\ForgotPassword.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
+    <Content Include="Pages\Authentication\ResetPassword.aspx" />
     <Content Include="Pages\Authentication\SignUp.aspx" />
     <Content Include="Pages\Authentication\OTPVerification.aspx" />
     <Content Include="Pages\Guest\LandingPage.aspx" />
@@ -205,12 +211,33 @@
     <Compile Include="Pages\Application\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Authentication\ForgotPassOtp.aspx.cs">
+      <DependentUpon>ForgotPassOtp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Authentication\ForgotPassOtp.aspx.designer.cs">
+      <DependentUpon>ForgotPassOtp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Authentication\ForgotPassword.aspx.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Authentication\ForgotPassword.aspx.designer.cs">
+      <DependentUpon>ForgotPassword.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Authentication\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Authentication\Login.aspx.designer.cs">
       <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Authentication\ResetPassword.aspx.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Authentication\ResetPassword.aspx.designer.cs">
+      <DependentUpon>ResetPassword.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Authentication\SignUp.aspx.cs">
       <DependentUpon>SignUp.aspx</DependentUpon>

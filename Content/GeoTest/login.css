@@ -405,3 +405,34 @@ body {
         max-width: 420px;
     }
 }
+
+/* =========================================
+   PASSWORD LABEL + FORGOT PASSWORD
+========================================= */
+
+.password-label-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+
+    .password-label-row label {
+        margin: 0;
+    }
+
+
+.forgot-password {
+    color: #2453b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+    .forgot-password:hover {
+        color: #173f91;
+        text-decoration: underline;
+    }
