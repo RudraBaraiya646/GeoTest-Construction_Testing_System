@@ -122,6 +122,7 @@
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
     <Content Include="Content\GeoTest\signup.css" />
+    <Content Include="Content\GeoTest\add-inventory.css" />
     <Content Include="Content\Site.css" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
