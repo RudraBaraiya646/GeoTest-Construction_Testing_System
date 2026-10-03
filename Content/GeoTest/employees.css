@@ -1,0 +1,590 @@
+﻿/* =========================================================
+   EMPLOYEES PAGE
+========================================================= */
+
+.employees-page {
+    width: 100%;
+    background: #f7f8fc;
+    /* SAME MAIN CONTENT SPACING AS MACHINES PAGE */
+    padding: 35px 35px 40px 35px;
+}
+
+
+/* =========================================================
+   HEADER
+   This is displayed inside Site.Master header
+========================================================= */
+
+.employees-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .employees-page-header h1 {
+        margin: 0;
+        color: #18243a;
+        font-size: 28px;
+        line-height: 32px;
+        font-weight: 700;
+    }
+
+    .employees-page-header p {
+        margin: 0;
+        color: #7b8494;
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+
+/* =========================================================
+   TOP ROW
+========================================================= */
+
+.employees-top-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    /* SPACE BETWEEN HEADER AND BUTTON */
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   ADD EMPLOYEE BUTTON
+========================================================= */
+
+.add-employee-button {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2864e6;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .add-employee-button:hover {
+        background: #2864e6;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .add-employee-button i {
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.employee-statistics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   STAT CARD
+========================================================= */
+
+.employee-stat-card {
+    height: 82px;
+    background: #ffffff;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   STAT ICON
+========================================================= */
+
+.employee-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    font-size: 16px;
+}
+
+
+/* PURPLE */
+
+.employee-stat-icon-purple {
+    background: #e8e1ff;
+    color: #7655e8;
+}
+
+
+/* GREEN */
+
+.employee-stat-icon-green {
+    background: #ddf5ea;
+    color: #0da46e;
+}
+
+
+/* ORANGE */
+
+.employee-stat-icon-orange {
+    background: #fff0dc;
+    color: #ed951e;
+}
+
+
+/* RED */
+
+.employee-stat-icon-red {
+    background: #ffe2e2;
+    color: #dc3b3b;
+}
+
+
+/* =========================================================
+   STAT CONTENT
+========================================================= */
+
+.employee-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+/* TITLE */
+
+.employee-stat-title {
+    color: #515968;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 14px;
+}
+
+
+/* NUMBER */
+
+.employee-stat-number {
+    color: #2864e6;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 23px;
+}
+
+.employee-stat-number-green {
+    color: #0da46e;
+}
+
+.employee-stat-number-orange {
+    color: #ed951e;
+}
+
+.employee-stat-number-red {
+    color: #dc3b3b;
+}
+
+
+/* =========================================================
+   FILTER BAR
+========================================================= */
+
+.employee-filters {
+    width: 100%;
+    min-height: 62px;
+    background: #ffffff;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.employee-search {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+    .employee-search i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7d8797;
+        font-size: 15px;
+        pointer-events: none;
+    }
+
+.employee-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px 0 38px;
+    border: 1px solid #d0d5df;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #343b49;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+    .employee-search-input::placeholder {
+        color: #9aa2af;
+    }
+
+    .employee-search-input:focus {
+        border-color: #2864e6;
+    }
+
+
+/* =========================================================
+   FILTER DROPDOWNS
+========================================================= */
+
+.employee-filter {
+    width: 150px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d0d5df;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #424957;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .employee-filter:focus {
+        border-color: #2864e6;
+    }
+
+
+/* =========================================================
+   CLEAR FILTERS
+========================================================= */
+
+.clear-filters-button {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 15px;
+    border: 1px solid #d0d5df;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #596171;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+    .clear-filters-button:hover {
+        background: #f5f6f9;
+    }
+
+    .clear-filters-button i {
+        font-size: 12px;
+    }
+
+
+/* =========================================================
+   TABLE CONTAINER
+========================================================= */
+
+.employee-table-container {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cfd4df;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+
+    /* =========================================================
+   TABLE HEADER
+========================================================= */
+
+    .employee-table thead {
+        background: #f0f2fa;
+    }
+
+        .employee-table thead th {
+            height: 52px;
+            padding: 0 17px;
+            text-align: left;
+            vertical-align: middle;
+            color: #687286;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 12px;
+            border-bottom: 1px solid #cfd4df;
+        }
+
+
+    /* =========================================================
+   TABLE BODY
+========================================================= */
+
+    .employee-table tbody td {
+        height: 55px;
+        padding: 8px 17px;
+        vertical-align: middle;
+        color: #303746;
+        font-size: 11px;
+        line-height: 14px;
+        border-bottom: 1px solid #d9dde5;
+    }
+
+    .employee-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .employee-table tbody tr:hover {
+        background: #fafbfe;
+    }
+
+
+    /* =========================================================
+   COLUMN WIDTHS
+========================================================= */
+
+    .employee-table th:nth-child(1),
+    .employee-table td:nth-child(1) {
+        width: 13%;
+    }
+
+    .employee-table th:nth-child(2),
+    .employee-table td:nth-child(2) {
+        width: 17%;
+    }
+
+    .employee-table th:nth-child(3),
+    .employee-table td:nth-child(3) {
+        width: 17%;
+    }
+
+    .employee-table th:nth-child(4),
+    .employee-table td:nth-child(4) {
+        width: 14%;
+    }
+
+    .employee-table th:nth-child(5),
+    .employee-table td:nth-child(5) {
+        width: 17%;
+    }
+
+    .employee-table th:nth-child(6),
+    .employee-table td:nth-child(6) {
+        width: 12%;
+    }
+
+    .employee-table th:nth-child(7),
+    .employee-table td:nth-child(7) {
+        width: 10%;
+    }
+
+
+/* =========================================================
+   EMPLOYEE ID
+========================================================= */
+
+.employee-id {
+    color: #185bd6 !important;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.employee-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    height: 25px;
+    padding: 0 11px;
+    border-radius: 14px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+
+/* ACTIVE */
+
+.employee-status-active {
+    background: #d9f4e8;
+    color: #0ca36c;
+}
+
+
+/* INACTIVE */
+
+.employee-status-inactive {
+    background: #fff0dc;
+    color: #e9931d;
+}
+
+
+/* ON LEAVE */
+
+.employee-status-leave {
+    background: #fff0dc;
+    color: #e9931d;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.employee-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.employee-action-button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6f7b8d;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .employee-action-button:hover {
+        color: #2864e6;
+    }
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .employees-page {
+        padding: 30px 25px 35px 25px;
+    }
+
+    .employee-statistics {
+        gap: 15px;
+    }
+
+    .employee-filters {
+        gap: 10px;
+    }
+
+    .employee-filter {
+        width: 130px;
+    }
+
+    .employee-table-container {
+        overflow-x: auto;
+    }
+
+    .employee-table {
+        min-width: 900px;
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .employees-page {
+        padding: 25px 20px 30px 20px;
+    }
+
+    .employee-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .employee-filters {
+        flex-wrap: wrap;
+    }
+
+    .employee-search {
+        flex-basis: 100%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .employees-page {
+        padding: 20px 15px 30px 15px;
+    }
+
+    .employee-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .employee-search {
+        width: 100%;
+    }
+
+    .employee-filter {
+        width: 100%;
+    }
+
+    .clear-filters-button {
+        width: 100%;
+    }
+}
