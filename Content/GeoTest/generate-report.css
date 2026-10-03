@@ -1,0 +1,601 @@
+﻿/* =========================================================
+   GENERATE REPORT PAGE
+========================================================= */
+
+
+.generate-report-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 25px 35px;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+.generate-report-page {
+    width: calc(100% - 70px);
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: 8px;
+}
+/* =========================================================
+   HEADER
+========================================================= */
+
+.generate-report-page-header {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+    .generate-report-page-header h1 {
+        margin: 0 0 18px;
+        color: #18243a;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 700;
+    }
+
+
+/* =========================================================
+   STEP INDICATOR
+   =========================================================
+*/
+.report-steps {
+    width: 100%;
+    min-height: 58px;
+    margin: 0 auto 8px;
+    padding: 9px 20px 7px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e0e4ec;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+    .report-steps::before {
+        content: "";
+        position: absolute;
+        top: 17px;
+        left: 17%;
+        right: 17%;
+        height: 2px;
+        background: #d5d9e2;
+    }
+
+.report-step {
+    width: 33.33%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+    color: #737d8d;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 14px;
+    text-align: center;
+}
+
+.report-step-number {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #737d8d;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.report-step-text{
+    font-weight:600;
+}
+
+.report-step-active {
+    color: #2864e6;
+}
+
+    .report-step-active .report-step-number {
+        background: #2864e6;
+    }
+
+/* STEP 1: GREY LINE */
+
+.report-steps-one::before {
+    background: #d5d9e2;
+}
+
+/* STEP 2: BLUE LINE */
+
+
+.report-steps-two::before {
+    background: linear-gradient( to right, #2864e6 0%, #2864e6 50%, #d5d9e2 50%, #d5d9e2 100% );
+}
+
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+.report-form-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 20px 20px;
+    background: #ffffff;
+    border: 1px solid #e0e4ec;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FORM HEADING
+========================================================= */
+
+.report-form-heading {
+    margin-bottom: 18px;
+}
+
+    .report-form-heading h2 {
+        margin: 0 0 4px;
+        color: #283448;
+        font-size: 15px;
+        line-height: 19px;
+        font-weight: 600;
+    }
+
+    .report-form-heading p {
+        margin: 0;
+        color: #737d8d;
+        font-size: 11px;
+        line-height: 15px;
+        font-weight: 500;
+    }
+
+
+/* =========================================================
+   FORM LAYOUT
+========================================================= */
+
+.report-form {
+    width: 100%;
+}
+
+.report-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 13px;
+}
+
+.report-form-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.report-form-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.report-form-group label {
+    color: #303746;
+    font-size: 12px;
+    line-height: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT FIELDS
+========================================================= */
+
+.report-form-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #424b5b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+    .report-form-input::placeholder {
+        color: #929baa;
+        opacity: 1;
+    }
+
+    .report-form-input:focus {
+        border-color: #2864e6;
+    }
+
+
+/* =========================================================
+   FORM MESSAGE
+========================================================= */
+
+.report-form-message {
+    display: block;
+    margin-bottom: 10px;
+    color: #d93636;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
+}
+
+
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
+.report-validation-error {
+    display: block;
+    margin-top: 2px;
+    color: #dc3545;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 15px;
+}
+
+.report-form-input {
+    transition: border-color 0.2s ease;
+}
+
+    .report-form-input:focus {
+        border-color: #2864e6;
+        outline: none;
+    }
+
+.report-form-group input.input-validation-error {
+    border-color: #dc3545;
+}
+
+
+/* =========================================================
+   FORM ACTION BUTTONS
+========================================================= */
+
+.report-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.report-cancel-button,
+.report-next-button {
+    min-width: 85px;
+    height: 34px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-cancel-button {
+    background: #f3f5f9;
+    color: #424b5b;
+}
+
+    .report-cancel-button:hover {
+        background: #e9edf4;
+    }
+
+.report-next-button {
+    background: #2864e6;
+    color: #ffffff;
+}
+
+    .report-next-button:hover {
+        background: #2058d2;
+    }
+
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .generate-report-page,
+    .generate-report-page-header {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .report-form-container {
+        padding: 16px;
+    }
+
+    .report-form-row {
+        gap: 14px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .generate-report-page,
+    .generate-report-page-header {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+        .generate-report-page-header h1 {
+            margin-bottom: 15px;
+        }
+
+    .report-steps {
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .report-step {
+        font-size: 10px;
+    }
+
+    .report-form-container {
+        padding: 14px;
+    }
+
+    .report-form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .report-form-full {
+        grid-column: auto;
+    }
+
+    .report-form-input {
+        height: 36px;
+    }
+}
+
+
+
+/*3rd page css*/
+
+
+
+/* =========================================================
+   STEP 3 PROGRESS BAR
+========================================================= */
+.report-steps-three::before {
+    background: #2864e6;
+}
+
+
+/* =========================================================
+   DOWNLOAD REPORT HEADING
+========================================================= */
+
+.download-report-heading {
+    width: 100%;
+    min-height: 67px;
+    margin-top: 20px;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #dfe4ed;
+    box-sizing: border-box;
+    border-radius:8px;
+}
+
+    .download-report-heading h2 {
+        margin: 0;
+        color: #283448;
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   SUCCESS CARD CONTAINER
+========================================================= */
+
+.download-report-content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 15px 0;
+    box-sizing: border-box;
+}
+
+.download-success-card {
+    width: 100%;
+    max-width: 370px;
+    min-height: 273px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #dfe4ed;
+    border-radius: 9px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.download-success-icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #d1fae0;
+    color: #10b981;
+}
+
+    .download-success-icon i {
+        font-size: 32px;
+        line-height: 1;
+    }
+
+
+/* =========================================================
+   SUCCESS TEXT
+========================================================= */
+
+.download-success-card h2 {
+    margin: 0 0 7px;
+    color: #111827;
+    font-size: 19px;
+    line-height: 24px;
+    font-weight: 700;
+}
+
+.download-success-description,
+.download-success-instruction {
+    margin: 0;
+    color: #7b8495;
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 500;
+}
+
+.download-success-instruction {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   DOWNLOAD BUTTON
+========================================================= */
+
+.download-report-button {
+    width: 190px;
+    min-height: 36px;
+    padding: 0 12px;
+    margin:5px;
+    border: none;
+    border-radius: 8px;
+    background: #2864e6;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .download-report-button:hover {
+        background: #2058d2;
+    }
+
+
+/* =========================================================
+   BACK TO REPORTS BUTTON
+========================================================= */
+
+.back-to-reports-button {
+    min-width: 155px;
+    min-height: 34px;
+    margin-top: 13px;
+    padding: 0 14px;
+    border: 1px solid #d9dee8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #737d8d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .back-to-reports-button:hover {
+        background: #f5f7fb;
+    }
+
+
+/* =========================================================
+   DOWNLOAD MESSAGE
+========================================================= */
+
+.download-report-message {
+    display: block;
+    margin-top: 8px;
+    color: #737d8d;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
+}
+
+
+/* =========================================================
+   BOTTOM BACK BUTTON
+========================================================= */
+
+.download-page-actions {
+    width: 100%;
+    margin-top: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .download-report-heading {
+        min-height: 55px;
+        margin-top: 25px;
+        padding: 0 16px;
+    }
+
+    .download-report-content {
+        padding: 20px 0 0;
+    }
+
+    .download-success-card {
+        max-width: 100%;
+        padding: 22px 14px;
+    }
+
+        .download-success-card h2 {
+            font-size: 17px;
+        }
+
+    .download-page-actions {
+        margin-top: 25px;
+        padding: 0;
+    }
+}
