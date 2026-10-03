@@ -6,7 +6,11 @@ namespace GeoTest.Pages.Authentication
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+        }
 
+        protected void btnResendOTP_Click(object sender, EventArgs e)
+        {
+            // OTP resend functionality will be implemented later.
         }
     }
 }

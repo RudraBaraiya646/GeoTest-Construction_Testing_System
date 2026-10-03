@@ -16,358 +16,338 @@ body {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff !important;
+    background: #ffffff;
 }
 
 
 /* =========================================
-   MAIN OTP PAGE
+   MAIN PAGE
 ========================================= */
 
 .otp-page {
-    width: 100% !important;
-    min-height: 100vh !important;
-    display: flex !important;
-    flex-direction: row !important;
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
 }
 
 
-    /* =========================================
+/* =========================================
    LEFT SIDE
 ========================================= */
 
-    .otp-page .otp-left {
-        width: 50.8% !important;
-        min-height: 100vh !important;
-        flex: 0 0 50.8% !important;
-        background: #102f55 !important;
-        padding: 15vh 6.6% !important;
-        display: flex !important;
-        flex-direction: column !important;
-        color: #ffffff !important;
-    }
-
-
-    /* =========================================
-   BRAND
-========================================= */
-
-    .otp-page .brand {
-        display: flex !important;
-        align-items: center !important;
-        gap: 13px !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-
-    .otp-page .brand-icon {
-        width: 42px !important;
-        height: 55px !important;
-        object-fit: contain !important;
-        display: block !important;
-    }
-
-
-    .otp-page .brand-text {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 2px !important;
-    }
-
-
-    .otp-page .brand-name {
-        color: #ffffff !important;
-        font-size: 27px !important;
-        line-height: 28px !important;
-        font-weight: 700 !important;
-    }
-
-
-    .otp-page .brand-subtitle {
-        color: #9caec4 !important;
-        font-size: 12px !important;
-        line-height: 14px !important;
-        font-weight: 400 !important;
-    }
-
-
-    /* =========================================
-   LEFT CONTENT
-========================================= */
-
-    .otp-page .otp-left-content {
-        margin-top: 15vh !important;
-        padding: 0 !important;
-    }
-
-
-        .otp-page .otp-left-content h1 {
-            color: #ffffff !important;
-            font-size: 30px !important;
-            line-height: 1.28 !important;
-            font-weight: 700 !important;
-            margin: 0 !important;
-        }
-
-
-        .otp-page .otp-left-content p {
-            margin-top: 20px !important;
-            color: #aebed1 !important;
-            font-size: 12px !important;
-            line-height: 1.5 !important;
-            font-weight: 400 !important;
-        }
-
-
-    /* =========================================
-   RIGHT SIDE
-========================================= */
-
-    .otp-page .otp-right {
-        width: 49.2% !important;
-        min-height: 100vh !important;
-        flex: 1 !important;
-        background: #ffffff !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 5vh 4vw !important;
-    }
-
-
-    /* =========================================
-   OTP CARD
-========================================= */
-
-    .otp-page .otp-card {
-        width: min(86%, 470px) !important;
-        padding: 30px 32px 32px !important;
-        background: #f8f9fb !important;
-        border: 1px solid #dfe3e8 !important;
-        border-radius: 9px !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035) !important;
-        text-align: center !important;
-        margin: 0 !important;
-    }
-
-
-    /* =========================================
-   SHIELD ICON
-========================================= */
-
-    .otp-page .otp-icon {
-        width: 48px !important;
-        height: 48px !important;
-        margin: 0 auto 13px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        border-radius: 50% !important;
-        background: #eaf1ff !important;
-        color: #2453b8 !important;
-        font-size: 23px !important;
-    }
-
-
-    /* =========================================
-   MAIN HEADING
-========================================= */
-
-    .otp-page .otp-card h2 {
-        color: #172033 !important;
-        font-size: 21px !important;
-        line-height: 1.3 !important;
-        font-weight: 700 !important;
-        margin: 0 !important;
-    }
-
-
-    .otp-page .otp-description {
-        color: #7b8493 !important;
-        font-size: 11px !important;
-        line-height: 1.5 !important;
-        margin-top: 6px !important;
-        margin-bottom: 24px !important;
-    }
-
-
-    /* =========================================
-   VERIFICATION TEXT
-========================================= */
-
-    .otp-page .verification-title {
-        color: #172033 !important;
-        font-size: 16px !important;
-        line-height: 1.3 !important;
-        font-weight: 700 !important;
-        margin-bottom: 8px !important;
-    }
-
-
-    .otp-page .verification-description {
-        color: #7b8493 !important;
-        font-size: 10px !important;
-        line-height: 1.5 !important;
-        margin: 0 !important;
-    }
-
-
-    .otp-page .verification-instruction {
-        color: #7b8493 !important;
-        font-size: 10px !important;
-        line-height: 1.5 !important;
-        margin-top: 5px !important;
-        margin-bottom: 18px !important;
-    }
-
-
-    /* =========================================
-   OTP BOXES
-========================================= */
-
-    .otp-page .otp-inputs {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 9px !important;
-        margin-bottom: 17px !important;
-    }
-
-
-    .otp-page .otp-input {
-        width: 43px !important;
-        height: 45px !important;
-        padding: 0 !important;
-        border: 1px solid #d7dce3 !important;
-        border-radius: 6px !important;
-        background: #ffffff !important;
-        color: #172033 !important;
-        text-align: center !important;
-        font-family: Arial, Helvetica, sans-serif !important;
-        font-size: 18px !important;
-        font-weight: 600 !important;
-        outline: none !important;
-    }
-
-
-        .otp-page .otp-input:focus {
-            border-color: #2453b8 !important;
-            box-shadow: 0 0 0 2px rgba(36, 83, 184, 0.08) !important;
-        }
-
-
-    /* =========================================
-   RESEND
-========================================= */
-
-    .otp-page .resend-text {
-        color: #7b8493 !important;
-        font-size: 10px !important;
-        line-height: 1.4 !important;
-        margin-bottom: 18px !important;
-    }
-
-
-        .otp-page .resend-text a {
-            color: #2453b8 !important;
-            text-decoration: none !important;
-            font-weight: 600 !important;
-        }
-
-
-    /* =========================================
-   VERIFY BUTTON
-========================================= */
-
-    .otp-page .verify-button {
-        width: 100% !important;
-        height: 38px !important;
-        padding: 0 !important;
-        border: none !important;
-        border-radius: 5px !important;
-        background: #2453b8 !important;
-        color: #ffffff !important;
-        font-family: Arial, Helvetica, sans-serif !important;
-        font-size: 11px !important;
-        line-height: 38px !important;
-        font-weight: 600 !important;
-        cursor: pointer !important;
-    }
-
-
-    /* =========================================
-   BACK LINK
-========================================= */
-
-    .otp-page .back-link {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 5px !important;
-        margin-top: 18px !important;
-        color: #2453b8 !important;
-        text-decoration: none !important;
-        font-size: 10px !important;
-        line-height: 1.4 !important;
-        font-weight: 600 !important;
-    }
-
-
-        .otp-page .back-link i {
-            font-size: 10px !important;
-        }
+.otp-left {
+    width: 50.8%;
+    min-height: 100vh;
+    background: #102f55;
+    padding: 15vh 6.6%;
+    display: flex;
+    flex-direction: column;
+}
 
 
 /* =========================================
-   RESPONSIVE
+   BRAND
+========================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-name {
+    color: #ffffff;
+    font-size: 27px;
+    line-height: 28px;
+    font-weight: 700;
+}
+
+.brand-subtitle {
+    color: #9caec4;
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.otp-left-content {
+    margin-top: 15vh;
+}
+
+    .otp-left-content h1 {
+        color: #ffffff;
+        font-size: 30px;
+        line-height: 1.28;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .otp-left-content p {
+        margin-top: 20px;
+        color: #aebed1;
+        font-size: 12px;
+        line-height: 1.5;
+        font-weight: 400;
+    }
+
+
+/* =========================================
+   RIGHT SIDE
+========================================= */
+
+.otp-right {
+    width: 49.2%;
+    min-height: 100vh;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5vh 4vw;
+}
+
+
+/* =========================================
+   OTP CARD
+========================================= */
+
+.otp-card {
+    width: min(86%, 470px);
+    padding: 30px 32px 32px;
+    background: #f8f9fb;
+    border: 1px solid #dfe3e8;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+    text-align: center;
+}
+
+
+/* =========================================
+   SHIELD
+========================================= */
+
+.otp-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eaf1ff;
+    color: #2453b8;
+    font-size: 23px;
+}
+
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.otp-card h2 {
+    color: #172033;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0;
+}
+
+
+.otp-description {
+    color: #7b8493;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 6px;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   VERIFICATION TEXT
+========================================= */
+
+.verification-title {
+    color: #172033;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.verification-description {
+    color: #7b8493;
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.verification-instruction {
+    color: #7b8493;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   OTP BOXES
+========================================= */
+
+.otp-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+.otp-input {
+    width: 43px;
+    height: 45px;
+    padding: 0;
+    border: 1px solid #d7dce3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #172033;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    outline: none;
+}
+
+    .otp-input:focus {
+        border-color: #2453b8;
+        box-shadow: 0 0 0 2px rgba(36, 83, 184, 0.08);
+    }
+
+
+/* =========================================
+   RESEND
+========================================= */
+
+.resend-text {
+    color: #7b8493;
+    font-size: 10px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+    .resend-text a {
+        color: #2453b8;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+
+/* =========================================
+   VERIFY BUTTON
+========================================= */
+
+.verify-button {
+    width: 100%;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background: #2453b8;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 38px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 18px;
+    color: #2453b8;
+    text-decoration: none;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+    .back-link i {
+        font-size: 10px;
+    }
+
+
+/* =========================================
+   MOBILE
 ========================================= */
 
 @media (max-width: 700px) {
 
     .otp-page {
-        flex-direction: column !important;
+        flex-direction: column;
     }
 
-        .otp-page .otp-left {
-            width: 100% !important;
-            flex: none !important;
-            min-height: 330px !important;
-            padding: 40px 35px !important;
+    .otp-left {
+        width: 100%;
+        min-height: 330px;
+        padding: 40px 35px;
+    }
+
+    .otp-right {
+        width: 100%;
+        min-height: 600px;
+        padding: 35px 20px;
+    }
+
+    .otp-card {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .otp-left-content {
+        margin-top: 55px;
+    }
+
+        .otp-left-content h1 {
+            font-size: 22px;
         }
 
-        .otp-page .otp-right {
-            width: 100% !important;
-            min-height: 600px !important;
-            padding: 35px 20px !important;
+        .otp-left-content p {
+            font-size: 10px;
         }
 
-        .otp-page .otp-card {
-            width: 100% !important;
-            max-width: 420px !important;
-        }
+    .otp-inputs {
+        gap: 6px;
+    }
 
-        .otp-page .otp-left-content {
-            margin-top: 55px !important;
-        }
-
-            .otp-page .otp-left-content h1 {
-                font-size: 22px !important;
-            }
-
-            .otp-page .otp-left-content p {
-                font-size: 10px !important;
-            }
-
-        .otp-page .otp-inputs {
-            gap: 6px !important;
-        }
-
-        .otp-page .otp-input {
-            width: 40px !important;
-            height: 43px !important;
-        }
+    .otp-input {
+        width: 40px;
+        height: 43px;
+    }
 }

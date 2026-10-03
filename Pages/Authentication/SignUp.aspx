@@ -164,12 +164,12 @@
 
                 </div>
 
-
                 <asp:Button
                     ID="btnSignUp"
                     runat="server"
                     Text="Sign Up"
-                    CssClass="signup-button" />
+                    CssClass="signup-button"
+                    PostBackUrl="../Authentication/OTPVerification.aspx" />
 
 
                 <div class="login-link">
