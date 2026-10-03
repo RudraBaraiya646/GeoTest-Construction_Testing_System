@@ -1,0 +1,353 @@
+﻿
+/* Page */
+
+.item-details-page {
+    padding: 16px 15px 30px;
+    color: #111111;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* Back to Inventory */
+
+.back-inventory-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 14px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    color: #222222;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .back-inventory-btn:hover {
+        background-color: #f0f4fb;
+        color: #245bd7;
+        text-decoration: none;
+    }
+
+
+/* Heading */
+
+.details-heading {
+    margin: 0 0 30px 0;
+}
+
+    .details-heading h1 {
+        margin: 0 0 5px;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .details-heading p {
+        margin: 0;
+        color: #7b879c;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+/* Item Summary Card */
+
+.item-summary {
+    display: flex;
+    width:100%;
+    align-items: center;
+    min-height: 128px;
+    padding: 8px 18px;
+    background-color: #ffffff;
+    border: 1px solid #d9dee6;
+    border-radius: 7px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+
+/* Item Image */
+
+.details-item-image {
+    width: 117px;
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 46px;
+    border: 1px solid #d9dee6;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .details-item-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+
+/* Item Text */
+
+.details-item-information {
+    flex: 1;
+    min-width: 0;
+}
+
+    .details-item-information h2 {
+        margin: 0 0 7px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+.details-item-code,
+.details-item-unit {
+    margin: 0 0 4px;
+    color: #718096;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.details-stock-badge {
+    display: inline-block;
+    min-width: 80px;
+    margin-top: 9px;
+    padding: 5px 12px;
+    background-color: #d7f8e5;
+    border: 1px solid #bcebd0;
+    border-radius: 7px;
+    color: #20a66a;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+/* Current Stock */
+
+.current-stock-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 115px;
+    margin-left: 15px;
+}
+
+    .current-stock-summary strong {
+        font-size: 27px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .current-stock-summary span {
+        margin-top: 3px;
+        color: #374151;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+
+/* Information Table */
+
+.item-information-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 40px;
+    background-color: #ffffff;
+    border: 1px solid #d3d9e3;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Table Cells */
+
+.information-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 67px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e4e7ed;
+    box-sizing: border-box;
+}
+
+    .information-cell:nth-child(odd) {
+        border-right: 1px solid #e4e7ed;
+    }
+
+    .information-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+    }
+
+
+/* Round Information Icons */
+
+.information-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: #f0f2ff;
+    border: 1px solid #e4e7fa;
+    border-radius: 50%;
+    color: #606779;
+    font-size: 13px;
+}
+
+
+/* Information Text */
+
+.information-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.information-label {
+    color: #737b89;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.information-text strong {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Action Buttons */
+
+.details-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+
+    /* Shared Button Style */
+
+    .details-actions button {
+        min-width: 96px;
+        height: 31px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 12px;
+        border: 1px solid;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+        .details-actions button:focus {
+            outline: 2px solid #cbd5e1;
+            outline-offset: 2px;
+        }
+
+        .details-actions button i {
+            font-size: 12px;
+        }
+
+
+/* Stock In */
+
+.stock-in-btn {
+    background-color: #d8f8e5;
+    border-color: #62cf91 !important;
+    color: #218b50;
+}
+
+    .stock-in-btn:hover {
+        background-color: #b8efce;
+        color: #146c3b;
+        box-shadow: 0 2px 5px rgba(34, 139, 80, 0.15);
+    }
+
+
+/* Stock Out */
+
+.stock-out-btn {
+    background-color: #ffe1e1;
+    border-color: #ff7777 !important;
+    color: #d93838;
+}
+
+    .stock-out-btn:hover {
+        background-color: #ffcaca;
+        color: #b91c1c;
+        box-shadow: 0 2px 5px rgba(217, 56, 56, 0.15);
+    }
+
+
+/* Edit */
+
+.edit-item-btn {
+    background-color: #dce7ff;
+    border-color: #7ca3ff !important;
+    color: #2864e8;
+}
+
+    .edit-item-btn:hover {
+        background-color: #c6d8ff;
+        color: #1749b4;
+        box-shadow: 0 2px 5px rgba(40, 100, 232, 0.15);
+    }
+
+
+/* Responsive Layout */
+
+@media (max-width: 650px) {
+
+    .item-details-page {
+        padding: 12px;
+    }
+
+    .details-item-image {
+        width: 75px;
+        height: 90px;
+        margin-right: 15px;
+    }
+
+    .current-stock-summary {
+        min-width: 70px;
+        margin-left: 8px;
+    }
+
+        .current-stock-summary strong {
+            font-size: 22px;
+        }
+
+    .item-information-table {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .information-cell:nth-child(odd) {
+        border-right: none;
+    }
+
+    .information-cell:nth-last-child(2) {
+        border-bottom: 1px solid #e4e7ed;
+    }
+
+    .details-actions {
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+}

@@ -133,6 +133,7 @@
     <Content Include="Images\testing-laboratory.png" />
     <Content Include="Pages\Application\Dashboard.aspx" />
     <Content Include="Pages\Application\Inventory\AddInventory.aspx" />
+    <Content Include="Content\GeoTest\inventory-details.css" />
     <Content Include="Pages\Application\Inventory\Inventory.aspx" />
     <Content Include="Pages\Application\Inventory\InventoryDetails.aspx" />
     <Content Include="Pages\Application\Machines.aspx" />
