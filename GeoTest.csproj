@@ -126,6 +126,7 @@
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
     <Content Include="Content\GeoTest\signup.css" />
+    <Content Include="Content\GeoTest\add-inventory.css" />
     <Content Include="Content\GeoTest\reset-password.css" />
     <Content Include="Content\Site.css" />
     <Content Include="favicon.ico" />
@@ -140,6 +141,7 @@
     <Content Include="Pages\Application\Employees\AddEmployee.aspx" />
     <Content Include="Pages\Application\Employees\Employees.aspx" />
     <Content Include="Pages\Application\Inventory\AddInventory.aspx" />
+    <Content Include="Content\GeoTest\inventory-details.css" />
     <Content Include="Pages\Application\Inventory\Inventory.aspx" />
     <Content Include="Pages\Application\Inventory\InventoryDetails.aspx" />
     <Content Include="Pages\Application\Machines.aspx" />
