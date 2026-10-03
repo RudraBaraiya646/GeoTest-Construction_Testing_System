@@ -125,6 +125,7 @@
     <Content Include="Content\GeoTest\machines.css" />
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
+    <Content Include="Content\GeoTest\reports.css" />
     <Content Include="Content\GeoTest\signup.css" />
     <Content Include="Content\GeoTest\add-inventory.css" />
     <Content Include="Content\GeoTest\reset-password.css" />
@@ -145,6 +146,7 @@
     <Content Include="Pages\Application\Inventory\Inventory.aspx" />
     <Content Include="Pages\Application\Inventory\InventoryDetails.aspx" />
     <Content Include="Pages\Application\Machines.aspx" />
+    <Content Include="Pages\Application\Reports\Reports.aspx" />
     <Content Include="Pages\Authentication\ForgotPassOtp.aspx" />
     <Content Include="Pages\Authentication\ForgotPassword.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
@@ -267,6 +269,13 @@
     </Compile>
     <Compile Include="Pages\Application\Machines.aspx.designer.cs">
       <DependentUpon>Machines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Application\Reports\Reports.aspx.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Application\Reports\Reports.aspx.designer.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Authentication\ForgotPassOtp.aspx.cs">
       <DependentUpon>ForgotPassOtp.aspx</DependentUpon>
