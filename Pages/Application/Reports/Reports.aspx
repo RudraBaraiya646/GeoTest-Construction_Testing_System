@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="Reports"
+﻿<%@ Page Title="Reports"
     Language="C#"
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
@@ -118,10 +117,12 @@
 
                 <h2>Reports List</h2>
 
-                <button type="button" class="generate-report-button">
-                    <i class="bi bi-plus"></i>
-                    Generate Report
-                </button>
+                <asp:Button
+                    ID="btnGenerateReport"
+                    runat="server"
+                    Text="Generate Report"
+                    CssClass="generate-report-button"
+                    PostBackUrl="~/Pages/Application/Reports/GenerateReport.aspx" />
 
             </div>
 
