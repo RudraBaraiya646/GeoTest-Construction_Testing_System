@@ -5,7 +5,6 @@
     CodeBehind="AddEmployee.aspx.cs"
     Inherits="GeoTest.Pages.Application.Employees.AddEmployee" %>
 
-
 <asp:Content
     ID="HeadContent"
     ContentPlaceHolderID="HeadContent"
@@ -24,11 +23,7 @@
     runat="server">
 
     <div class="add-employee-header">
-
-        <h1>
-            Add Employee
-        </h1>
-
+        <h1>Add Employee</h1>
     </div>
 
 </asp:Content>
@@ -41,19 +36,13 @@
 
     <div class="add-employee-page">
 
-
         <div class="employee-form-card">
 
-
-            <!-- =========================================
-                 FORM CARD HEADER
-            ========================================== -->
+            <!-- FORM HEADER -->
 
             <div class="employee-form-header">
 
-                <h2>
-                    Employee Information
-                </h2>
+                <h2>Employee Information</h2>
 
                 <p>
                     Enter the details of the employee to add in the system.
@@ -62,9 +51,28 @@
             </div>
 
 
-            <!-- =========================================
-                 FORM
-            ========================================== -->
+            <!-- VALIDATION SUMMARY -->
+
+        <asp:ValidationSummary
+            ID="vsAddEmployee"
+            runat="server"
+            ValidationGroup="AddEmployee"
+            CssClass="employee-validation-summary"
+            HeaderText="Please correct the following:"
+            DisplayMode="BulletList"
+            ShowSummary="false"
+            ShowMessageBox="false" />
+
+
+            <!-- FORM MESSAGE -->
+
+            <asp:Label
+                ID="lblFormMessage"
+                runat="server"
+                CssClass="employee-form-message" />
+
+
+            <!-- FORM BODY -->
 
             <div class="employee-form-body">
 
@@ -73,12 +81,11 @@
 
                 <div class="form-row">
 
-
                     <!-- FULL NAME -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtFullName">
                             Full Name<span>*</span>
                         </label>
 
@@ -86,8 +93,19 @@
                             ID="txtFullName"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="100"
                             placeholder="e.g. Rudra Baraiya">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valFullName"
+                            runat="server"
+                            ControlToValidate="txtFullName"
+                            ErrorMessage="Please enter the full name."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
                     </div>
 
@@ -96,7 +114,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtEmployeeId">
                             Employee ID<span>*</span>
                         </label>
 
@@ -104,8 +122,19 @@
                             ID="txtEmployeeId"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="20"
                             placeholder="e.g. EMP-001">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valEmployeeId"
+                            runat="server"
+                            ControlToValidate="txtEmployeeId"
+                            ErrorMessage="Please enter the employee ID."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
                     </div>
 
@@ -114,7 +143,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlDesignation">
                             Designation<span>*</span>
                         </label>
 
@@ -150,8 +179,18 @@
 
                         </asp:DropDownList>
 
-                    </div>
+                        <asp:RequiredFieldValidator
+                            ID="valDesignation"
+                            runat="server"
+                            ControlToValidate="ddlDesignation"
+                            InitialValue=""
+                            ErrorMessage="Please select a designation."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
+                    </div>
 
                 </div>
 
@@ -160,12 +199,11 @@
 
                 <div class="form-row">
 
-
                     <!-- DEPARTMENT -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlDepartment">
                             Department<span>*</span>
                         </label>
 
@@ -201,6 +239,17 @@
 
                         </asp:DropDownList>
 
+                        <asp:RequiredFieldValidator
+                            ID="valDepartment"
+                            runat="server"
+                            ControlToValidate="ddlDepartment"
+                            InitialValue=""
+                            ErrorMessage="Please select a department."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
                     </div>
 
 
@@ -208,7 +257,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtDateOfJoining">
                             Date of Joining<span>*</span>
                         </label>
 
@@ -219,6 +268,27 @@
                             TextMode="Date">
                         </asp:TextBox>
 
+                        <asp:RequiredFieldValidator
+                            ID="valDateOfJoining"
+                            runat="server"
+                            ControlToValidate="txtDateOfJoining"
+                            ErrorMessage="Please select the date of joining."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:CustomValidator
+                            ID="valDateOfJoiningFuture"
+                            runat="server"
+                            ControlToValidate="txtDateOfJoining"
+                            ErrorMessage="Date of joining cannot be in the future."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee"
+                            OnServerValidate="valDateOfJoiningFuture_ServerValidate">
+                        </asp:CustomValidator>
+
                     </div>
 
 
@@ -226,7 +296,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlEmploymentType">
                             Employment Type<span>*</span>
                         </label>
 
@@ -259,7 +329,6 @@
 
                     </div>
 
-
                 </div>
 
 
@@ -267,12 +336,11 @@
 
                 <div class="form-row">
 
-
                     <!-- EMAIL -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtEmail">
                             Email Address<span>*</span>
                         </label>
 
@@ -281,8 +349,30 @@
                             runat="server"
                             CssClass="form-input"
                             TextMode="Email"
+                            MaxLength="100"
                             placeholder="rudra@gmail.com">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valEmail"
+                            runat="server"
+                            ControlToValidate="txtEmail"
+                            ErrorMessage="Please enter the email address."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:RegularExpressionValidator
+                            ID="valEmailFormat"
+                            runat="server"
+                            ControlToValidate="txtEmail"
+                            ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                            ErrorMessage="Please enter a valid email address."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RegularExpressionValidator>
 
                     </div>
 
@@ -291,7 +381,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtPhone">
                             Phone Number<span>*</span>
                         </label>
 
@@ -299,8 +389,30 @@
                             ID="txtPhone"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="15"
                             placeholder="+91 XXXXXXXXXX">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valPhone"
+                            runat="server"
+                            ControlToValidate="txtPhone"
+                            ErrorMessage="Please enter the phone number."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:RegularExpressionValidator
+                            ID="valPhoneFormat"
+                            runat="server"
+                            ControlToValidate="txtPhone"
+                            ValidationExpression="^\+?[0-9\s-]{10,15}$"
+                            ErrorMessage="Enter a valid phone number."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RegularExpressionValidator>
 
                     </div>
 
@@ -309,7 +421,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtAlternativePhone">
                             Alternative Phone
                         </label>
 
@@ -317,11 +429,22 @@
                             ID="txtAlternativePhone"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="15"
                             placeholder="Optional">
                         </asp:TextBox>
 
-                    </div>
+                        <asp:RegularExpressionValidator
+                            ID="valAlternativePhoneFormat"
+                            runat="server"
+                            ControlToValidate="txtAlternativePhone"
+                            ValidationExpression="^\+?[0-9\s-]{10,15}$"
+                            ErrorMessage="Enter a valid alternative phone number."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RegularExpressionValidator>
 
+                    </div>
 
                 </div>
 
@@ -330,12 +453,11 @@
 
                 <div class="form-row">
 
-
                     <!-- DATE OF BIRTH -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtDateOfBirth">
                             Date of Birth
                         </label>
 
@@ -346,6 +468,17 @@
                             TextMode="Date">
                         </asp:TextBox>
 
+                        <asp:CustomValidator
+                            ID="valDateOfBirth"
+                            runat="server"
+                            ControlToValidate="txtDateOfBirth"
+                            ErrorMessage="Date of birth cannot be in the future."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee"
+                            OnServerValidate="valDateOfBirth_ServerValidate">
+                        </asp:CustomValidator>
+
                     </div>
 
 
@@ -353,7 +486,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlGender">
                             Gender
                         </label>
 
@@ -391,7 +524,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlBloodGroup">
                             Blood Group
                         </label>
 
@@ -405,50 +538,18 @@
                                 Value="">
                             </asp:ListItem>
 
-                            <asp:ListItem
-                                Text="A+"
-                                Value="A+">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="A-"
-                                Value="A-">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="B+"
-                                Value="B+">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="B-"
-                                Value="B-">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="AB+"
-                                Value="AB+">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="AB-"
-                                Value="AB-">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="O+"
-                                Value="O+">
-                            </asp:ListItem>
-
-                            <asp:ListItem
-                                Text="O-"
-                                Value="O-">
-                            </asp:ListItem>
+                            <asp:ListItem Text="A+" Value="A+" />
+                            <asp:ListItem Text="A-" Value="A-" />
+                            <asp:ListItem Text="B+" Value="B+" />
+                            <asp:ListItem Text="B-" Value="B-" />
+                            <asp:ListItem Text="AB+" Value="AB+" />
+                            <asp:ListItem Text="AB-" Value="AB-" />
+                            <asp:ListItem Text="O+" Value="O+" />
+                            <asp:ListItem Text="O-" Value="O-" />
 
                         </asp:DropDownList>
 
                     </div>
-
 
                 </div>
 
@@ -457,12 +558,11 @@
 
                 <div class="form-row">
 
-
                     <!-- ADDRESS -->
 
                     <div class="form-group form-group-full">
 
-                        <label>
+                        <label for="txtAddress">
                             Address<span>*</span>
                         </label>
 
@@ -470,11 +570,21 @@
                             ID="txtAddress"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="250"
                             placeholder="Complete residential address">
                         </asp:TextBox>
 
-                    </div>
+                        <asp:RequiredFieldValidator
+                            ID="valAddress"
+                            runat="server"
+                            ControlToValidate="txtAddress"
+                            ErrorMessage="Please enter the address."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
+                    </div>
 
                 </div>
 
@@ -483,12 +593,11 @@
 
                 <div class="form-row">
 
-
                     <!-- QUALIFICATION -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtQualification">
                             Qualification<span>*</span>
                         </label>
 
@@ -496,8 +605,19 @@
                             ID="txtQualification"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="100"
                             placeholder="e.g. M.Sc. Geology">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valQualification"
+                            runat="server"
+                            ControlToValidate="txtQualification"
+                            ErrorMessage="Please enter the qualification."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
                     </div>
 
@@ -506,7 +626,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtExperience">
                             Experience (Years)<span>*</span>
                         </label>
 
@@ -515,8 +635,34 @@
                             runat="server"
                             CssClass="form-input"
                             TextMode="Number"
+                            min="0"
+                            step="1"
+                            MaxLength="3"
                             placeholder="0">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valExperience"
+                            runat="server"
+                            ControlToValidate="txtExperience"
+                            ErrorMessage="Please enter the experience."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:RangeValidator
+                            ID="valExperienceRange"
+                            runat="server"
+                            ControlToValidate="txtExperience"
+                            MinimumValue="0"
+                            MaximumValue="100"
+                            Type="Integer"
+                            ErrorMessage="Experience must be between 0 and 100 years."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RangeValidator>
 
                     </div>
 
@@ -525,7 +671,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtSalary">
                             Salary (₹)<span>*</span>
                         </label>
 
@@ -534,11 +680,36 @@
                             runat="server"
                             CssClass="form-input"
                             TextMode="Number"
+                            min="0"
+                            step="1"
+                            MaxLength="10"
                             placeholder="Annual compensation">
                         </asp:TextBox>
 
-                    </div>
+                        <asp:RequiredFieldValidator
+                            ID="valSalary"
+                            runat="server"
+                            ControlToValidate="txtSalary"
+                            ErrorMessage="Please enter the salary."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
+                        <asp:RangeValidator
+                            ID="valSalaryRange"
+                            runat="server"
+                            ControlToValidate="txtSalary"
+                            MinimumValue="0"
+                            MaximumValue="100000000"
+                            Type="Double"
+                            ErrorMessage="Salary must be between ₹0 and ₹100000000."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RangeValidator>
+
+                    </div>
 
                 </div>
 
@@ -547,12 +718,11 @@
 
                 <div class="form-row">
 
-
                     <!-- REPORTING MANAGER -->
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlReportingManager">
                             Reporting Manager<span>*</span>
                         </label>
 
@@ -583,6 +753,17 @@
 
                         </asp:DropDownList>
 
+                        <asp:RequiredFieldValidator
+                            ID="valReportingManager"
+                            runat="server"
+                            ControlToValidate="ddlReportingManager"
+                            InitialValue=""
+                            ErrorMessage="Please select a reporting manager."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
+
                     </div>
 
 
@@ -590,7 +771,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="txtWorkLocation">
                             Work Location<span>*</span>
                         </label>
 
@@ -598,8 +779,19 @@
                             ID="txtWorkLocation"
                             runat="server"
                             CssClass="form-input"
+                            MaxLength="100"
                             placeholder="Rajkot">
                         </asp:TextBox>
+
+                        <asp:RequiredFieldValidator
+                            ID="valWorkLocation"
+                            runat="server"
+                            ControlToValidate="txtWorkLocation"
+                            ErrorMessage="Please enter the work location."
+                            CssClass="form-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddEmployee">
+                        </asp:RequiredFieldValidator>
 
                     </div>
 
@@ -608,7 +800,7 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label for="ddlStatus">
                             Status<span>*</span>
                         </label>
 
@@ -636,35 +828,24 @@
 
                     </div>
 
-
                 </div>
 
 
             </div>
 
 
-            <!-- =========================================
-                 FOOTER BUTTONS
-            ========================================== -->
+            <!-- FORM FOOTER -->
 
             <div class="employee-form-footer">
 
-
-                <a href="Employees.aspx"
-                   class="back-button">
-
-                    Back
-
-                </a>
+                
 
 
                 <div class="employee-footer-actions">
 
                     <a href="Employees.aspx"
                        class="cancel-button">
-
                         Cancel
-
                     </a>
 
 
@@ -673,16 +854,15 @@
                         runat="server"
                         Text="Save Employee"
                         CssClass="save-employee-button"
-                        postbackurl="Employees.aspx"/>
+                        CausesValidation="true"
+                        ValidationGroup="AddEmployee"
+                        OnClick="btnSaveEmployee_Click" />
 
                 </div>
 
-
             </div>
 
-
         </div>
-
 
     </div>
 

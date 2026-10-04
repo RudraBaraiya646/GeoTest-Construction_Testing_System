@@ -1,0 +1,511 @@
+﻿/* =========================================================
+   ADD MACHINE PAGE
+   ========================================================= */
+
+.add-machine-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 20px 30px;
+}
+
+
+/* =========================================================
+   MAIN FORM CARD
+   ========================================================= */
+
+.machine-form-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d5deeb;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.machine-form-header {
+    padding: 17px 16px 14px;
+    border-bottom: 1px solid #dfe5ee;
+}
+
+    .machine-form-header h2 {
+        margin: 0 0 5px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #17233c;
+    }
+
+    .machine-form-header p {
+        margin: 0;
+        font-size: 12px;
+        color: #52627a;
+    }
+
+
+/* =========================================================
+   FORM BODY
+   ========================================================= */
+
+.machine-form-body {
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FORM ROW
+   ========================================================= */
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    min-width: 0;
+}
+
+.form-group-wide {
+    grid-column: span 2;
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+.form-group > label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #17233c;
+}
+
+
+/* =========================================================
+   NORMAL INPUTS + SELECT
+   ========================================================= */
+
+.form-group input:not(.machine-image-input):not(.machine-file-upload),
+.form-group select {
+    width: 100%;
+    height: 33px;
+    padding: 0 9px;
+    box-sizing: border-box;
+    border: 1px solid #ccd7e7;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 11px;
+    color: #26344b;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+
+    /* =========================================================
+   PLACEHOLDER
+   ========================================================= */
+
+    .form-group input:not(.machine-image-input):not(.machine-file-upload)::placeholder {
+        color: #8291a8;
+    }
+
+
+/* =========================================================
+   SELECT
+   ========================================================= */
+
+.form-group select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+
+    /* =========================================================
+   INPUT FOCUS
+   ========================================================= */
+
+    .form-group input:not(.machine-image-input):not(.machine-file-upload):focus,
+    .form-group select:focus {
+        border-color: #2864e8;
+        box-shadow: 0 0 0 2px rgba(40, 100, 232, 0.08);
+    }
+
+
+/* =========================================================
+   ASP.NET VALIDATION MESSAGES
+   ========================================================= */
+
+.validation-error {
+    color: #ff0000;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+    margin-top: 3px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   VALIDATION SUMMARY
+   ========================================================= */
+
+.validation-summary {
+    margin: 0 0 14px 0;
+    padding: 9px 12px;
+    border: 1px solid #f2bcbc;
+    border-radius: 5px;
+    background: #fff5f5;
+    color: #d40000;
+    font-size: 10px;
+    line-height: 15px;
+}
+
+
+/* =========================================================
+   IMAGE UPLOAD GROUP
+   ========================================================= */
+
+.image-upload-group {
+    width: 100%;
+    margin-top: 2px;
+}
+
+    .image-upload-group > label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #17233c;
+    }
+
+
+/* =========================================================
+   HIDE ASP.NET NATIVE FILE INPUT
+   ========================================================= */
+
+/*
+   IMPORTANT:
+   Your ASPX uses:
+
+   CssClass="machine-file-upload"
+
+   So THIS class must be hidden.
+*/
+
+.machine-file-upload,
+.machine-image-input {
+    display: none !important;
+}
+
+
+/* =========================================================
+   IMAGE UPLOAD BOX
+   ========================================================= */
+
+.image-upload-box {
+    width: 100%;
+    height: 112px;
+    box-sizing: border-box;
+    border: 1px solid #adc4fa;
+    border-radius: 6px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    margin: 0;
+    position: relative;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+
+    /* =========================================================
+   IMAGE UPLOAD HOVER
+   ========================================================= */
+
+    .image-upload-box:hover {
+        border-color: #2864e8;
+        background: #e9efff;
+    }
+
+
+/* =========================================================
+   UPLOAD CONTENT
+   ========================================================= */
+
+/*
+   This is the important part.
+
+   The entire upload content is forced
+   to the CENTER of the upload box.
+*/
+
+.upload-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   UPLOAD ICON
+   ========================================================= */
+
+.upload-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 6px auto;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2864e8;
+    font-size: 12px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   UPLOAD ICON - FORCE CENTER
+   ========================================================= */
+
+.upload-content .upload-icon {
+    align-self: center;
+}
+
+
+/* =========================================================
+   UPLOAD TITLE
+   ========================================================= */
+
+.upload-title {
+    display: block;
+    width: 100%;
+    margin: 0 0 3px 0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    color: #2864e8;
+    text-align: center;
+}
+
+
+/* =========================================================
+   UPLOAD DESCRIPTION
+   ========================================================= */
+
+.upload-description {
+    display: block;
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 13px;
+    color: #94a4bc;
+    text-align: center;
+}
+
+
+/* =========================================================
+   CARD FOOTER
+   ========================================================= */
+
+.machine-form-footer {
+    min-height: 52px;
+    padding: 9px 16px;
+    box-sizing: border-box;
+    border-top: 1px solid #dfe5ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   FOOTER ACTIONS
+   ========================================================= */
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =========================================================
+   BUTTON BASE
+   ========================================================= */
+
+.btn-secondary,
+.btn-primary {
+    height: 35px;
+    padding: 0 12px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.btn-secondary {
+    background: #ffffff;
+    border: 1px solid #d3ddea;
+    margin-left:1070px;
+    color: #34435b;
+}
+
+    .btn-secondary:hover {
+        background: #f6f8fc;
+        border-color: #c5cfdd;
+        color: #17233c;
+    }
+
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.btn-primary {
+    border: 1px solid #2864e8;
+    background: #2864e8;
+    color: #ffffff;
+}
+
+    .btn-primary:hover {
+        background: #1f56cf;
+        border-color: #1f56cf;
+    }
+
+
+    /* =========================================================
+   SAVE ICON
+   ========================================================= */
+
+    .btn-primary i {
+        margin-right: 5px;
+        font-size: 9px;
+    }
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .add-machine-page {
+        padding: 24px 18px 30px;
+    }
+
+    .machine-form-body {
+        padding: 15px;
+    }
+
+    .machine-form-header {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .machine-form-footer {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .form-row {
+        gap: 13px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .form-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-group-wide {
+        grid-column: span 2;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .add-machine-page {
+        padding: 18px 12px 25px;
+    }
+
+    .machine-form-header {
+        padding: 15px;
+    }
+
+    .machine-form-body {
+        padding: 15px;
+    }
+
+    .machine-form-footer {
+        padding: 10px 15px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .footer-actions {
+        justify-content: flex-end;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .form-group-wide {
+        grid-column: span 1;
+    }
+
+    .image-upload-box {
+        height: 120px;
+    }
+}

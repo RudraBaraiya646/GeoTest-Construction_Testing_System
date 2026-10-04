@@ -4,8 +4,12 @@
 
 .add-employee-page {
     width: 100%;
-    background: #f7f8fc;
-    padding: 0 35px 35px 35px;
+    background: #ffffff;
+    padding: 20px 25px 35px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
 }
 
 
@@ -14,15 +18,16 @@
 ========================================================= */
 
 .add-employee-header {
+    width: 100%;
     display: flex;
     align-items: center;
 }
 
     .add-employee-header h1 {
-        margin: 0;
+        margin: 0 0 18px;
         color: #18243a;
-        font-size: 28px;
-        line-height: 32px;
+        font-size: 20px;
+        line-height: 26px;
         font-weight: 700;
     }
 
@@ -34,9 +39,9 @@
 .employee-form-card {
     width: 100%;
     background: #ffffff;
-    border: 1px solid #d9dde5;
+    border: 1px solid #e0e4ec;
     border-radius: 8px;
-    overflow: hidden;
+    box-sizing: border-box;
 }
 
 
@@ -45,23 +50,24 @@
 ========================================================= */
 
 .employee-form-header {
-    padding: 18px 46px 13px 46px;
+    padding: 18px 20px;
     border-bottom: 1px solid #e2e5eb;
 }
 
     .employee-form-header h2 {
-        margin: 0;
-        color: #18243a;
-        font-size: 16px;
-        line-height: 20px;
-        font-weight: 700;
+        margin: 0 0 4px;
+        color: #283448;
+        font-size: 15px;
+        line-height: 19px;
+        font-weight: 600;
     }
 
     .employee-form-header p {
-        margin: 4px 0 0 0;
-        color: #7b8494;
-        font-size: 9px;
-        line-height: 14px;
+        margin: 0;
+        color: #737d8d;
+        font-size: 11px;
+        line-height: 15px;
+        font-weight: 500;
     }
 
 
@@ -70,7 +76,9 @@
 ========================================================= */
 
 .employee-form-body {
-    padding: 14px 46px 28px 46px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 
@@ -81,18 +89,16 @@
 .form-row {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
     margin-bottom: 13px;
 }
 
-
-/* =========================================================
-   FORM GROUP
-========================================================= */
-
 .form-group {
-    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .form-group-full {
@@ -105,16 +111,14 @@
 ========================================================= */
 
 .form-group label {
-    display: block;
-    margin-bottom: 5px;
-    color: #263246;
-    font-size: 8px;
-    line-height: 11px;
-    font-weight: 500;
+    color: #303746;
+    font-size: 12px;
+    line-height: 13px;
+    font-weight: 600;
 }
 
     .form-group label span {
-        color: #e23b3b;
+        color: #dc3545;
         margin-left: 2px;
     }
 
@@ -125,42 +129,75 @@
 
 .form-input {
     width: 100%;
-    height: 26px;
-    padding: 0 9px;
-    border: 1px solid #d6dce5;
-    border-radius: 5px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
     outline: none;
     background: #ffffff;
-    color: #263246;
+    color: #424b5b;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
+    font-size: 11px;
+    font-weight: 500;
+    box-sizing: border-box;
 }
 
     .form-input::placeholder {
-        color: #9aa3b1;
+        color: #929baa;
+        opacity: 1;
     }
 
     .form-input:focus {
         border-color: #2864e6;
+        outline: none;
     }
 
 
 /* =========================================================
-   DROPDOWN
+   SELECT
 ========================================================= */
 
 .form-select {
-    padding-right: 8px;
     cursor: pointer;
 }
 
 
 /* =========================================================
-   DATE INPUT
+   DATE
 ========================================================= */
 
 .form-input[type="date"] {
-    color: #263246;
+    color: #424b5b;
+}
+
+
+
+
+/* =========================================================
+   INDIVIDUAL VALIDATION
+========================================================= */
+
+.form-validation-error {
+    display: block;
+    margin-top: 1px;
+    color: #dc3545;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 15px;
+}
+
+
+/* =========================================================
+   FORM MESSAGE
+========================================================= */
+
+.employee-form-message {
+    display: block;
+    margin: 12px 20px 0;
+    color: #737d8d;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
 }
 
 
@@ -170,13 +207,14 @@
 
 .employee-form-footer {
     width: 100%;
-    min-height: 45px;
-    padding: 7px 14px;
+    min-height: 52px;
+    padding: 8px 14px;
     border-top: 1px solid #e2e5eb;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: #ffffff;
+    box-sizing: border-box;
 }
 
 
@@ -185,23 +223,26 @@
 ========================================================= */
 
 .back-button {
-    height: 25px;
-    padding: 0 12px;
+    min-width: 85px;
+    height: 34px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #dce1e8;
-    border-radius: 5px;
+    border: 1px solid #d9dee8;
+    border-radius: 8px;
     background: #ffffff;
-    color: #364052;
+    color: #424b5b;
     text-decoration: none;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    box-sizing: border-box;
 }
 
     .back-button:hover {
-        background: #f6f7f9;
-        color: #364052;
+        background: #f5f7fb;
+        color: #424b5b;
         text-decoration: none;
     }
 
@@ -213,7 +254,7 @@
 .employee-footer-actions {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 12px;
 }
 
 
@@ -222,23 +263,27 @@
 ========================================================= */
 
 .cancel-button {
-    height: 25px;
-    padding: 0 11px;
+    min-width: 85px;
+    height: 36px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #dce1e8;
-    border-radius: 5px;
-    background: #ffffff;
-    color: #596171;
+    border: none;
+    border-radius: 8px;
+    background: #f3f5f9;
+    color: #424b5b;
     text-decoration: none;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    box-sizing: border-box;
+    margin-left:1010px;
 }
 
     .cancel-button:hover {
-        background: #f6f7f9;
-        color: #596171;
+        background: #e9edf4;
+        color: #424b5b;
         text-decoration: none;
     }
 
@@ -248,20 +293,21 @@
 ========================================================= */
 
 .save-employee-button {
-    height: 25px;
-    padding: 0 12px;
+    min-width: 100px;
+    height: 36px;
+    padding: 0 16px;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: #2864e6;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
 }
 
     .save-employee-button:hover {
-        background: #2864e6;
+        background: #2058d2;
     }
 
 
@@ -269,28 +315,34 @@
    RESPONSIVE
 ========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
 
     .add-employee-page {
-        padding: 0 25px 30px 25px;
-    }
-
-    .employee-form-header {
-        padding-left: 30px;
-        padding-right: 30px;
+        padding-right: 20px;
+        padding-left: 20px;
     }
 
     .employee-form-body {
-        padding-left: 30px;
-        padding-right: 30px;
+        padding: 16px;
+    }
+
+    .form-row {
+        gap: 14px;
+    }
+
+
+    .employee-form-message {
+        margin-left: 16px;
+        margin-right: 16px;
     }
 }
 
 
-@media (max-width: 800px) {
+@media (max-width: 700px) {
 
     .add-employee-page {
-        padding: 0 20px 25px 20px;
+        padding-right: 15px;
+        padding-left: 15px;
     }
 
     .form-row {
@@ -303,18 +355,14 @@
 }
 
 
-@media (max-width: 600px) {
-
-    .add-employee-page {
-        padding: 0 15px 20px 15px;
-    }
+@media (max-width: 650px) {
 
     .employee-form-header {
-        padding: 15px 20px 12px 20px;
+        padding: 16px;
     }
 
     .employee-form-body {
-        padding: 15px 20px 20px 20px;
+        padding: 14px;
     }
 
     .form-row {
@@ -327,7 +375,29 @@
         grid-column: auto;
     }
 
-    .employee-form-footer {
-        padding: 7px 10px;
+    .employee-form-message {
+        margin-left: 14px;
+        margin-right: 14px;
     }
+
+    .employee-form-footer {
+        padding: 8px 10px;
+    }
+
+    .employee-footer-actions {
+        gap: 8px;
+    }
+
+    .back-button,
+    .cancel-button,
+    .save-employee-button {
+        min-width: 75px;
+    }
+}
+.employee-success-message {
+    color: #217a43;
+    background: #e7f8ed;
+    border: 1px solid #b9e8c8;
+    border-radius: 6px;
+    padding: 10px 12px;
 }

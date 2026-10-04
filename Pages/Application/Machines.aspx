@@ -280,7 +280,7 @@
                     <tr>
 
                         <th>
-                            MACHINE<br />
+                            MACHINE
                             ID
                         </th>
 
@@ -293,12 +293,12 @@
                         </th>
 
                         <th>
-                            LAST<br />
+                            LAST
                             CALIBRATION
                         </th>
 
                         <th>
-                            NEXT<br />
+                            NEXT
                             DUE DATE
                         </th>
 
@@ -338,7 +338,7 @@
                         <td>
 
                             <span class="machine-name">
-                                Compression<br />
+                                Compression
                                 Testing Machine
                             </span>
 
@@ -348,7 +348,7 @@
                         <td>
 
                             <span class="machine-type">
-                                Concrete<br />
+                                Concrete
                                 Testing
                             </span>
 
@@ -367,7 +367,7 @@
                         <td>
 
                             <span class="due-date">
-                                15 Apr<br />
+                                15 Apr
                                 2025
                             </span>
 
@@ -429,7 +429,7 @@
                         <td>
 
                             <span class="machine-name">
-                                Universal Testing<br />
+                                Universal Testing
                                 Machine
                             </span>
 
@@ -439,7 +439,7 @@
                         <td>
 
                             <span class="machine-type">
-                                Material<br />
+                                Material
                                 Testing
                             </span>
 
@@ -458,7 +458,7 @@
                         <td>
 
                             <span class="due-date">
-                                10 Mar<br />
+                                10 Mar
                                 2025
                             </span>
 
@@ -547,7 +547,7 @@
                         <td>
 
                             <span class="due-date">
-                                05 May<br />
+                                05 May
                                 2025
                             </span>
 
@@ -618,7 +618,7 @@
                         <td>
 
                             <span class="machine-type">
-                                General<br />
+                                General
                                 Testing
                             </span>
 
@@ -637,7 +637,7 @@
                         <td>
 
                             <span class="due-date">
-                                18 Jan<br />
+                                18 Jan
                                 2025
                             </span>
 
@@ -708,7 +708,7 @@
                         <td>
 
                             <span class="machine-type">
-                                Concrete<br />
+                                Concrete
                                 Testing
                             </span>
 
@@ -727,7 +727,7 @@
                         <td>
 
                             <span class="due-date">
-                                12 Apr<br />
+                                12 Apr
                                 2025
                             </span>
 
