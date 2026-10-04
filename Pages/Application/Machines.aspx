@@ -34,14 +34,13 @@
 
             <div class="machines-header-right">
 
-                <button type="button"
-                        class="add-machine-btn">
+                <a href="<%= ResolveUrl("~/Pages/AddMachine.aspx") %>"
+   class="add-machine-btn">
 
-                    <i class="bi bi-plus"></i>
+    <i class="bi bi-plus"></i>
+    <span>Add Machine</span>
 
-                    <span>Add Machine</span>
-
-                </button>
+</a>
 
             </div>
 
