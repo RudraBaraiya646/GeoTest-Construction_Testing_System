@@ -5,6 +5,8 @@
     CodeBehind="Reports.aspx.cs"
     Inherits="GeoTest.Pages.Application.Reports.Reports" %>
 
+<%@ MasterType VirtualPath="~/Site.Master" %>
+
 <asp:Content
     ID="HeadContent"
     ContentPlaceHolderID="HeadContent"

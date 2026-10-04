@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machines" %>
+<%@ MasterType VirtualPath="~/Site.Master" %>
 <asp:Content ID="Content1"
              ContentPlaceHolderID="MainContent"
              runat="server">

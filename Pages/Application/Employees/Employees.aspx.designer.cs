@@ -13,5 +13,19 @@ namespace GeoTest.Pages.Application.Employees
 
     public partial class Employees
     {
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new GeoTest.SiteMaster Master
+        {
+            get
+            {
+                return ((GeoTest.SiteMaster)(base.Master));
+            }
+        }
     }
 }

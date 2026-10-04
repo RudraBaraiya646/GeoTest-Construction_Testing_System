@@ -116,6 +116,7 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\GeoTest\add-employee.css" />
+    <Content Include="Content\GeoTest\dashboard.css" />
     <Content Include="Content\GeoTest\employees.css" />
     <Content Include="Content\GeoTest\generate-report.css" />
     <Content Include="Content\GeoTest\inventory.css" />
@@ -139,7 +140,7 @@
     <Content Include="Images\GeoTest - logo.png" />
     <Content Include="Images\Steel-TMT-Bar.png" />
     <Content Include="Images\testing-laboratory.png" />
-    <Content Include="Pages\Application\Dashboard.aspx" />
+    <Content Include="Pages\Application\Dashboard\Dashboard.aspx" />
     <Content Include="Pages\Application\Employees\AddEmployee.aspx" />
     <Content Include="Pages\Application\Employees\Employees.aspx" />
     <Content Include="Pages\Application\Inventory\AddInventory.aspx" />
@@ -225,11 +226,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="Pages\Application\Dashboard.aspx.cs">
+    <Compile Include="Pages\Application\Dashboard\Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Pages\Application\Dashboard.aspx.designer.cs">
+    <Compile Include="Pages\Application\Dashboard\Dashboard.aspx.designer.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Application\Employees\AddEmployee.aspx.cs">
