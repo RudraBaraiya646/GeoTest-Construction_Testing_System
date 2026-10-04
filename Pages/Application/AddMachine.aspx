@@ -505,7 +505,7 @@
                         Text="Cancel"
                         CssClass="btn-secondary"
                         CausesValidation="false"
-                        PostBackUrl="#" />
+                        PostBackUrl="~/Pages/Application/Machines.aspx" />
 
 
                     <asp:Button

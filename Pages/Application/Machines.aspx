@@ -1,10 +1,28 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machines" %>
+
+
+<asp:Content
+    ID="HeaderContent"
+    ContentPlaceHolderID="HeaderContent"
+    runat="server">
+
+    <div class="page-header">
+        <h1>Machines</h1>
+
+        <p>
+            Manage testing equipment and calibration details.
+        </p>
+    </div>
+
+</asp:Content>
+
+
 <asp:Content ID="Content1"
-             ContentPlaceHolderID="MainContent"
-             runat="server">
+    ContentPlaceHolderID="MainContent"
+    runat="server">
 
     <link rel="stylesheet"
-          href="<%= ResolveUrl("~/Content/GeoTest/machines.css") %>" />
+        href="<%= ResolveUrl("~/Content/GeoTest/machines.css") %>" />
 
     <!-- ================================
          MACHINES PAGE
@@ -20,26 +38,18 @@
         <div class="machines-header">
 
             <div class="machines-header-left">
-
-                <h1>Machines</h1>
-
-                <p>
-                    Manage testing equipment and calibration details.
-                </p>
-
             </div>
 
 
             <div class="machines-header-right">
 
-                <button type="button"
-                        class="add-machine-btn">
-
-                    <i class="bi bi-plus"></i>
-
-                    <span>Add Machine</span>
-
-                </button>
+                <asp:Button
+                    ID="btnAddMachine"
+                    runat="server"
+                    Text="+ Add Machine"
+                    CssClass="add-machine-btn"
+                    PostBackUrl="~/Pages/Application/AddMachine.aspx"
+                    CausesValidation="false" />
 
             </div>
 
@@ -65,12 +75,10 @@
 
                 <div class="stat-content">
 
-                    <span class="stat-title">
-                        Total Machines
+                    <span class="stat-title">Total Machines
                     </span>
 
-                    <strong class="stat-number">
-                        18
+                    <strong class="stat-number">18
                     </strong>
 
                 </div>
@@ -90,12 +98,10 @@
 
                 <div class="stat-content">
 
-                    <span class="stat-title">
-                        Active Machines
+                    <span class="stat-title">Active Machines
                     </span>
 
-                    <strong class="stat-number stat-number-green">
-                        15
+                    <strong class="stat-number stat-number-green">15
                     </strong>
 
                 </div>
@@ -115,12 +121,10 @@
 
                 <div class="stat-content">
 
-                    <span class="stat-title">
-                        Inactive Machines
+                    <span class="stat-title">Inactive Machines
                     </span>
 
-                    <strong class="stat-number stat-number-orange">
-                        2
+                    <strong class="stat-number stat-number-orange">2
                     </strong>
 
                 </div>
@@ -140,12 +144,10 @@
 
                 <div class="stat-content">
 
-                    <span class="stat-title">
-                        Maintenance
+                    <span class="stat-title">Maintenance
                     </span>
 
-                    <strong class="stat-number stat-number-red">
-                        1
+                    <strong class="stat-number stat-number-red">1
                     </strong>
 
                 </div>
@@ -170,8 +172,8 @@
                 <i class="bi bi-search"></i>
 
                 <input type="text"
-                       placeholder="Search machines..."
-                       class="machine-search-input" />
+                    placeholder="Search machines..."
+                    class="machine-search-input" />
 
             </div>
 
@@ -180,24 +182,19 @@
 
             <select class="machine-filter">
 
-                <option value="">
-                    All Types
+                <option value="">All Types
                 </option>
 
-                <option value="concrete">
-                    Concrete Testing
+                <option value="concrete">Concrete Testing
                 </option>
 
-                <option value="material">
-                    Material Testing
+                <option value="material">Material Testing
                 </option>
 
-                <option value="soil">
-                    Soil Testing
+                <option value="soil">Soil Testing
                 </option>
 
-                <option value="general">
-                    General Testing
+                <option value="general">General Testing
                 </option>
 
             </select>
@@ -207,20 +204,16 @@
 
             <select class="machine-filter">
 
-                <option value="">
-                    All Status
+                <option value="">All Status
                 </option>
 
-                <option value="active">
-                    Active
+                <option value="active">Active
                 </option>
 
-                <option value="inactive">
-                    Inactive
+                <option value="inactive">Inactive
                 </option>
 
-                <option value="maintenance">
-                    Maintenance
+                <option value="maintenance">Maintenance
                 </option>
 
             </select>
@@ -230,20 +223,16 @@
 
             <select class="machine-filter">
 
-                <option value="">
-                    Calibration: All
+                <option value="">Calibration: All
                 </option>
 
-                <option value="due">
-                    Due Soon
+                <option value="due">Due Soon
                 </option>
 
-                <option value="overdue">
-                    Overdue
+                <option value="overdue">Overdue
                 </option>
 
-                <option value="up-to-date">
-                    Up to Date
+                <option value="up-to-date">Up to Date
                 </option>
 
             </select>
@@ -252,7 +241,7 @@
             <!-- CLEAR FILTERS -->
 
             <button type="button"
-                    class="clear-filters-btn">
+                class="clear-filters-btn">
 
                 <i class="bi bi-x"></i>
 
@@ -279,35 +268,28 @@
 
                     <tr>
 
-                        <th>
-                            MACHINE
+                        <th>MACHINE
                             ID
                         </th>
 
-                        <th>
-                            MACHINE NAME
+                        <th>MACHINE NAME
                         </th>
 
-                        <th>
-                            TYPE
+                        <th>TYPE
                         </th>
 
-                        <th>
-                            LAST
+                        <th>LAST
                             CALIBRATION
                         </th>
 
-                        <th>
-                            NEXT
+                        <th>NEXT
                             DUE DATE
                         </th>
 
-                        <th>
-                            STATUS
+                        <th>STATUS
                         </th>
 
-                        <th>
-                            ACTIONS
+                        <th>ACTIONS
                         </th>
 
                     </tr>
@@ -328,8 +310,7 @@
 
                         <td>
 
-                            <span class="machine-id">
-                                CTM-001
+                            <span class="machine-id">CTM-001
                             </span>
 
                         </td>
@@ -337,8 +318,7 @@
 
                         <td>
 
-                            <span class="machine-name">
-                                Compression
+                            <span class="machine-name">Compression
                                 Testing Machine
                             </span>
 
@@ -347,8 +327,7 @@
 
                         <td>
 
-                            <span class="machine-type">
-                                Concrete
+                            <span class="machine-type">Concrete
                                 Testing
                             </span>
 
@@ -357,8 +336,7 @@
 
                         <td>
 
-                            <span class="calibration-date">
-                                15 Apr 2024
+                            <span class="calibration-date">15 Apr 2024
                             </span>
 
                         </td>
@@ -366,8 +344,7 @@
 
                         <td>
 
-                            <span class="due-date">
-                                15 Apr
+                            <span class="due-date">15 Apr
                                 2025
                             </span>
 
@@ -376,8 +353,7 @@
 
                         <td>
 
-                            <span class="status-badge status-active">
-                                Active
+                            <span class="status-badge status-active">Active
                             </span>
 
                         </td>
@@ -388,8 +364,8 @@
                             <div class="machine-actions">
 
                                 <button type="button"
-                                        class="action-btn"
-                                        title="Edit Machine">
+                                    class="action-btn"
+                                    title="Edit Machine">
 
                                     <i class="bi bi-pencil"></i>
 
@@ -397,8 +373,8 @@
 
 
                                 <button type="button"
-                                        class="action-btn delete-action"
-                                        title="Delete Machine">
+                                    class="action-btn delete-action"
+                                    title="Delete Machine">
 
                                     <i class="bi bi-trash"></i>
 
@@ -419,8 +395,7 @@
 
                         <td>
 
-                            <span class="machine-id">
-                                UTM-002
+                            <span class="machine-id">UTM-002
                             </span>
 
                         </td>
@@ -428,8 +403,7 @@
 
                         <td>
 
-                            <span class="machine-name">
-                                Universal Testing
+                            <span class="machine-name">Universal Testing
                                 Machine
                             </span>
 
@@ -438,8 +412,7 @@
 
                         <td>
 
-                            <span class="machine-type">
-                                Material
+                            <span class="machine-type">Material
                                 Testing
                             </span>
 
@@ -448,8 +421,7 @@
 
                         <td>
 
-                            <span class="calibration-date">
-                                10 Mar 2024
+                            <span class="calibration-date">10 Mar 2024
                             </span>
 
                         </td>
@@ -457,8 +429,7 @@
 
                         <td>
 
-                            <span class="due-date">
-                                10 Mar
+                            <span class="due-date">10 Mar
                                 2025
                             </span>
 
@@ -467,8 +438,7 @@
 
                         <td>
 
-                            <span class="status-badge status-active">
-                                Active
+                            <span class="status-badge status-active">Active
                             </span>
 
                         </td>
@@ -479,8 +449,8 @@
                             <div class="machine-actions">
 
                                 <button type="button"
-                                        class="action-btn"
-                                        title="Edit Machine">
+                                    class="action-btn"
+                                    title="Edit Machine">
 
                                     <i class="bi bi-pencil"></i>
 
@@ -488,8 +458,8 @@
 
 
                                 <button type="button"
-                                        class="action-btn delete-action"
-                                        title="Delete Machine">
+                                    class="action-btn delete-action"
+                                    title="Delete Machine">
 
                                     <i class="bi bi-trash"></i>
 
@@ -510,8 +480,7 @@
 
                         <td>
 
-                            <span class="machine-id">
-                                SIV-003
+                            <span class="machine-id">SIV-003
                             </span>
 
                         </td>
@@ -519,8 +488,7 @@
 
                         <td>
 
-                            <span class="machine-name">
-                                Sieve Shaker
+                            <span class="machine-name">Sieve Shaker
                             </span>
 
                         </td>
@@ -528,8 +496,7 @@
 
                         <td>
 
-                            <span class="machine-type">
-                                Soil Testing
+                            <span class="machine-type">Soil Testing
                             </span>
 
                         </td>
@@ -537,8 +504,7 @@
 
                         <td>
 
-                            <span class="calibration-date">
-                                05 May 2024
+                            <span class="calibration-date">05 May 2024
                             </span>
 
                         </td>
@@ -546,8 +512,7 @@
 
                         <td>
 
-                            <span class="due-date">
-                                05 May
+                            <span class="due-date">05 May
                                 2025
                             </span>
 
@@ -556,8 +521,7 @@
 
                         <td>
 
-                            <span class="status-badge status-inactive">
-                                Inactive
+                            <span class="status-badge status-inactive">Inactive
                             </span>
 
                         </td>
@@ -568,8 +532,8 @@
                             <div class="machine-actions">
 
                                 <button type="button"
-                                        class="action-btn"
-                                        title="Edit Machine">
+                                    class="action-btn"
+                                    title="Edit Machine">
 
                                     <i class="bi bi-pencil"></i>
 
@@ -577,8 +541,8 @@
 
 
                                 <button type="button"
-                                        class="action-btn delete-action"
-                                        title="Delete Machine">
+                                    class="action-btn delete-action"
+                                    title="Delete Machine">
 
                                     <i class="bi bi-trash"></i>
 
@@ -599,8 +563,7 @@
 
                         <td>
 
-                            <span class="machine-id">
-                                BLB-005
+                            <span class="machine-id">BLB-005
                             </span>
 
                         </td>
@@ -608,8 +571,7 @@
 
                         <td>
 
-                            <span class="machine-name">
-                                Balance
+                            <span class="machine-name">Balance
                             </span>
 
                         </td>
@@ -617,8 +579,7 @@
 
                         <td>
 
-                            <span class="machine-type">
-                                General
+                            <span class="machine-type">General
                                 Testing
                             </span>
 
@@ -627,8 +588,7 @@
 
                         <td>
 
-                            <span class="calibration-date">
-                                18 Jan 2024
+                            <span class="calibration-date">18 Jan 2024
                             </span>
 
                         </td>
@@ -636,8 +596,7 @@
 
                         <td>
 
-                            <span class="due-date">
-                                18 Jan
+                            <span class="due-date">18 Jan
                                 2025
                             </span>
 
@@ -646,8 +605,7 @@
 
                         <td>
 
-                            <span class="status-badge status-maintenance">
-                                Maintenance
+                            <span class="status-badge status-maintenance">Maintenance
                             </span>
 
                         </td>
@@ -658,8 +616,8 @@
                             <div class="machine-actions">
 
                                 <button type="button"
-                                        class="action-btn"
-                                        title="Edit Machine">
+                                    class="action-btn"
+                                    title="Edit Machine">
 
                                     <i class="bi bi-pencil"></i>
 
@@ -667,8 +625,8 @@
 
 
                                 <button type="button"
-                                        class="action-btn delete-action"
-                                        title="Delete Machine">
+                                    class="action-btn delete-action"
+                                    title="Delete Machine">
 
                                     <i class="bi bi-trash"></i>
 
@@ -689,8 +647,7 @@
 
                         <td>
 
-                            <span class="machine-id">
-                                MIX-006
+                            <span class="machine-id">MIX-006
                             </span>
 
                         </td>
@@ -698,8 +655,7 @@
 
                         <td>
 
-                            <span class="machine-name">
-                                Concrete Mixer
+                            <span class="machine-name">Concrete Mixer
                             </span>
 
                         </td>
@@ -707,8 +663,7 @@
 
                         <td>
 
-                            <span class="machine-type">
-                                Concrete
+                            <span class="machine-type">Concrete
                                 Testing
                             </span>
 
@@ -717,8 +672,7 @@
 
                         <td>
 
-                            <span class="calibration-date">
-                                12 Apr 2024
+                            <span class="calibration-date">12 Apr 2024
                             </span>
 
                         </td>
@@ -726,8 +680,7 @@
 
                         <td>
 
-                            <span class="due-date">
-                                12 Apr
+                            <span class="due-date">12 Apr
                                 2025
                             </span>
 
@@ -736,8 +689,7 @@
 
                         <td>
 
-                            <span class="status-badge status-maintenance">
-                                Maintenance
+                            <span class="status-badge status-maintenance">Maintenance
                             </span>
 
                         </td>
@@ -748,8 +700,8 @@
                             <div class="machine-actions">
 
                                 <button type="button"
-                                        class="action-btn"
-                                        title="Edit Machine">
+                                    class="action-btn"
+                                    title="Edit Machine">
 
                                     <i class="bi bi-pencil"></i>
 
@@ -757,8 +709,8 @@
 
 
                                 <button type="button"
-                                        class="action-btn delete-action"
-                                        title="Delete Machine">
+                                    class="action-btn delete-action"
+                                    title="Delete Machine">
 
                                     <i class="bi bi-trash"></i>
 
