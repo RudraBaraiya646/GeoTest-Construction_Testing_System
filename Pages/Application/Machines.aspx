@@ -1,4 +1,17 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machines" %>
+<asp:Content ID="MachinesHeader"
+             ContentPlaceHolderID="HeaderContent"
+             runat="server">
+
+    <div class="machines-master-header">
+
+        <h1>Machines</h1>
+
+        <p>Manage testing equipment and calibration details.</p>
+
+    </div>
+
+</asp:Content>
 <%@ MasterType VirtualPath="~/Site.Master" %>
 <asp:Content ID="Content1"
              ContentPlaceHolderID="MainContent"
@@ -20,27 +33,15 @@
 
         <div class="machines-header">
 
-            <div class="machines-header-left">
-
-                <h1>Machines</h1>
-
-                <p>
-                    Manage testing equipment and calibration details.
-                </p>
-
-            </div>
-
-
             <div class="machines-header-right">
 
-                <button type="button"
-                        class="add-machine-btn">
+                <a href="<%= ResolveUrl("~/Pages/AddMachine.aspx") %>"
+   class="add-machine-btn">
 
-                    <i class="bi bi-plus"></i>
+    <i class="bi bi-plus"></i>
+    <span>Add Machine</span>
 
-                    <span>Add Machine</span>
-
-                </button>
+</a>
 
             </div>
 
