@@ -15,6 +15,24 @@ namespace GeoTest.Pages.Application.Employees
     {
 
         /// <summary>
+        /// vsAddEmployee control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ValidationSummary vsAddEmployee;
+
+        /// <summary>
+        /// lblFormMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblFormMessage;
+
+        /// <summary>
         /// txtFullName control.
         /// </summary>
         /// <remarks>
@@ -22,6 +40,15 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtFullName;
+
+        /// <summary>
+        /// valFullName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valFullName;
 
         /// <summary>
         /// txtEmployeeId control.
@@ -33,6 +60,15 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.TextBox txtEmployeeId;
 
         /// <summary>
+        /// valEmployeeId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valEmployeeId;
+
+        /// <summary>
         /// ddlDesignation control.
         /// </summary>
         /// <remarks>
@@ -40,6 +76,15 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlDesignation;
+
+        /// <summary>
+        /// valDesignation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valDesignation;
 
         /// <summary>
         /// ddlDepartment control.
@@ -51,6 +96,15 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.DropDownList ddlDepartment;
 
         /// <summary>
+        /// valDepartment control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valDepartment;
+
+        /// <summary>
         /// txtDateOfJoining control.
         /// </summary>
         /// <remarks>
@@ -58,6 +112,24 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDateOfJoining;
+
+        /// <summary>
+        /// valDateOfJoining control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valDateOfJoining;
+
+        /// <summary>
+        /// valDateOfJoiningFuture control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CustomValidator valDateOfJoiningFuture;
 
         /// <summary>
         /// ddlEmploymentType control.
@@ -78,6 +150,24 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.TextBox txtEmail;
 
         /// <summary>
+        /// valEmail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valEmail;
+
+        /// <summary>
+        /// valEmailFormat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator valEmailFormat;
+
+        /// <summary>
         /// txtPhone control.
         /// </summary>
         /// <remarks>
@@ -85,6 +175,24 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtPhone;
+
+        /// <summary>
+        /// valPhone control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valPhone;
+
+        /// <summary>
+        /// valPhoneFormat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator valPhoneFormat;
 
         /// <summary>
         /// txtAlternativePhone control.
@@ -96,6 +204,15 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.TextBox txtAlternativePhone;
 
         /// <summary>
+        /// valAlternativePhoneFormat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator valAlternativePhoneFormat;
+
+        /// <summary>
         /// txtDateOfBirth control.
         /// </summary>
         /// <remarks>
@@ -103,6 +220,15 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtDateOfBirth;
+
+        /// <summary>
+        /// valDateOfBirth control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CustomValidator valDateOfBirth;
 
         /// <summary>
         /// ddlGender control.
@@ -132,6 +258,15 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.TextBox txtAddress;
 
         /// <summary>
+        /// valAddress control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valAddress;
+
+        /// <summary>
         /// txtQualification control.
         /// </summary>
         /// <remarks>
@@ -139,6 +274,15 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtQualification;
+
+        /// <summary>
+        /// valQualification control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valQualification;
 
         /// <summary>
         /// txtExperience control.
@@ -150,6 +294,24 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.TextBox txtExperience;
 
         /// <summary>
+        /// valExperience control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valExperience;
+
+        /// <summary>
+        /// valExperienceRange control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RangeValidator valExperienceRange;
+
+        /// <summary>
         /// txtSalary control.
         /// </summary>
         /// <remarks>
@@ -157,6 +319,24 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtSalary;
+
+        /// <summary>
+        /// valSalary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valSalary;
+
+        /// <summary>
+        /// valSalaryRange control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RangeValidator valSalaryRange;
 
         /// <summary>
         /// ddlReportingManager control.
@@ -168,6 +348,15 @@ namespace GeoTest.Pages.Application.Employees
         protected global::System.Web.UI.WebControls.DropDownList ddlReportingManager;
 
         /// <summary>
+        /// valReportingManager control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valReportingManager;
+
+        /// <summary>
         /// txtWorkLocation control.
         /// </summary>
         /// <remarks>
@@ -175,6 +364,15 @@ namespace GeoTest.Pages.Application.Employees
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtWorkLocation;
+
+        /// <summary>
+        /// valWorkLocation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valWorkLocation;
 
         /// <summary>
         /// ddlStatus control.
