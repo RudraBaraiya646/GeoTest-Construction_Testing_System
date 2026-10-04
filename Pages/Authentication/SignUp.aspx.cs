@@ -8,5 +8,15 @@ namespace GeoTest.Pages.Authentication
         {
 
         }
+
+        protected void btnSignUp_Click(object sender, EventArgs e)
+        {
+            Page.Validate("SignUp");
+
+            if (Page.IsValid)
+            {
+                Response.Redirect("OTPVerification.aspx");
+            }
+        }
     }
 }

@@ -78,6 +78,15 @@ namespace GeoTest.Pages.Authentication
         protected global::System.Web.UI.WebControls.TextBox txtOTP6;
 
         /// <summary>
+        /// valOTP control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CustomValidator valOTP;
+
+        /// <summary>
         /// btnVerify control.
         /// </summary>
         /// <remarks>

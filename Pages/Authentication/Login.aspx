@@ -30,10 +30,7 @@
 
     <div class="login-page">
 
-
-        <!-- =====================================
-             LEFT SIDE
-        ====================================== -->
+        <!-- LEFT SIDE -->
 
         <div class="login-left">
 
@@ -80,16 +77,11 @@
         </div>
 
 
-        <!-- =====================================
-             RIGHT SIDE
-        ====================================== -->
+        <!-- RIGHT SIDE -->
 
         <div class="login-right">
 
-            <!-- LOGIN CARD -->
-
             <div class="login-card">
-
 
                 <h2>
                     Welcome To GeoTest!
@@ -105,7 +97,7 @@
                 <div class="form-group">
 
                     <label>
-                        Email Address
+                        Email Address <span class="required-star">*</span>
                     </label>
 
                     <asp:TextBox
@@ -114,6 +106,27 @@
                         CssClass="form-input"
                         placeholder="Enter your email">
                     </asp:TextBox>
+
+                    <asp:RequiredFieldValidator
+                        ID="valUsernameRequired"
+                        runat="server"
+                        ControlToValidate="txtUsername"
+                        ValidationGroup="Login"
+                        ErrorMessage="Email address is required."
+                        CssClass="login-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:RegularExpressionValidator
+                        ID="valUsernameFormat"
+                        runat="server"
+                        ControlToValidate="txtUsername"
+                        ValidationGroup="Login"
+                        ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                        ErrorMessage="Please enter a valid email address."
+                        CssClass="login-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
 
                 </div>
 
@@ -125,16 +138,12 @@
                     <div class="password-label-row">
 
                         <label>
-                            Password
+                            Password <span class="required-star">*</span>
                         </label>
-
-                        <!-- FORGOT PASSWORD -->
 
                         <a href="ForgotPassword.aspx"
                            class="forgot-password">
-
                             Forgot Password?
-
                         </a>
 
                     </div>
@@ -153,6 +162,16 @@
                         <i class="bi bi-eye-slash password-icon"></i>
 
                     </div>
+
+                    <asp:RequiredFieldValidator
+                        ID="valPasswordRequired"
+                        runat="server"
+                        ControlToValidate="txtPassword"
+                        ValidationGroup="Login"
+                        ErrorMessage="Password is required."
+                        CssClass="login-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
 
                 </div>
 
@@ -179,7 +198,9 @@
                     runat="server"
                     Text="Sign In"
                     CssClass="login-button"
-                    PostBackUrl="../Application/Dashboard.aspx" />
+                    CausesValidation="true"
+                    ValidationGroup="Login"
+                    OnClick="btnLogin_Click" />
 
 
                 <!-- SIGN UP -->

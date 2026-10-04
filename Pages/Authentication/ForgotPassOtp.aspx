@@ -27,15 +27,9 @@
 
     <div class="forgot-otp-page">
 
-
-        <!-- =====================================
-             LEFT SIDE
-        ====================================== -->
+        <!-- LEFT SIDE -->
 
         <div class="forgot-otp-left">
-
-
-            <!-- BRAND -->
 
             <div class="brand">
 
@@ -57,9 +51,6 @@
 
             </div>
 
-
-            <!-- LEFT CONTENT -->
-
             <div class="forgot-otp-left-content">
 
                 <h1>
@@ -75,24 +66,14 @@
 
             </div>
 
-
         </div>
 
 
-
-        <!-- =====================================
-             RIGHT SIDE
-        ====================================== -->
+        <!-- RIGHT SIDE -->
 
         <div class="forgot-otp-right">
 
-
-            <!-- OTP CARD -->
-
             <div class="forgot-otp-card">
-
-
-                <!-- HEADING -->
 
                 <h2>
                     Verify Your Email
@@ -109,7 +90,7 @@
                 <div class="form-group">
 
                     <label>
-                        Verification Code
+                        Verification Code *
                     </label>
 
                     <asp:TextBox
@@ -119,6 +100,27 @@
                         MaxLength="6"
                         placeholder="Enter 6-digit OTP">
                     </asp:TextBox>
+
+                    <asp:RequiredFieldValidator
+                        ID="valOTPRequired"
+                        runat="server"
+                        ControlToValidate="txtOTP"
+                        ValidationGroup="ForgotPassOTP"
+                        ErrorMessage="Please enter the OTP."
+                        CssClass="otp-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:RegularExpressionValidator
+                        ID="valOTPFormat"
+                        runat="server"
+                        ControlToValidate="txtOTP"
+                        ValidationGroup="ForgotPassOTP"
+                        ValidationExpression="^\d{6}$"
+                        ErrorMessage="OTP must contain exactly 6 digits."
+                        CssClass="otp-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
 
                 </div>
 
@@ -130,7 +132,9 @@
                     runat="server"
                     Text="Verify OTP"
                     CssClass="otp-button"
-                    PostBackUrl="ResetPassword.aspx" />
+                    CausesValidation="true"
+                    ValidationGroup="ForgotPassOTP"
+                    OnClick="btnVerifyOTP_Click" />
 
 
                 <!-- RESEND -->
@@ -164,12 +168,9 @@
 
                 </div>
 
-
             </div>
 
-
         </div>
-
 
     </div>
 
