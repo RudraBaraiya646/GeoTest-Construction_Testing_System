@@ -12,6 +12,7 @@
     </div>
 
 </asp:Content>
+<%@ MasterType VirtualPath="~/Site.Master" %>
 <asp:Content ID="Content1"
              ContentPlaceHolderID="MainContent"
              runat="server">

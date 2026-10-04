@@ -45,109 +45,126 @@
 
             <!-- GEO TEST LOGO -->
 
-<div class="geotest-brand">
+            <div class="geotest-brand">
 
-    <div class="geotest-logo-circle">
+                <div class="geotest-logo-circle">
 
-        <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
-             alt="GeoTest"
-             class="geotest-logo-image" />
+                    <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
+                         alt="GeoTest"
+                         class="geotest-logo-image" />
 
-    </div>
+                </div>
 
-    <div class="geotest-brand-text">
+                <div class="geotest-brand-text">
 
-        <div class="geotest-brand-name">
-            GeoTest
-        </div>
+                    <div class="geotest-brand-name">
+                        GeoTest
+                    </div>
 
-        <div class="geotest-brand-subtitle">
-            Geo Consultancy Solutions
-        </div>
+                    <div class="geotest-brand-subtitle">
+                        Geo Consultancy Solutions
+                    </div>
 
-    </div>
+                </div>
 
-</div>
-
+            </div>
 
             <!-- NAVIGATION -->
 
-            <nav class="sidebar-navigation">
+            <!-- NAVIGATION -->
+
+<nav class="sidebar-navigation">
+
+    <!-- DASHBOARD -->
+
+    <asp:HyperLink
+        ID="navDashboard"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Dashboard/Dashboard.aspx"
+        CssClass="nav-item">
+
+        <i class="bi bi-grid-1x2-fill"></i>
+
+        <span>Dashboard</span>
+
+    </asp:HyperLink>
 
 
-                <!-- DASHBOARD -->
+    <!-- MACHINES -->
 
-                <a href="<%= ResolveUrl("~/Pages/Application/Dashboard.aspx") %>"
-                   class="nav-item active">
+    <asp:HyperLink
+        ID="navMachines"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Machines.aspx"
+        CssClass="nav-item">
 
-                    <i class="bi bi-grid-1x2-fill"></i>
+        <i class="bi bi-tools"></i>
 
-                    <span>Dashboard</span>
+        <span>Machines</span>
 
-                </a>
-
-
-                <!-- MACHINES -->
-
-                <a href="<%= ResolveUrl("~/Pages/Application/Machines.aspx") %>"
-                   class="nav-item">
-
-                    <i class="bi bi-tools"></i>
-
-                    <span>Machines</span>
-
-                </a>
+    </asp:HyperLink>
 
 
-                <!-- EMPLOYEES -->
+    <!-- EMPLOYEES -->
 
-                <a href="#"
-                   class="nav-item">
+    <asp:HyperLink
+        ID="navEmployees"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Employees/Employees.aspx"
+        CssClass="nav-item">
 
-                    <i class="bi bi-people"></i>
+        <i class="bi bi-people"></i>
 
-                    <span>Employees</span>
+        <span>Employees</span>
 
-                </a>
-
-
-                <!-- REPORTS -->
-
-                <a href="#"
-                   class="nav-item">
-
-                    <i class="bi bi-file-earmark-text"></i>
-
-                    <span>Reports</span>
-
-                </a>
+    </asp:HyperLink>
 
 
-                <!-- INVENTORY -->
+    <!-- REPORTS -->
 
-                <a href="#"
-                   class="nav-item">
+    <asp:HyperLink
+        ID="navReports"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Reports/Reports.aspx"
+        CssClass="nav-item">
 
-                    <i class="bi bi-box-seam"></i>
+        <i class="bi bi-file-earmark-text"></i>
 
-                    <span>Inventory</span>
+        <span>Reports</span>
 
-                </a>
-
-
-                <!-- PROFILE -->
-
-                <a href="#"
-                   class="nav-item">
-
-                    <i class="bi bi-person"></i>
-
-                    <span>Profile</span>
-
-                </a>
+    </asp:HyperLink>
 
 
-            </nav>
+    <!-- INVENTORY -->
+
+    <asp:HyperLink
+        ID="navInventory"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Inventory/Inventory.aspx"
+        CssClass="nav-item">
+
+        <i class="bi bi-box-seam"></i>
+
+        <span>Inventory</span>
+
+    </asp:HyperLink>
+
+
+    <!-- PROFILE -->
+
+    <asp:HyperLink
+        ID="navProfile"
+        runat="server"
+        NavigateUrl="~/Pages/Application/Profile.aspx"
+        CssClass="nav-item">
+
+        <i class="bi bi-person"></i>
+
+        <span>Profile</span>
+
+    </asp:HyperLink>
+
+</nav>
 
 
             <!-- LOGOUT -->
@@ -174,12 +191,9 @@
         <main class="main-area">
 
 
-            <!-- HEADER -->
+            <!-- APPLICATION HEADER -->
 
             <header class="application-header">
-
-
-                <!-- LEFT SIDE OF HEADER -->
 
                 <div class="header-left">
 
@@ -191,12 +205,7 @@
                 </div>
 
 
-                <!-- RIGHT SIDE OF HEADER -->
-
                 <div class="header-right">
-
-
-                    <!-- NOTIFICATION -->
 
                     <div class="notification-icon">
 
@@ -205,15 +214,11 @@
                     </div>
 
 
-                    <!-- USER PROFILE -->
-
                     <div class="header-profile">
-
 
                         <div class="profile-avatar">
                             G
                         </div>
-
 
                         <div class="profile-details">
 
@@ -223,12 +228,9 @@
 
                         </div>
 
-
                     </div>
 
-
                 </div>
-
 
             </header>
 
@@ -239,6 +241,14 @@
 
                 <asp:ContentPlaceHolder
                     ID="MainContent"
+                    runat="server">
+                </asp:ContentPlaceHolder>
+
+
+                <!-- Dashboard supplies this only when required -->
+
+                <asp:ContentPlaceHolder
+                    ID="FooterContent"
                     runat="server">
                 </asp:ContentPlaceHolder>
 

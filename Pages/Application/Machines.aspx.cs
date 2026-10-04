@@ -11,7 +11,8 @@ namespace GeoTest.Pages.Application
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            SiteMaster master = (SiteMaster)this.Master;
+            master.ActiveNavigation = "Machines";
         }
     }
 }

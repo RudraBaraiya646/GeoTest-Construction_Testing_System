@@ -1,0 +1,646 @@
+﻿/* =========================================
+   DASHBOARD RESET
+========================================= */
+
+.dashboard-main-content,
+.dashboard-main-content *,
+.dashboard-footer,
+.dashboard-footer * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.application-header {
+    height: 103px !important;
+    min-height: 103px !important;
+    padding: 0 28px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+
+/* =========================================
+   LEFT HEADER
+========================================= */
+
+.header-left {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+}
+
+
+/* =========================================
+   DASHBOARD WELCOME
+========================================= */
+
+.dashboard-header-content {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.dashboard-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.welcome-small {
+    color: #172033;
+    font-size: 17px;
+    line-height: 20px;
+    font-weight: 700;
+}
+
+.welcome-name {
+    color: #172033;
+    font-size: 21px;
+    line-height: 24px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   DASHBOARD HEADER USER
+========================================= */
+
+.header-right {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.notification-icon {
+    display: none !important;
+}
+
+.header-profile {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.profile-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #e8efff !important;
+    color: #7890b5 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.profile-details {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+    .profile-details strong {
+        color: #172033 !important;
+        font-size: 10px !important;
+        line-height: 12px !important;
+        font-weight: 700 !important;
+    }
+
+    .profile-details span {
+        color: #667085 !important;
+        font-size: 8px !important;
+        line-height: 10px !important;
+        font-weight: 400 !important;
+    }
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-content {
+    padding: 0 !important;
+    background: #f8f9fc !important;
+}
+
+
+/* =========================================
+   MAIN DASHBOARD
+========================================= */
+
+.dashboard-main-content {
+    width: 100%;
+    padding: 0 22px;
+    background: #f8f9fc;
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.dashboard-stat-grid {
+    width: 100%;
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 9px;
+    row-gap: 8px;
+}
+
+
+/* =========================================
+   STATISTICS CARD
+========================================= */
+
+.dashboard-stat-card {
+    height: 118px;
+    min-height: 118px;
+    padding: 20px 17px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #fafaff;
+    border: 1px solid #d5dae4;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+
+    /* =========================================
+   STATISTICS CARD HOVER
+========================================= */
+
+    .dashboard-stat-card:hover {
+        transform: translateY(-3px);
+        border-color: #c5cfdf;
+        box-shadow: 0 5px 14px rgba(23, 32, 51, 0.08);
+    }
+
+
+/* =========================================
+   STAT CONTENT
+========================================= */
+
+.stat-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+/* =========================================
+   STAT ICON
+========================================= */
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   STAT ICON COLORS
+========================================= */
+
+.stat-icon-blue {
+    color: #2864e6;
+    background: #e8edff;
+}
+
+.stat-icon-green {
+    color: #12b76a;
+    background: #ddf6ec;
+}
+
+.stat-icon-orange {
+    color: #f79009;
+    background: #fff0df;
+}
+
+.stat-icon-red {
+    color: #f04438;
+    background: #ffe6e5;
+}
+
+.stat-icon-purple {
+    color: #6941c6;
+    background: #eee8ff;
+}
+
+.stat-icon-yellow {
+    color: #f79009;
+    background: #fff2df;
+}
+
+
+/* =========================================
+   STAT LABEL
+========================================= */
+
+.stat-label {
+    color: #172033;
+    font-size: 9px;
+    line-height: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   STAT VALUE
+========================================= */
+
+.stat-value {
+    font-size: 20px;
+    line-height: 23px;
+    font-weight: 700;
+}
+
+.stat-blue {
+    color: #2864e6;
+}
+
+.stat-green {
+    color: #12b76a;
+}
+
+.stat-orange {
+    color: #f79009;
+}
+
+.stat-red {
+    color: #f04438;
+}
+
+.stat-dark {
+    color: #172033;
+}
+
+
+/* =========================================
+   SECOND ROW
+========================================= */
+
+.dashboard-stat-card:nth-child(5) {
+    grid-column: 1;
+}
+
+.dashboard-stat-card:nth-child(6) {
+    grid-column: 2;
+}
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions-section {
+    width: 100%;
+    padding: 38px 0 28px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .quick-actions-section h2 {
+        margin: 0 0 20px;
+        color: #172033;
+        font-size: 15px;
+        line-height: 18px;
+        font-weight: 700;
+    }
+
+
+/* =========================================
+   QUICK ACTION GRID
+========================================= */
+
+.quick-actions-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+
+/* =========================================
+   QUICK ACTION BOX
+========================================= */
+
+.quick-action {
+    height: 95px;
+    width : 175px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    color: #f04438;
+    text-decoration: none;
+}
+
+
+    /* =========================================
+   QUICK ACTION
+   NO HOVER EFFECT
+========================================= */
+
+    .quick-action:hover {
+        color: #172033;
+        text-decoration: none;
+        background: #ffffff;
+        border-color: #dfe3eb;
+    }
+
+
+/* =========================================
+   QUICK ACTION ICON
+========================================= */
+
+.quick-action-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: none;
+    border-radius: 7px;
+    color: #252525;
+    font-size: 20px;
+}
+
+
+/* =========================================
+   QUICK ACTION TEXT
+========================================= */
+
+.quick-action > span {
+    color: #172033;
+    font-size: 10px;
+    line-height: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   RECENT REPORTS
+========================================= */
+
+.recent-reports-section {
+    width: 100%;
+    padding: 31px 0 34px;
+}
+
+    .recent-reports-section h2 {
+        margin: 0 0 13px;
+        color: #172033;
+        font-size: 17px;
+        line-height: 20px;
+        font-weight: 700;
+    }
+
+
+/* =========================================
+   RECENT REPORT CARD
+========================================= */
+
+.recent-report-card {
+    width: 100%;
+    height: 69px;
+    min-height: 69px;
+    margin-bottom: 10px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fafaff;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+
+    /* =========================================
+   RECENT REPORT HOVER
+========================================= */
+
+    .recent-report-card:hover {
+        transform: translateY(-2px);
+        border-color: #c5cfdf;
+        box-shadow: 0 4px 12px rgba(23, 32, 51, 0.07);
+    }
+
+
+/* =========================================
+   REPORT LEFT
+========================================= */
+
+.report-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .report-left strong {
+        color: #172033;
+        font-size: 14px;
+        line-height: 17px;
+        font-weight: 700;
+    }
+
+    .report-left span {
+        color: #98a2b3;
+        font-size: 9px;
+        line-height: 11px;
+        font-weight: 500;
+    }
+
+
+/* =========================================
+   REPORT RIGHT
+========================================= */
+
+.report-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+    .report-right strong {
+        font-size: 13px;
+        line-height: 15px;
+        font-weight: 700;
+    }
+
+    .report-right span {
+        color: #98a2b3;
+        font-size: 9px;
+        line-height: 11px;
+        font-weight: 500;
+    }
+
+
+/* =========================================
+   REPORT STATUS
+========================================= */
+
+.completed-status {
+    color: #12b76a;
+}
+
+.pending-status {
+    color: #f79009;
+}
+
+
+/* =========================================
+   DASHBOARD FOOTER
+========================================= */
+
+.dashboard-footer {
+    width: 100%;
+    margin: 0;
+    background: #151f33;
+    color: #ffffff;
+}
+
+.dashboard-footer-inner {
+    width: 100%;
+    padding: 34px 28px 26px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 45px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+    .footer-column h3 {
+        margin: 0 0 13px;
+        color: #ffffff;
+        font-size: 10px;
+        line-height: 13px;
+        font-weight: 600;
+    }
+
+    .footer-column p,
+    .footer-column a {
+        margin: 0 0 8px;
+        color: #aeb8ca;
+        font-size: 8px;
+        line-height: 12px;
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+        .footer-column a:hover {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+.footer-contact p {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.footer-contact i {
+    margin-top: 1px;
+    font-size: 9px;
+    color: #c4cbd7;
+}
+
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.footer-bottom {
+    width: 100%;
+    padding: 12px 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .footer-bottom span {
+        color: #8994a8;
+        font-size: 7px;
+        line-height: 9px;
+        font-weight: 400;
+    }
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(5, 1fr);
+        column-gap: 12px;
+    }
+
+    .dashboard-footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .dashboard-main-content {
+        padding: 0 16px;
+    }
+
+    .dashboard-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-stat-card:nth-child(5),
+    .dashboard-stat-card:nth-child(6) {
+        grid-column: auto;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 20px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .dashboard-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-footer-inner {
+        grid-template-columns: 1fr;
+    }
+}

@@ -11,7 +11,9 @@ namespace GeoTest.Pages.Application.Inventory
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            SiteMaster master = (SiteMaster)this.Master;
 
+            master.ActiveNavigation = "Inventory";
         }
     }
 }

@@ -13,7 +13,8 @@ namespace GeoTest.Pages.Application.Reports
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            SiteMaster master = (SiteMaster)this.Master;
+            master.ActiveNavigation = "Reports";
 
         }
 
