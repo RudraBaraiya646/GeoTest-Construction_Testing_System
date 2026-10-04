@@ -9,40 +9,59 @@
 
 .machines-page {
     width: 100%;
-    padding: 28px 28px 40px;
+    padding: 28px 32px 40px;
     background: #f7f8fc;
-    min-height: calc(100vh - 72px);
+    min-height: calc(100vh - 81px);
+    box-sizing: border-box;
 }
 
 
 /* =========================================================
-   PAGE HEADER
+   MACHINES HEADER INSIDE SITE.MASTER
+   ========================================================= */
+
+.machines-master-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+
+    /* PAGE TITLE */
+
+    .machines-master-header h1 {
+        margin: 0 !important;
+        color: #17233a !important;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        line-height: 28px !important;
+    }
+
+
+    /* PAGE DESCRIPTION */
+
+    .machines-master-header p {
+        margin: 3px 0 0 !important;
+        color: #718096 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        line-height: 16px !important;
+    }
+
+
+/* =========================================================
+   PAGE ACTION HEADER
    ========================================================= */
 
 .machines-header {
     width: 100%;
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    justify-content: flex-end;
+    align-items: center;
     margin-bottom: 25px;
-}
-
-
-/* LEFT SIDE */
-
-.machines-header-left h1 {
-    margin: 0;
-    color: #18243a;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 30px;
-}
-
-.machines-header-left p {
-    margin: 5px 0 0;
-    color: #7b8494;
-    font-size: 11px;
-    line-height: 17px;
 }
 
 
@@ -51,6 +70,7 @@
 .machines-header-right {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
 }
 
 
@@ -59,38 +79,41 @@
    ========================================================= */
 
 .add-machine-btn {
-    height: 32px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 0 14px;
+    padding: 0 16px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #2864e6;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
+
     .add-machine-btn:hover {
         background: #1f55c9;
     }
+
 
     .add-machine-btn:active {
         transform: translateY(1px);
     }
 
+
     .add-machine-btn i {
-        font-size: 11px;
+        font-size: 12px;
     }
 
 
 /* =========================================================
-   STATISTICS
+   MACHINE STATISTICS
    ========================================================= */
 
 .machine-statistics {
@@ -114,6 +137,7 @@
     display: flex;
     align-items: center;
     padding: 0 13px;
+    box-sizing: border-box;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
@@ -183,6 +207,7 @@
 
 .stat-title {
     color: #515968;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 9px;
     font-weight: 500;
     line-height: 12px;
@@ -193,18 +218,22 @@
 
 .stat-number {
     color: #2864e6;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 17px;
     font-weight: 700;
     line-height: 18px;
 }
 
+
 .stat-number-green {
     color: #0da46e;
 }
 
+
 .stat-number-orange {
     color: #ed951e;
 }
+
 
 .stat-number-red {
     color: #dc3b3b;
@@ -226,6 +255,7 @@
     gap: 18px;
     padding: 8px 10px;
     margin-bottom: 20px;
+    box-sizing: border-box;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
@@ -236,9 +266,10 @@
 
 .machine-search {
     position: relative;
-    width: 215px;
+    width: 255px;
     flex-shrink: 0;
 }
+
 
     .machine-search i {
         position: absolute;
@@ -250,9 +281,10 @@
         pointer-events: none;
     }
 
+
 .machine-search-input {
     width: 100%;
-    height: 28px;
+    height: 34px;
     padding: 0 10px 0 28px;
     border: 1px solid #d0d5df;
     border-radius: 5px;
@@ -260,12 +292,15 @@
     background: #ffffff;
     color: #343b49;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 11px;
+    box-sizing: border-box;
 }
+
 
     .machine-search-input::placeholder {
         color: #9aa2af;
     }
+
 
     .machine-search-input:focus {
         border-color: #2864e6;
@@ -277,18 +312,19 @@
    ========================================================= */
 
 .machine-filter {
-    height: 28px;
-    min-width: 110px;
-    padding: 0 9px;
+    height: 34px;
+    min-width: 130px;
+    padding: 0 10px;
     border: 1px solid #d0d5df;
     border-radius: 5px;
     outline: none;
     background: #ffffff;
     color: #424957;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     cursor: pointer;
 }
+
 
     .machine-filter:focus {
         border-color: #2864e6;
@@ -300,25 +336,27 @@
    ========================================================= */
 
 .clear-filters-btn {
-    height: 28px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 0 11px;
+    padding: 0 12px;
     margin-left: auto;
     border: 1px solid #d0d5df;
     border-radius: 5px;
     background: #ffffff;
     color: #596171;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
+    font-size: 10px;
     cursor: pointer;
 }
+
 
     .clear-filters-btn:hover {
         background: #f5f6f9;
     }
+
 
     .clear-filters-btn i {
         font-size: 10px;
@@ -358,12 +396,14 @@
         background: #f0f2fa;
     }
 
+
         .machines-table thead th {
             height: 52px;
             padding: 0 15px;
             text-align: left;
             vertical-align: middle;
             color: #687286;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 8px;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -381,14 +421,17 @@
         padding: 8px 15px;
         vertical-align: middle;
         color: #303746;
+        font-family: Arial, Helvetica, sans-serif;
         font-size: 9px;
         line-height: 13px;
         border-bottom: 1px solid #d9dde5;
     }
 
+
     .machines-table tbody tr:last-child td {
         border-bottom: none;
     }
+
 
     .machines-table tbody tr:hover {
         background: #fafbfe;
@@ -404,30 +447,36 @@
         width: 10%;
     }
 
+
     .machines-table th:nth-child(2),
     .machines-table td:nth-child(2) {
         width: 18%;
     }
+
 
     .machines-table th:nth-child(3),
     .machines-table td:nth-child(3) {
         width: 15%;
     }
 
+
     .machines-table th:nth-child(4),
     .machines-table td:nth-child(4) {
         width: 15%;
     }
+
 
     .machines-table th:nth-child(5),
     .machines-table td:nth-child(5) {
         width: 15%;
     }
 
+
     .machines-table th:nth-child(6),
     .machines-table td:nth-child(6) {
         width: 12%;
     }
+
 
     .machines-table th:nth-child(7),
     .machines-table td:nth-child(7) {
@@ -550,9 +599,11 @@
     transition: color 0.2s ease;
 }
 
+
     .action-btn:hover {
         color: #2864e6;
     }
+
 
 .delete-action:hover {
     color: #dc3b3b;
@@ -616,15 +667,6 @@
 
     .machines-page {
         padding: 20px 15px 30px;
-    }
-
-    .machines-header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .machines-header-left h1 {
-        font-size: 21px;
     }
 
     .machine-statistics {

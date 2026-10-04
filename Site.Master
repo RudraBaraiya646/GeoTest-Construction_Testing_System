@@ -89,7 +89,7 @@
 
                 <!-- MACHINES -->
 
-                <a href="#"
+                <a href="<%= ResolveUrl("~/Pages/Application/Machines.aspx") %>"
                    class="nav-item">
 
                     <i class="bi bi-tools"></i>
