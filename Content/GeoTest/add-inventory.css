@@ -1,6 +1,5 @@
 ﻿
 /* Add Inventory Page */
-
 .add-inventory-page {
     width: 100%;
     max-width: 950px;
@@ -21,7 +20,6 @@
     min-height: 52px;
     padding: 0 14px;
     background: #ffffff;
-    
     color: #222222;
     font-size: 12px;
     font-weight: 600;
@@ -29,12 +27,12 @@
     transition: background 0.2s, color 0.2s;
 }
 
-.add-back-btn:hover {
-    background: #f0f4fb;
-    color: #245bd7;
-    border-radius:10px;
-    text-decoration: none;
-}
+    .add-back-btn:hover {
+        background: #f0f4fb;
+        color: #245bd7;
+        border-radius: 10px;
+        text-decoration: none;
+    }
 
 
 /* Page Heading */
@@ -43,18 +41,18 @@
     margin-bottom: 20px;
 }
 
-.add-page-heading h1 {
-    margin: 0 0 6px;
-    font-size: 21px;
-    font-weight: 700;
-}
+    .add-page-heading h1 {
+        margin: 0 0 6px;
+        font-size: 21px;
+        font-weight: 700;
+    }
 
-.add-page-heading p {
-    margin: 0;
-    color: #7b879c;
-    font-size: 12px;
-    font-weight: 400;
-}
+    .add-page-heading p {
+        margin: 0;
+        color: #7b879c;
+        font-size: 12px;
+        font-weight: 400;
+    }
 
 
 /* Form Card */
@@ -94,12 +92,12 @@
     min-width: 0;
 }
 
-.form-group > label {
-    margin-bottom: 7px;
-    color: #586477;
-    font-size: 13px;
-    font-weight: 600;
-}
+    .form-group > label {
+        margin-bottom: 7px;
+        color: #586477;
+        font-size: 13px;
+        font-weight: 600;
+    }
 
 .required {
     color: #dc3545;
@@ -116,13 +114,12 @@
     color: #374151;
     font-family: Arial, sans-serif;
     font-size: 12px;
-    font-weight:545;
+    font-weight: 545;
     box-sizing: border-box;
 }
 
 .form-group input::placeholder {
     color: #9aa9bd;
-
 }
 
 .form-group input:focus,
@@ -152,21 +149,21 @@
     transition: background 0.2s, border-color 0.2s;
 }
 
-.image-upload-box i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    background: #e7edff;
-    border-radius: 50%;
-    font-size: 16px;
-}
+    .image-upload-box i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        background: #e7edff;
+        border-radius: 50%;
+        font-size: 16px;
+    }
 
-.image-upload-box:hover {
-    background: #eef4ff;
-    border-color: #2864e8;
-}
+    .image-upload-box:hover {
+        background: #eef4ff;
+        border-color: #2864e8;
+    }
 
 .image-file-input {
     display: none;
@@ -207,12 +204,12 @@
     text-decoration: none;
 }
 
-.cancel-item-btn:hover {
-    background: #f1f4f8;
-    border-color: #b9c3d1;
-    color: #111827;
-    text-decoration: none;
-}
+    .cancel-item-btn:hover {
+        background: #f1f4f8;
+        border-color: #b9c3d1;
+        color: #111827;
+        text-decoration: none;
+    }
 
 .save-item-btn {
     background: #2864e8;
@@ -220,10 +217,10 @@
     color: #ffffff;
 }
 
-.save-item-btn:hover {
-    background: #1e50c5;
-    border-color: #1e50c5;
-}
+    .save-item-btn:hover {
+        background: #1e50c5;
+        border-color: #1e50c5;
+    }
 
 
 /* Laptop and Smaller Screens */
@@ -258,42 +255,16 @@
 }
 
 
+/* =========================================================
+   FORM VALIDATION
+   Added to match Generate Report validation styling
+========================================================= */
 
-
-/* Validation Error Summary */
-
-.validation-summary {
-    margin-bottom: 16px;
-    padding: 12px 15px;
-    background: #fff1f1;
-    border: 1px solid #f3caca;
-    border-radius: 6px;
-    color: #c62828;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.validation-list {
-    margin: 6px 0 0;
-    padding-left: 20px;
-}
-
-    .validation-list li {
-        margin-bottom: 3px;
-    }
-
-
-/* Validation Success */
-
-.validation-success {
+.add-validation-error {
     display: block;
-    margin-bottom: 15px;
-    padding: 10px 12px;
-    background: #e7f8ed;
-    border: 1px solid #b9e8c8;
-    border-radius: 6px;
-    color: #217a43;
-    font-size: 12px;
+    margin-top: 2px;
+    color: #dc3545;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 15px;
 }
-
-
