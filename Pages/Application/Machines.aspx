@@ -1,4 +1,17 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machines" %>
+<asp:Content ID="MachinesHeader"
+             ContentPlaceHolderID="HeaderContent"
+             runat="server">
+
+    <div class="machines-master-header">
+
+        <h1>Machines</h1>
+
+        <p>Manage testing equipment and calibration details.</p>
+
+    </div>
+
+</asp:Content>
 <asp:Content ID="Content1"
              ContentPlaceHolderID="MainContent"
              runat="server">
@@ -18,17 +31,6 @@
              ================================ -->
 
         <div class="machines-header">
-
-            <div class="machines-header-left">
-
-                <h1>Machines</h1>
-
-                <p>
-                    Manage testing equipment and calibration details.
-                </p>
-
-            </div>
-
 
             <div class="machines-header-right">
 
