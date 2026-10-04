@@ -16,6 +16,9 @@
 
     <title>Reset Password - GeoTest</title>
 
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
     <link href="<%= ResolveUrl("~/Content/GeoTest/reset-password.css") %>"
           rel="stylesheet" />
 
@@ -27,13 +30,11 @@
 
     <div class="reset-page">
 
-
         <!-- =====================================
              LEFT SIDE
         ====================================== -->
 
         <div class="reset-left">
-
 
             <!-- BRAND -->
 
@@ -75,9 +76,7 @@
 
             </div>
 
-
         </div>
-
 
 
         <!-- =====================================
@@ -86,11 +85,9 @@
 
         <div class="reset-right">
 
-
             <!-- RESET PASSWORD CARD -->
 
             <div class="reset-card">
-
 
                 <!-- HEADING -->
 
@@ -109,7 +106,7 @@
                 <div class="form-group">
 
                     <label>
-                        New Password
+                        New Password <span class="required-star">*</span>
                     </label>
 
                     <div class="password-box">
@@ -122,15 +119,19 @@
                             placeholder="Enter new password">
                         </asp:TextBox>
 
-                        <span
-                            class="password-icon"
-                            onclick="togglePassword('txtNewPassword', this)">
-
-                            👁
-
-                        </span>
+                        <i class="bi bi-eye-slash password-icon"></i>
 
                     </div>
+
+                    <asp:RequiredFieldValidator
+                        ID="valNewPasswordRequired"
+                        runat="server"
+                        ControlToValidate="txtNewPassword"
+                        ValidationGroup="ResetPassword"
+                        ErrorMessage="New password is required."
+                        CssClass="reset-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
 
                 </div>
 
@@ -140,7 +141,7 @@
                 <div class="form-group">
 
                     <label>
-                        Confirm Password
+                        Confirm Password <span class="required-star">*</span>
                     </label>
 
                     <div class="password-box">
@@ -153,15 +154,32 @@
                             placeholder="Confirm new password">
                         </asp:TextBox>
 
-                        <span
-                            class="password-icon"
-                            onclick="togglePassword('txtConfirmPassword', this)">
-
-                            👁
-
-                        </span>
+                        <i class="bi bi-eye-slash password-icon"></i>
 
                     </div>
+
+                    <asp:RequiredFieldValidator
+                        ID="valConfirmPasswordRequired"
+                        runat="server"
+                        ControlToValidate="txtConfirmPassword"
+                        ValidationGroup="ResetPassword"
+                        ErrorMessage="Please confirm your password."
+                        CssClass="reset-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:CompareValidator
+                        ID="valPasswordMatch"
+                        runat="server"
+                        ControlToValidate="txtConfirmPassword"
+                        ControlToCompare="txtNewPassword"
+                        Operator="Equal"
+                        Type="String"
+                        ValidationGroup="ResetPassword"
+                        ErrorMessage="Passwords do not match."
+                        CssClass="reset-validation-error"
+                        Display="Dynamic">
+                    </asp:CompareValidator>
 
                 </div>
 
@@ -173,7 +191,9 @@
                     runat="server"
                     Text="Reset Password"
                     CssClass="reset-button"
-                    PostBackUrl="Login.aspx" />
+                    CausesValidation="true"
+                    ValidationGroup="ResetPassword"
+                    OnClick="btnResetPassword_Click" />
 
 
                 <!-- LOGIN -->
@@ -188,40 +208,11 @@
 
                 </div>
 
-
             </div>
-
 
         </div>
 
-
     </div>
-
-
-    <!-- PASSWORD TOGGLE -->
-
-    <script>
-
-        function togglePassword(inputId, icon) {
-
-            var input = document.getElementById(inputId);
-
-            if (input.type === "password") {
-
-                input.type = "text";
-
-                icon.textContent = "👁";
-
-            } else {
-
-                input.type = "password";
-
-                icon.textContent = "👁";
-
-            }
-        }
-
-    </script>
 
 </form>
 

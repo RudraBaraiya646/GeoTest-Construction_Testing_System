@@ -19,19 +19,16 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-    <!-- External CSS -->
     <link href="<%= ResolveUrl("~/Content/GeoTest/otp-verification.css") %>"
           rel="stylesheet" />
 
 </head>
-
 
 <body>
 
 <form id="form1" runat="server">
 
     <div class="otp-page">
-
 
         <!-- =====================================
              LEFT SIDE
@@ -84,9 +81,7 @@
 
         <div class="otp-right">
 
-
             <div class="otp-card">
-
 
                 <!-- SHIELD -->
 
@@ -103,7 +98,6 @@
                     Secure Your Account
                 </h2>
 
-
                 <p class="otp-description">
                     Verify your email address<br />
                     to continue using GeoTest.
@@ -116,12 +110,10 @@
                     Enter OTP For Verification!
                 </div>
 
-
                 <p class="verification-description">
                     We've sent a 6-digit verification code<br />
                     to your email.
                 </p>
-
 
                 <p class="verification-instruction">
                     Enter the code below to continue.
@@ -177,6 +169,19 @@
                 </div>
 
 
+                <!-- OTP VALIDATION -->
+
+                <asp:CustomValidator
+                    ID="valOTP"
+                    runat="server"
+                    ValidationGroup="OTPVerification"
+                    ErrorMessage="Please enter all 6 digits of the OTP."
+                    CssClass="otp-validation-error"
+                    Display="Dynamic"
+                    OnServerValidate="valOTP_ServerValidate">
+                </asp:CustomValidator>
+
+
                 <!-- RESEND -->
 
                 <div class="resend-text">
@@ -196,9 +201,12 @@
                     ID="btnVerify"
                     runat="server"
                     Text="Verify &amp; Sign In"
-                    CssClass="verify-button" 
-                    postbackurl="../Application/Dashboard.aspx"
-                    />
+                    CssClass="verify-button"
+                    CausesValidation="true"
+                    ValidationGroup="OTPVerification"
+                    OnClick="btnVerify_Click"
+                    PostBackUrl="../Application/Dashboard/Dashboard.aspx" />
+
 
                 <!-- BACK -->
 
@@ -210,7 +218,6 @@
                     Back to Sign Up
 
                 </a>
-
 
             </div>
 

@@ -31,5 +31,19 @@ namespace GeoTest.Pages.Application.Inventory
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlStockFilter;
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new GeoTest.SiteMaster Master
+        {
+            get
+            {
+                return ((GeoTest.SiteMaster)(base.Master));
+            }
+        }
     }
 }

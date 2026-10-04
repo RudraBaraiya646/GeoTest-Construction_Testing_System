@@ -5,6 +5,8 @@
     CodeBehind="Inventory.aspx.cs"
     Inherits="GeoTest.Pages.Application.Inventory.Inventory" %>
 
+<%@ MasterType VirtualPath="~/Site.Master" %>
+
 
 
 

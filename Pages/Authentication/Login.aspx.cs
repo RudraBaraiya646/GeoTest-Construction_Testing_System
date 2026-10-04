@@ -8,5 +8,15 @@ namespace GeoTest.Pages.Authentication
         {
 
         }
+
+        protected void btnLogin_Click(object sender, EventArgs e)
+        {
+            Page.Validate("Login");
+
+            if (Page.IsValid)
+            {
+                Response.Redirect("../Application/Dashboard.aspx");
+            }
+        }
     }
 }

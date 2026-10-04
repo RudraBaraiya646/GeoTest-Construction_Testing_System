@@ -659,28 +659,15 @@
                 </h4>
 
                 <p>
-                    📧 info@geotest.com
+                     geotest@gmail.com
                 </p>
 
                 <p>
-                    📞 +91 XXXXX XXXXX
+                     +91 12345 67890
                 </p>
 
                 <p>
-                    📍 Gujarat, India
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <div class="container footer-bottom-container">
-
-                <p>
-                    © 2026 GeoTest. All Rights Reserved.
+                     Gujarat, India
                 </p>
 
             </div>

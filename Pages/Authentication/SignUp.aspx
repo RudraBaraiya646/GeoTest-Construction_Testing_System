@@ -31,9 +31,13 @@
 
     <div class="signup-page">
 
+        <!-- =====================================
+             LEFT SIDE
+        ====================================== -->
 
         <div class="signup-left">
 
+            <!-- BRAND -->
 
             <div class="brand">
 
@@ -56,6 +60,8 @@
             </div>
 
 
+            <!-- LEFT CONTENT -->
+
             <div class="signup-left-content">
 
                 <h1>
@@ -71,29 +77,32 @@
 
             </div>
 
-
         </div>
 
 
+        <!-- =====================================
+             RIGHT SIDE
+        ====================================== -->
+
         <div class="signup-right">
 
-
             <div class="signup-card">
-
 
                 <h2>
                     Welcome To GeoTest!
                 </h2>
 
                 <p class="card-subtitle">
-                    Sign in to continue
+                    Create your account to continue
                 </p>
 
+
+                <!-- EMAIL -->
 
                 <div class="form-group">
 
                     <label>
-                        Email Address
+                        Email Address <span class="required-star">*</span>
                     </label>
 
                     <asp:TextBox
@@ -103,13 +112,36 @@
                         placeholder="Enter your email">
                     </asp:TextBox>
 
+                    <asp:RequiredFieldValidator
+                        ID="valEmailRequired"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ValidationGroup="SignUp"
+                        ErrorMessage="Email address is required."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:RegularExpressionValidator
+                        ID="valEmailFormat"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ValidationGroup="SignUp"
+                        ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                        ErrorMessage="Please enter a valid email address."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
+
                 </div>
 
+
+                <!-- PASSWORD -->
 
                 <div class="form-group">
 
                     <label>
-                        Password
+                        Password <span class="required-star">*</span>
                     </label>
 
                     <div class="password-box">
@@ -126,13 +158,25 @@
 
                     </div>
 
+                    <asp:RequiredFieldValidator
+                        ID="valPasswordRequired"
+                        runat="server"
+                        ControlToValidate="txtPassword"
+                        ValidationGroup="SignUp"
+                        ErrorMessage="Password is required."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
                 </div>
 
+
+                <!-- CONFIRM PASSWORD -->
 
                 <div class="form-group">
 
                     <label>
-                        Confirm Password
+                        Confirm Password <span class="required-star">*</span>
                     </label>
 
                     <div class="password-box">
@@ -149,8 +193,33 @@
 
                     </div>
 
+                    <asp:RequiredFieldValidator
+                        ID="valConfirmPasswordRequired"
+                        runat="server"
+                        ControlToValidate="txtConfirmPassword"
+                        ValidationGroup="SignUp"
+                        ErrorMessage="Please confirm your password."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:CompareValidator
+                        ID="valConfirmPasswordMatch"
+                        runat="server"
+                        ControlToValidate="txtConfirmPassword"
+                        ControlToCompare="txtPassword"
+                        ValidationGroup="SignUp"
+                        Operator="Equal"
+                        Type="String"
+                        ErrorMessage="Passwords do not match."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:CompareValidator>
+
                 </div>
 
+
+                <!-- REMEMBER ME -->
 
                 <div class="remember-row">
 
@@ -164,13 +233,20 @@
 
                 </div>
 
+
+                <!-- SIGN UP -->
+
                 <asp:Button
                     ID="btnSignUp"
                     runat="server"
                     Text="Sign Up"
                     CssClass="signup-button"
-                    PostBackUrl="../Authentication/OTPVerification.aspx" />
+                    CausesValidation="true"
+                    ValidationGroup="SignUp"
+                    OnClick="btnSignUp_Click" />
 
+
+                <!-- LOGIN -->
 
                 <div class="login-link">
 
@@ -182,12 +258,9 @@
 
                 </div>
 
-
             </div>
 
-
         </div>
-
 
     </div>
 

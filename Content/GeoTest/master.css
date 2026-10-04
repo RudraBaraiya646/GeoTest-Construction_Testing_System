@@ -207,8 +207,8 @@ body {
    ========================================================= */
 
     .nav-item.active {
-        background: #0b2647;
-        color: #ffffff;
+        background: #0b2647 !important;
+        color: #ffffff !important;
     }
 
 

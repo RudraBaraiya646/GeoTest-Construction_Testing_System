@@ -27,13 +27,11 @@
 
     <div class="forgot-page">
 
-
         <!-- =====================================
              LEFT SIDE
         ====================================== -->
 
         <div class="forgot-left">
-
 
             <!-- BRAND -->
 
@@ -75,9 +73,7 @@
 
             </div>
 
-
         </div>
-
 
 
         <!-- =====================================
@@ -86,11 +82,9 @@
 
         <div class="forgot-right">
 
-
             <!-- FORGOT PASSWORD CARD -->
 
             <div class="forgot-card">
-
 
                 <!-- HEADING -->
 
@@ -109,7 +103,7 @@
                 <div class="form-group">
 
                     <label>
-                        Email Address
+                        Email Address <span class="required-star">*</span>
                     </label>
 
                     <asp:TextBox
@@ -119,6 +113,27 @@
                         TextMode="Email"
                         placeholder="Enter your email">
                     </asp:TextBox>
+
+                    <asp:RequiredFieldValidator
+                        ID="valEmailRequired"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ValidationGroup="ForgotPassword"
+                        ErrorMessage="Email address is required."
+                        CssClass="forgot-validation-error"
+                        Display="Dynamic">
+                    </asp:RequiredFieldValidator>
+
+                    <asp:RegularExpressionValidator
+                        ID="valEmailFormat"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ValidationGroup="ForgotPassword"
+                        ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                        ErrorMessage="Please enter a valid email address."
+                        CssClass="forgot-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
 
                 </div>
 
@@ -130,7 +145,9 @@
                     runat="server"
                     Text="Send OTP"
                     CssClass="forgot-button"
-                    PostBackUrl="ForgotPassOtp.aspx" />
+                    CausesValidation="true"
+                    ValidationGroup="ForgotPassword"
+                    OnClick="btnSendOTP_Click" />
 
 
                 <!-- LOGIN -->
@@ -145,12 +162,9 @@
 
                 </div>
 
-
             </div>
 
-
         </div>
-
 
     </div>
 

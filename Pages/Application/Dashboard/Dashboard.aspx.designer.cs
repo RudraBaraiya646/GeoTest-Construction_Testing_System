@@ -7,11 +7,25 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace GeoTest.Pages
+namespace GeoTest.Pages.Application.Dashboard
 {
 
 
     public partial class Dashboard
     {
+
+        /// <summary>
+        /// Master property.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated property.
+        /// </remarks>
+        public new GeoTest.SiteMaster Master
+        {
+            get
+            {
+                return ((GeoTest.SiteMaster)(base.Master));
+            }
+        }
     }
 }
