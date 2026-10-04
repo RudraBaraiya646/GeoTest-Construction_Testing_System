@@ -838,10 +838,7 @@
 
             <div class="employee-form-footer">
 
-                <a href="Employees.aspx"
-                   class="back-button">
-                    Back
-                </a>
+                
 
 
                 <div class="employee-footer-actions">

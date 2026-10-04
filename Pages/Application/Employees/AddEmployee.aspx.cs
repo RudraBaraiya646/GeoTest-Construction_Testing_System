@@ -1,5 +1,5 @@
-﻿using System;
-using System.Globalization;
+﻿
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -9,76 +9,60 @@ namespace GeoTest.Pages.Application.Employees
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Do not perform additional actions on initial page load.
         }
-
-
-        protected void btnSaveEmployee_Click(object sender, EventArgs e)
-        {
-            Page.Validate("AddEmployee");
-
-            if (Page.IsValid)
-            {
-                lblFormMessage.Text = "Employee added successfully!";
-                lblFormMessage.CssClass = "employee-form-message employee-success-message";
-
-                // Database saving will be added later.
-            }
-        }
-
 
         protected void valDateOfJoiningFuture_ServerValidate(
             object source,
             ServerValidateEventArgs args)
         {
-            if (string.IsNullOrWhiteSpace(args.Value))
-            {
-                args.IsValid = true;
-                return;
-            }
+            DateTime joiningDate;
 
-            DateTime dateOfJoining;
-
-            if (DateTime.TryParseExact(
-                args.Value,
-                "yyyy-MM-dd",
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out dateOfJoining))
+            if (DateTime.TryParse(args.Value, out joiningDate))
             {
-                args.IsValid = dateOfJoining.Date <= DateTime.Today;
+                args.IsValid = joiningDate.Date <= DateTime.Today;
             }
             else
             {
-                args.IsValid = true;
+                args.IsValid = false;
             }
         }
-
 
         protected void valDateOfBirth_ServerValidate(
             object source,
             ServerValidateEventArgs args)
         {
+            // Date of birth is optional.
             if (string.IsNullOrWhiteSpace(args.Value))
             {
                 args.IsValid = true;
                 return;
             }
 
-            DateTime dateOfBirth;
+            DateTime birthDate;
 
-            if (DateTime.TryParseExact(
-                args.Value,
-                "yyyy-MM-dd",
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out dateOfBirth))
+            if (DateTime.TryParse(args.Value, out birthDate))
             {
-                args.IsValid = dateOfBirth.Date <= DateTime.Today;
+                args.IsValid = birthDate.Date <= DateTime.Today;
             }
             else
             {
-                args.IsValid = true;
+                args.IsValid = false;
             }
+        }
+
+        protected void btnSaveEmployee_Click(object sender, EventArgs e)
+        {
+            Page.Validate("AddEmployee");
+
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            // Form validation passed.
+            // Database insertion can be added here.
+            
         }
     }
 }

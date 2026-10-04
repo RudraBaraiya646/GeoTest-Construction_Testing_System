@@ -1,5 +1,7 @@
-﻿using System;
+﻿
+using System;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace GeoTest.Pages
 {
@@ -7,30 +9,30 @@ namespace GeoTest.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Do not validate when the page initially loads.
-            // Validation will happen only when Save Machine is clicked.
-
-            if (!IsPostBack)
-            {
-                // Initial page-load code goes here if needed.
-            }
+            // No validation is performed on initial page load.
         }
 
         protected void btnSaveMachine_Click(object sender, EventArgs e)
         {
-            // Run ASP.NET validation only when Save Machine is clicked.
+            // Validate only the machine form.
             Page.Validate("MachineValidation");
 
-            // Stop if any validation fails.
+            // Keep entered values if validation fails.
             if (!Page.IsValid)
             {
                 return;
             }
 
-            // =====================================================
-            // MACHINE SAVE CODE
-            // =====================================================
-            // Put your database insert code here later.
+            // =========================================
+            // MACHINE SAVE LOGIC
+            // Database insertion can be added here.
+            // =========================================
+
+            // Redirect to a fresh page after valid submission.
+            // This clears the form and prevents resubmission
+            // of the previous POST when the page is refreshed.
+            Response.Redirect(Request.RawUrl, false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }

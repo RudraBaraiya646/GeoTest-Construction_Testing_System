@@ -141,15 +141,6 @@ namespace GeoTest.Pages
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvPurchaseDate;
 
         /// <summary>
-        /// revPurchaseDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revPurchaseDate;
-
-        /// <summary>
         /// txtPurchasePrice control.
         /// </summary>
         /// <remarks>
@@ -231,15 +222,6 @@ namespace GeoTest.Pages
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvCalibrationDate;
 
         /// <summary>
-        /// revCalibrationDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revCalibrationDate;
-
-        /// <summary>
         /// txtRemarks control.
         /// </summary>
         /// <remarks>
@@ -256,15 +238,6 @@ namespace GeoTest.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuMachineImage;
-
-        /// <summary>
-        /// btnBack control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnBack;
 
         /// <summary>
         /// btnCancel control.

@@ -15,17 +15,12 @@ namespace GeoTest.Pages.Application
     {
 
         /// <summary>
-        /// Master property.
+        /// btnAddMachine control.
         /// </summary>
         /// <remarks>
-        /// Auto-generated property.
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        public new GeoTest.SiteMaster Master
-        {
-            get
-            {
-                return ((GeoTest.SiteMaster)(base.Master));
-            }
-        }
+        protected global::System.Web.UI.WebControls.Button btnAddMachine;
     }
 }

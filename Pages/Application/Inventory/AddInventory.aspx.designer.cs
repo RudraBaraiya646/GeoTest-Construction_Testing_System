@@ -60,6 +60,15 @@ namespace GeoTest.Pages.Application.Inventory
         protected global::System.Web.UI.WebControls.DropDownList ddlUnit;
 
         /// <summary>
+        /// valUnit control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valUnit;
+
+        /// <summary>
         /// txtMinimumStock control.
         /// </summary>
         /// <remarks>
@@ -67,6 +76,24 @@ namespace GeoTest.Pages.Application.Inventory
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtMinimumStock;
+
+        /// <summary>
+        /// valMinimumStockRequired control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valMinimumStockRequired;
+
+        /// <summary>
+        /// valMinimumStockFormat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator valMinimumStockFormat;
 
         /// <summary>
         /// txtSupplier control.
@@ -87,6 +114,15 @@ namespace GeoTest.Pages.Application.Inventory
         protected global::System.Web.UI.WebControls.TextBox txtItemName;
 
         /// <summary>
+        /// valItemName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valItemName;
+
+        /// <summary>
         /// ddlCategory control.
         /// </summary>
         /// <remarks>
@@ -94,6 +130,15 @@ namespace GeoTest.Pages.Application.Inventory
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlCategory;
+
+        /// <summary>
+        /// valCategory control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valCategory;
 
         /// <summary>
         /// txtCurrentStock control.
@@ -105,6 +150,24 @@ namespace GeoTest.Pages.Application.Inventory
         protected global::System.Web.UI.WebControls.TextBox txtCurrentStock;
 
         /// <summary>
+        /// valCurrentStockRequired control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valCurrentStockRequired;
+
+        /// <summary>
+        /// valCurrentStockFormat control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator valCurrentStockFormat;
+
+        /// <summary>
         /// txtStorageLocation control.
         /// </summary>
         /// <remarks>
@@ -112,6 +175,15 @@ namespace GeoTest.Pages.Application.Inventory
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtStorageLocation;
+
+        /// <summary>
+        /// valStorageLocation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator valStorageLocation;
 
         /// <summary>
         /// txtPurchaseDate control.

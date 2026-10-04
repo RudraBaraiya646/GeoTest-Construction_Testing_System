@@ -1,4 +1,4 @@
-﻿/* =========================================
+﻿ /* =========================================
    INVENTORY PAGE
    ========================================= */
 
@@ -158,8 +158,8 @@
    ========================================= */
 
 .add-inventory-btn {
-    width: 204px;
-    height: 44px;
+    width: 180px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -193,6 +193,7 @@
 
 .inventory-list {
     width: 100%;
+    max-width:1200px;
     display: flex;
     flex-direction: column;
     gap: 12px;

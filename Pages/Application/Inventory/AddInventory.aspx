@@ -36,7 +36,7 @@
 
         <div class="add-inventory-card">
 
-            <!-- Validation Messages -->
+            <!-- Existing Validation Messages -->
 
             <asp:Panel
                 ID="pnlValidationErrors"
@@ -54,19 +54,23 @@
             </asp:Panel>
 
 
+            <!-- FORM MESSAGE -->
+
             <asp:Label
                 ID="lblFormMessage"
                 runat="server"
                 EnableViewState="false" />
 
 
-            <!-- Form Fields -->
+            <!-- FORM FIELDS -->
 
             <div class="add-inventory-form">
 
-                <!-- Left Column -->
+                <!-- LEFT COLUMN -->
 
                 <div class="form-column">
+
+                    <!-- ITEM IMAGE -->
 
                     <div class="form-group">
 
@@ -86,6 +90,8 @@
 
                     </div>
 
+
+                    <!-- UNIT -->
 
                     <div class="form-group">
 
@@ -109,8 +115,20 @@
 
                         </asp:DropDownList>
 
+                        <asp:RequiredFieldValidator
+                            ID="valUnit"
+                            runat="server"
+                            ControlToValidate="ddlUnit"
+                            InitialValue=""
+                            ErrorMessage="Please select a unit."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- MINIMUM STOCK -->
 
                     <div class="form-group">
 
@@ -129,8 +147,29 @@
                             MaxLength="8"
                             placeholder="e.g. 20" />
 
+                        <asp:RequiredFieldValidator
+                            ID="valMinimumStockRequired"
+                            runat="server"
+                            ControlToValidate="txtMinimumStock"
+                            ErrorMessage="Please enter the minimum stock level."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
+                        <asp:RegularExpressionValidator
+                            ID="valMinimumStockFormat"
+                            runat="server"
+                            ControlToValidate="txtMinimumStock"
+                            ValidationExpression="^[0-9]{1,8}$"
+                            ErrorMessage="Minimum stock must be a whole number between 0 and 99999999."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- SUPPLIER (OPTIONAL) -->
 
                     <div class="form-group">
 
@@ -149,9 +188,11 @@
                 </div>
 
 
-                <!-- Right Column -->
+                <!-- RIGHT COLUMN -->
 
                 <div class="form-column">
+
+                    <!-- ITEM NAME -->
 
                     <div class="form-group">
 
@@ -167,8 +208,19 @@
                             MaxLength="100"
                             placeholder="e.g. Cement (OPC 53 Grade)" />
 
+                        <asp:RequiredFieldValidator
+                            ID="valItemName"
+                            runat="server"
+                            ControlToValidate="txtItemName"
+                            ErrorMessage="Please enter the item name."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- CATEGORY -->
 
                     <div class="form-group">
 
@@ -197,8 +249,20 @@
 
                         </asp:DropDownList>
 
+                        <asp:RequiredFieldValidator
+                            ID="valCategory"
+                            runat="server"
+                            ControlToValidate="ddlCategory"
+                            InitialValue=""
+                            ErrorMessage="Please select a category."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- CURRENT STOCK -->
 
                     <div class="form-group">
 
@@ -217,8 +281,29 @@
                             MaxLength="8"
                             placeholder="e.g. 50" />
 
+                        <asp:RequiredFieldValidator
+                            ID="valCurrentStockRequired"
+                            runat="server"
+                            ControlToValidate="txtCurrentStock"
+                            ErrorMessage="Please enter the current stock."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
+                        <asp:RegularExpressionValidator
+                            ID="valCurrentStockFormat"
+                            runat="server"
+                            ControlToValidate="txtCurrentStock"
+                            ValidationExpression="^[0-9]{1,8}$"
+                            ErrorMessage="Current stock must be a whole number between 0 and 99999999."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- STORAGE LOCATION -->
 
                     <div class="form-group">
 
@@ -234,8 +319,19 @@
                             MaxLength="100"
                             placeholder="e.g. Godown - A" />
 
+                        <asp:RequiredFieldValidator
+                            ID="valStorageLocation"
+                            runat="server"
+                            ControlToValidate="txtStorageLocation"
+                            ErrorMessage="Please enter the storage location."
+                            CssClass="add-validation-error"
+                            Display="Dynamic"
+                            ValidationGroup="AddInventory" />
+
                     </div>
 
+
+                    <!-- PURCHASE DATE (OPTIONAL) -->
 
                     <div class="form-group">
 
@@ -255,7 +351,10 @@
             </div>
 
 
-            <!-- Form Buttons -->
+            
+
+
+            <!-- FORM BUTTONS -->
 
             <div class="form-footer">
 
@@ -268,7 +367,8 @@
                     runat="server"
                     Text="Save Item"
                     CssClass="save-item-btn"
-                    CausesValidation="false"
+                    CausesValidation="true"
+                    ValidationGroup="AddInventory"
                     OnClick="btnSaveItem_Click" />
 
             </div>

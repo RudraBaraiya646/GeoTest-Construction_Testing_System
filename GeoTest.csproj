@@ -141,6 +141,7 @@
     <Content Include="Images\GeoTest - logo.png" />
     <Content Include="Images\Steel-TMT-Bar.png" />
     <Content Include="Images\testing-laboratory.png" />
+    <Content Include="Pages\Application\AddMachine.aspx" />
     <Content Include="Pages\Application\Dashboard\Dashboard.aspx" />
     <Content Include="Pages\AddMachine.aspx" />
     <Content Include="Pages\Application\Dashboard.aspx" />
@@ -229,6 +230,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Application\AddMachine.aspx.cs">
+      <DependentUpon>AddMachine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Application\AddMachine.aspx.designer.cs">
     <Compile Include="Pages\Application\Dashboard\Dashboard.aspx.cs">
     <Compile Include="Pages\AddMachine.aspx.cs">
       <DependentUpon>AddMachine.aspx</DependentUpon>
