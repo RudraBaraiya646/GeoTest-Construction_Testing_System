@@ -204,7 +204,8 @@
                     CssClass="verify-button"
                     CausesValidation="true"
                     ValidationGroup="OTPVerification"
-                    OnClick="btnVerify_Click" />
+                    OnClick="btnVerify_Click"
+                    PostBackUrl="../Application/Dashboard/Dashboard.aspx" />
 
 
                 <!-- BACK -->

@@ -200,7 +200,8 @@
                     CssClass="login-button"
                     CausesValidation="true"
                     ValidationGroup="Login"
-                    OnClick="btnLogin_Click" />
+                    OnClick="btnLogin_Click" 
+                    PostBackUrl="../Application/Dashboard/Dashboard.aspx"/>
 
 
                 <!-- SIGN UP -->
