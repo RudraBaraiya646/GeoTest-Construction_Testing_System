@@ -111,7 +111,7 @@
                 <div class="stat-card-content">
 
                     <span class="stat-label">
-                        Inactive Machine:
+                        Inactive Machine
                     </span>
 
                     <span class="stat-value stat-orange">
@@ -157,10 +157,10 @@
                 <div class="stat-card-content">
 
                     <span class="stat-label">
-                        total employees
+                        Total Employees
                     </span>
 
-                    <span class="stat-value stat-dark">
+                    <span class="stat-value stat-Purple">
                         32
                     </span>
 
@@ -180,10 +180,10 @@
                 <div class="stat-card-content">
 
                     <span class="stat-label">
-                        ON LEAVE
+                        On Leave
                     </span>
 
-                    <span class="stat-value stat-dark">
+                    <span class="stat-value stat-yellow">
                         3
                     </span>
 

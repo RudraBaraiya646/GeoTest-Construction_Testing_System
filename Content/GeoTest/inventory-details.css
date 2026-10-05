@@ -1,15 +1,14 @@
-﻿
-/* Page */
-
-.item-details-page {
+﻿.item-details-page {
     padding: 16px 15px 30px;
     color: #111111;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
 
 
-/* Back to Inventory */
+/* =========================================================
+   BACK TO INVENTORY
+   ========================================================= */
 
 .back-inventory-btn {
     display: flex;
@@ -33,7 +32,9 @@
     }
 
 
-/* Heading */
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
 
 .details-heading {
     margin: 0 0 30px 0;
@@ -53,11 +54,13 @@
     }
 
 
-/* Item Summary Card */
+/* =========================================================
+   ITEM SUMMARY
+   ========================================================= */
 
 .item-summary {
     display: flex;
-    width:100%;
+    width: 100%;
     align-items: center;
     min-height: 128px;
     padding: 8px 18px;
@@ -67,9 +70,6 @@
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     box-sizing: border-box;
 }
-
-
-/* Item Image */
 
 .details-item-image {
     width: 117px;
@@ -89,9 +89,6 @@
         height: 100%;
         object-fit: contain;
     }
-
-
-/* Item Text */
 
 .details-item-information {
     flex: 1;
@@ -127,9 +124,6 @@
     box-sizing: border-box;
 }
 
-
-/* Current Stock */
-
 .current-stock-summary {
     display: flex;
     flex-direction: column;
@@ -152,7 +146,9 @@
     }
 
 
-/* Information Table */
+/* =========================================================
+   ITEM INFORMATION TABLE
+   ========================================================= */
 
 .item-information-table {
     display: grid;
@@ -164,9 +160,6 @@
     overflow: hidden;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
-
-
-/* Table Cells */
 
 .information-cell {
     display: flex;
@@ -186,9 +179,6 @@
         border-bottom: none;
     }
 
-
-/* Round Information Icons */
-
 .information-icon {
     width: 50px;
     height: 50px;
@@ -202,9 +192,6 @@
     color: #606779;
     font-size: 13px;
 }
-
-
-/* Information Text */
 
 .information-text {
     display: flex;
@@ -225,7 +212,9 @@
 }
 
 
-/* Action Buttons */
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
 
 .details-actions {
     display: flex;
@@ -235,41 +224,34 @@
     margin-top: 40px;
 }
 
+.details-action-button {
+    min-width: 96px;
+    height: 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
 
-    /* Shared Button Style */
-
-    .details-actions button {
-        min-width: 96px;
-        height: 31px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 0 12px;
-        border: 1px solid;
-        border-radius: 6px;
-        font-family: inherit;
+    .details-action-button i {
         font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
     }
-
-        .details-actions button:focus {
-            outline: 2px solid #cbd5e1;
-            outline-offset: 2px;
-        }
-
-        .details-actions button i {
-            font-size: 12px;
-        }
 
 
 /* Stock In */
 
 .stock-in-btn {
     background-color: #d8f8e5;
-    border-color: #62cf91 !important;
+    border-color: #62cf91;
     color: #218b50;
 }
 
@@ -284,7 +266,7 @@
 
 .stock-out-btn {
     background-color: #ffe1e1;
-    border-color: #ff7777 !important;
+    border-color: #ff7777;
     color: #d93838;
 }
 
@@ -299,7 +281,7 @@
 
 .edit-item-btn {
     background-color: #dce7ff;
-    border-color: #7ca3ff !important;
+    border-color: #7ca3ff;
     color: #2864e8;
 }
 
@@ -310,7 +292,419 @@
     }
 
 
-/* Responsive Layout */
+/* =========================================================
+   MODAL OVERLAY
+   ========================================================= */
+
+.modal-toggle {
+    display: none;
+}
+
+.inventory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(15, 23, 42, 0.70);
+    z-index: 9999;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   IMPORTANT MODAL SELECTORS
+   ========================================================= */
+
+#stockInModal:checked + .inventory-modal {
+    display: flex;
+}
+
+#stockOutModal:checked + .inventory-modal {
+    display: flex;
+}
+
+#editItemModal:checked + .inventory-modal {
+    display: flex;
+}
+
+
+/* =========================================================
+   GENERAL MODAL BOX
+   ========================================================= */
+
+.inventory-modal-content {
+    width: 100%;
+    max-width: 360px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   STOCK IN / STOCK OUT MODAL
+   ========================================================= */
+
+.stock-modal-content {
+    width: 100%;
+    max-width: 340px;
+}
+
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.inventory-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 17px 20px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    box-sizing: border-box;
+}
+
+.inventory-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .inventory-modal-title i {
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .inventory-modal-title h2 {
+        margin: 0;
+        color: #172033;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+.inventory-modal-description {
+    margin: 5px 0 0;
+    color: #7b879c;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+
+/* Stock In title */
+
+.stock-in-title i {
+    color: #218b50;
+}
+
+
+/* Stock Out title */
+
+.stock-out-title i {
+    color: #d93838;
+}
+
+
+/* Edit title */
+
+.edit-title i {
+    color: #2864e8;
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.modal-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -1px;
+    color: #7b879c;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .modal-close:hover {
+        background-color: #f3f4f6;
+        color: #374151;
+    }
+
+
+/* =========================================================
+   MODAL BODY
+   ========================================================= */
+
+.inventory-modal-body {
+    padding: 17px 20px;
+    box-sizing: border-box;
+}
+
+    .inventory-modal-body label {
+        display: block;
+        margin-bottom: 7px;
+        color: #374151;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   STOCK QUANTITY INPUT
+   ========================================================= */
+
+.inventory-modal-input {
+    display: block;
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #374151;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    box-sizing: border-box;
+}
+
+    .inventory-modal-input::placeholder {
+        color: #98a2b3;
+        opacity: 1;
+    }
+
+    .inventory-modal-input:focus {
+        border-color: #2864e6;
+        box-shadow: 0 0 0 2px rgba(40, 100, 230, 0.08);
+    }
+
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.inventory-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 16px;
+    border-top: 1px solid #e5e7eb;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MODAL BUTTONS
+   ========================================================= */
+
+.modal-cancel-btn,
+.modal-save-btn,
+.modal-stock-in-btn,
+.modal-stock-out-btn {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 13px;
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+
+/* =========================================================
+   CANCEL
+   ========================================================= */
+
+.modal-cancel-btn {
+    background-color: #ffffff;
+    border: 1px solid #d5dbe5;
+    color: #4b5563;
+}
+
+    .modal-cancel-btn:hover {
+        background-color: #f5f6f8;
+        color: #374151;
+    }
+
+
+/* =========================================================
+   ADD STOCK
+   ========================================================= */
+
+.modal-stock-in-btn {
+    background-color: #d8f8e5;
+    border: 1px solid #62cf91;
+    color: #218b50;
+}
+
+    .modal-stock-in-btn:hover {
+        background-color: #b8efce;
+        color: #146c3b;
+        box-shadow: 0 2px 5px rgba(34, 139, 80, 0.15);
+    }
+
+
+/* =========================================================
+   REMOVE STOCK
+   ========================================================= */
+
+.modal-stock-out-btn {
+    background-color: #ffe1e1;
+    border: 1px solid #ff7777;
+    color: #d93838;
+}
+
+    .modal-stock-out-btn:hover {
+        background-color: #ffcaca;
+        color: #b91c1c;
+        box-shadow: 0 2px 5px rgba(217, 56, 56, 0.15);
+    }
+
+
+/* =========================================================
+   SAVE CHANGES
+   ========================================================= */
+
+.modal-save-btn {
+    background-color: #dce7ff;
+    border: 1px solid #7ca3ff;
+    color: #2864e8;
+}
+
+    .modal-save-btn:hover {
+        background-color: #c6d8ff;
+        color: #1749b4;
+        box-shadow: 0 2px 5px rgba(40, 100, 232, 0.15);
+    }
+
+
+/* =========================================================
+   EDIT MODAL
+   ========================================================= */
+
+.edit-modal-content {
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   EDIT FORM
+   ========================================================= */
+
+.edit-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.edit-form-group {
+    width: 100%;
+}
+
+    .edit-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .edit-form-group label {
+        display: block;
+        margin-bottom: 6px;
+        color: #374151;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+
+/* =========================================================
+   EDIT INPUT
+   ========================================================= */
+
+.edit-form-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #374151;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    box-sizing: border-box;
+}
+
+    .edit-form-input:focus {
+        border-color: #2864e6;
+        box-shadow: 0 0 0 2px rgba(40, 100, 230, 0.08);
+    }
+
+
+/* =========================================================
+   EDIT TEXTAREA
+   ========================================================= */
+
+.edit-form-textarea {
+    width: 100%;
+    min-height: 75px;
+    padding: 10px 11px;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #374151;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+    .edit-form-textarea:focus {
+        border-color: #2864e6;
+        box-shadow: 0 0 0 2px rgba(40, 100, 230, 0.08);
+    }
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.inventory-validation-error {
+    display: block;
+    margin-top: 5px;
+    color: #d93838;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 650px) {
 
@@ -349,5 +743,29 @@
     .details-actions {
         flex-wrap: wrap;
         margin-top: 30px;
+    }
+
+
+    /* Mobile modal */
+
+    .inventory-modal {
+        padding: 12px;
+    }
+
+    .stock-modal-content {
+        max-width: 340px;
+    }
+
+    .edit-modal-content {
+        max-height: 90vh;
+    }
+
+    .edit-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .edit-form-group {
+        margin-bottom: 15px;
     }
 }

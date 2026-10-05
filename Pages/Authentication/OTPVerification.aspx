@@ -114,72 +114,50 @@
                     We've sent a 6-digit verification code<br />
                     to your email.
                 </p>
-
-                <p class="verification-instruction">
-                    Enter the code below to continue.
-                </p>
+                
+                </br>
 
 
-                <!-- OTP INPUTS -->
+                <!-- SINGLE OTP INPUT -->
 
                 <div class="otp-inputs">
 
                     <asp:TextBox
-                        ID="txtOTP1"
+                        ID="txtOTP"
                         runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
-                    </asp:TextBox>
-
-                    <asp:TextBox
-                        ID="txtOTP2"
-                        runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
-                    </asp:TextBox>
-
-                    <asp:TextBox
-                        ID="txtOTP3"
-                        runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
-                    </asp:TextBox>
-
-                    <asp:TextBox
-                        ID="txtOTP4"
-                        runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
-                    </asp:TextBox>
-
-                    <asp:TextBox
-                        ID="txtOTP5"
-                        runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
-                    </asp:TextBox>
-
-                    <asp:TextBox
-                        ID="txtOTP6"
-                        runat="server"
-                        MaxLength="1"
-                        CssClass="otp-input">
+                        MaxLength="6"
+                        CssClass="otp-input"
+                        placeholder="Enter 6-digit OTP">
                     </asp:TextBox>
 
                 </div>
 
 
-                <!-- OTP VALIDATION -->
+                <!-- OTP REQUIRED VALIDATION -->
 
-                <asp:CustomValidator
-                    ID="valOTP"
+                <asp:RequiredFieldValidator
+                    ID="reqOTP"
                     runat="server"
+                    ControlToValidate="txtOTP"
                     ValidationGroup="OTPVerification"
-                    ErrorMessage="Please enter all 6 digits of the OTP."
+                    ErrorMessage="Please enter the OTP."
                     CssClass="otp-validation-error"
-                    Display="Dynamic"
-                    OnServerValidate="valOTP_ServerValidate">
-                </asp:CustomValidator>
+                    Display="Dynamic">
+                </asp:RequiredFieldValidator>
+
+
+                <!-- OTP FORMAT VALIDATION -->
+
+                <asp:RegularExpressionValidator
+                    ID="regexOTP"
+                    runat="server"
+                    ControlToValidate="txtOTP"
+                    ValidationGroup="OTPVerification"
+                    ValidationExpression="^[0-9]{6}$"
+                    ErrorMessage="OTP must contain exactly 6 digits."
+                    CssClass="otp-validation-error"
+                    Display="Dynamic">
+                </asp:RegularExpressionValidator>
 
 
                 <!-- RESEND -->

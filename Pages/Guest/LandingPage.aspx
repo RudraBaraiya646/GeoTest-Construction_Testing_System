@@ -50,11 +50,6 @@
                     About Us
                 </a>
 
-                <a href="#services"
-                   class="nav-link">
-                    Services
-                </a>
-
                 <a href="FAQs.aspx"
                    class="nav-link">
                     FAQs
@@ -281,18 +276,6 @@
 
             </div>
 
-
-            <div class="section-button">
-
-                <a href="#services"
-                   class="btn btn-light-blue">
-
-                    Explore Our Services
-                    <span>→</span>
-
-                </a>
-
-            </div>
 
         </div>
 
