@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace GeoTest.Pages.Application
+namespace GeoTest.Pages.Application.Machine
 {
 
 

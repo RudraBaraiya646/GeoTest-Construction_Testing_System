@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace GeoTest.Pages
+namespace GeoTest.Pages.Guest
 {
 
 

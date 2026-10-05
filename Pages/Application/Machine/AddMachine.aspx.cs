@@ -3,7 +3,7 @@ using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace GeoTest.Pages
+namespace GeoTest.Pages.Application.Machine
 {
     public partial class AddMachine : System.Web.UI.Page
     {

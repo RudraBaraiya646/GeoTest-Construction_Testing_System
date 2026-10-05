@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machines" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machine.Machines" %>
 
 
 <asp:Content
@@ -48,7 +48,7 @@
                     runat="server"
                     Text="+ Add Machine"
                     CssClass="add-machine-btn"
-                    PostBackUrl="~/Pages/Application/AddMachine.aspx"
+                    PostBackUrl="~/Pages/Application/Machine/AddMachine.aspx"
                     CausesValidation="false" />
 
             </div>

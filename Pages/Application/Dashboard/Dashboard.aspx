@@ -225,7 +225,7 @@
 
                 <!-- ADD MACHINE -->
 
-                <a href="<%= ResolveUrl("~/Pages/Application/Machines.aspx") %>"
+                <a href="<%= ResolveUrl("~/Pages/Application/Machine/Machines.aspx") %>"
                    class="quick-action">
 
                     <div class="quick-action-icon">
@@ -411,7 +411,7 @@
                     Dashboard
                 </a>
 
-                <a href="<%= ResolveUrl("~/Pages/Application/Machines.aspx") %>">
+                <a href="<%= ResolveUrl("~/Pages/Application/Machine/Machines.aspx") %>">
                     Machines
                 </a>
 

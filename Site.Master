@@ -95,7 +95,7 @@
     <asp:HyperLink
         ID="navMachines"
         runat="server"
-        NavigateUrl="~/Pages/Application/Machines.aspx"
+        NavigateUrl="~/Pages/Application/Machine/Machines.aspx"
         CssClass="nav-item">
 
         <i class="bi bi-tools"></i>

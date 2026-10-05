@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace GeoTest.Pages.Application
+namespace GeoTest.Pages.Application.Machine
 {
     public partial class Machines : System.Web.UI.Page
     {
