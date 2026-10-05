@@ -1,0 +1,16 @@
+GeoTest project repair notes
+
+Changes applied:
+1. Fixed duplicate AddMachine partial classes by assigning Pages/Guest/AddMachine.aspx, .aspx.cs, and .designer.cs to GeoTest.Pages.Guest.AddMachine.
+2. Updated GeoTest.csproj to include the existing Guest AddMachine files and removed stale references to non-existent Pages/Application/AddMachine and Pages/Application/Dashboard files.
+3. Updated the Machines page Add Machine button to open the existing Pages/AddMachine.aspx.
+4. Verified GeoTest.csproj XML parses and every Compile/Content/None/EmbeddedResource Include points to an existing file.
+
+To run on Windows with Visual Studio:
+1. Extract this ZIP to a normal writable folder.
+2. Open GeoTest.slnx (or open GeoTest.csproj in Visual Studio).
+3. Restore NuGet packages if prompted.
+4. Build > Clean Solution, then Build > Rebuild Solution.
+5. Set GeoTest as the startup project if needed, then press F5.
+
+Note: This is an ASP.NET Web Forms project targeting .NET Framework 4.7.2 and requires Windows/IIS Express with the ASP.NET and .NET Framework development components installed. This environment cannot run IIS Express, so the site itself has not been launched here.

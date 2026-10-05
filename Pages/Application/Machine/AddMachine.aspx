@@ -1,5 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddMachine.aspx.cs" Inherits="GeoTest.Pages.AddMachine" %>
-
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddMachine.aspx.cs" Inherits="GeoTest.Pages.Application.Machine.AddMachine" %>
 <asp:Content ID="HeaderContent"
     ContentPlaceHolderID="HeaderContent"
     runat="server">
@@ -14,7 +13,7 @@
     runat="server">
 
     <link href="<%= ResolveUrl("~/Content/GeoTest/addmachine.css") %>"
-        rel="stylesheet" />
+          rel="stylesheet" />
 
     <div class="add-machine-page">
 
@@ -247,7 +246,7 @@
                             ID="txtPurchaseDate"
                             runat="server"
                             CssClass="form-control"
-                            TextMode="Date">
+                            placeholder="mm/dd/yyyy">
                         </asp:TextBox>
 
                         <asp:RequiredFieldValidator
@@ -258,10 +257,18 @@
                             ErrorMessage="Purchase Date is required."
                             Text="Purchase date is required."
                             Display="Dynamic"
-                            CssClass="validation-error">
-                        </asp:RequiredFieldValidator>
+                            CssClass="validation-error" ForeColor="Red"></asp:RequiredFieldValidator>
 
-
+                        <asp:RegularExpressionValidator
+                            ID="revPurchaseDate"
+                            runat="server"
+                            ControlToValidate="txtPurchaseDate"
+                            ValidationGroup="MachineValidation"
+                            ValidationExpression="^(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])/[0-9]{4}$"
+                            ErrorMessage="Purchase Date must be in MM/DD/YYYY format."
+                            Text="Use MM/DD/YYYY."
+                            Display="Dynamic"
+                            CssClass="validation-error" ForeColor="Red"></asp:RegularExpressionValidator>
 
                     </div>
 
@@ -413,7 +420,7 @@
                             ID="txtCalibrationDueDate"
                             runat="server"
                             CssClass="form-control"
-                            TextMode="Date">
+                            placeholder="mm/dd/yyyy">
                         </asp:TextBox>
 
                         <asp:RequiredFieldValidator
@@ -424,10 +431,18 @@
                             ErrorMessage="Calibration Due Date is required."
                             Text="Calibration date is required."
                             Display="Dynamic"
-                            CssClass="validation-error">
-                        </asp:RequiredFieldValidator>
+                            CssClass="validation-error" ForeColor="Red"></asp:RequiredFieldValidator>
 
-
+                        <asp:RegularExpressionValidator
+                            ID="revCalibrationDate"
+                            runat="server"
+                            ControlToValidate="txtCalibrationDueDate"
+                            ValidationGroup="MachineValidation"
+                            ValidationExpression="^(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])/[0-9]{4}$"
+                            ErrorMessage="Calibration Due Date must be in MM/DD/YYYY format."
+                            Text="Use MM/DD/YYYY."
+                            Display="Dynamic"
+                            CssClass="validation-error" ForeColor="Red"></asp:RegularExpressionValidator>
 
                     </div>
 
@@ -451,41 +466,43 @@
 
 
                 <!-- ================= MACHINE IMAGE ================= -->
+                
+
+<div class="form-group image-upload-group">
+
+    <label>Machine Image (Optional)</label>
+
+    <asp:FileUpload
+        ID="fuMachineImage"
+        runat="server"
+        CssClass="machine-image-input"
+        accept=".png,.jpg,.jpeg" />
+
+    <label for="<%= fuMachineImage.ClientID %>"
+           class="image-upload-box">
+
+        <div class="upload-content">
+
+            <div class="upload-icon">
+                <i class="bi bi-file-earmark-arrow-up-fill"></i>
+            </div>
+
+            <span class="upload-title">
+                Click to upload
+            </span>
+
+            <span class="upload-description">
+                PNG, JPG (max. 800×400px)
+            </span>
+
+        </div>
+
+    </label>
+
+</div>
 
 
-                <div class="form-group image-upload-group">
-
-                    <label>Machine Image (Optional)</label>
-
-                    <asp:FileUpload
-                        ID="fuMachineImage"
-                        runat="server"
-                        CssClass="machine-image-input"
-                        accept=".png,.jpg,.jpeg" />
-
-                    <label for="<%= fuMachineImage.ClientID %>"
-                        class="image-upload-box">
-
-                        <div class="upload-content">
-
-                            <div class="upload-icon">
-                                <i class="bi bi-file-earmark-arrow-up-fill"></i>
-                            </div>
-
-                            <span class="upload-title">Click to upload
-                            </span>
-
-                            <span class="upload-description">PNG, JPG (max. 800×400px)
-                            </span>
-
-                        </div>
-
-                    </label>
-
-                </div>
-
-
-
+                
 
             </div>
 
@@ -494,18 +511,18 @@
 
             <div class="machine-form-footer">
 
-
+                <asp:Button
+                    ID="btnBack"
+                    runat="server"
+                    Text="Back"
+                    CssClass="btn-secondary"
+                    CausesValidation="false"
+                    PostBackUrl="~/Pages/Application/Machine/Machines.aspx" />
 
 
                 <div class="footer-actions">
 
-                    <asp:Button
-                        ID="btnCancel"
-                        runat="server"
-                        Text="Cancel"
-                        CssClass="btn-secondary"
-                        CausesValidation="false"
-                        PostBackUrl="~/Pages/Application/Machines.aspx" />
+                    
 
 
                     <asp:Button
