@@ -173,7 +173,16 @@
                         Display="Dynamic">
                     </asp:RequiredFieldValidator>
 
-                </div>
+                    <asp:RegularExpressionValidator
+                        ID="valPasswordLength"
+                        runat="server"
+                        ControlToValidate="txtPassword"
+                        ValidationGroup="Login"
+                        ValidationExpression="^.{8,}$"
+                        ErrorMessage="Password must be at least 8 characters."
+                        CssClass="login-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
 
 
                 <!-- REMEMBER ME -->

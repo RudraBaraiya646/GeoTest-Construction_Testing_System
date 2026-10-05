@@ -168,6 +168,17 @@
                         Display="Dynamic">
                     </asp:RequiredFieldValidator>
 
+                    <asp:RegularExpressionValidator
+                        ID="RegularExpressionValidator1"
+                        runat="server"
+                        ControlToValidate="txtPassword"
+                        ValidationGroup="SignUp"
+                        ValidationExpression="^.{8,}$"
+                        ErrorMessage="Password must be at least 8 characters."
+                        CssClass="signup-validation-error"
+                        Display="Dynamic">
+                    </asp:RegularExpressionValidator>
+
                 </div>
 
 
@@ -192,16 +203,26 @@
                         <i class="bi bi-eye-slash password-icon"></i>
 
                     </div>
+                        <asp:RequiredFieldValidator
+                            ID="RequiredFieldValidator1"
+                            runat="server"
+                            ControlToValidate="txtPassword"
+                            ValidationGroup="SignUp"
+                            ErrorMessage="Password is required."
+                            CssClass="signup-validation-error"
+                            Display="Dynamic">
+                        </asp:RequiredFieldValidator>
 
-                    <asp:RequiredFieldValidator
-                        ID="valConfirmPasswordRequired"
-                        runat="server"
-                        ControlToValidate="txtConfirmPassword"
-                        ValidationGroup="SignUp"
-                        ErrorMessage="Please confirm your password."
-                        CssClass="signup-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
+                        <asp:RegularExpressionValidator
+                            ID="valPasswordLength"
+                            runat="server"
+                            ControlToValidate="txtPassword"
+                            ValidationGroup="SignUp"
+                            ValidationExpression="^.{8,}$"
+                            ErrorMessage="Password must be at least 8 characters."
+                            CssClass="signup-validation-error"
+                            Display="Dynamic">
+                        </asp:RegularExpressionValidator>
 
                     <asp:CompareValidator
                         ID="valConfirmPasswordMatch"

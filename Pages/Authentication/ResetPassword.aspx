@@ -123,15 +123,26 @@
 
                     </div>
 
-                    <asp:RequiredFieldValidator
-                        ID="valNewPasswordRequired"
-                        runat="server"
-                        ControlToValidate="txtNewPassword"
-                        ValidationGroup="ResetPassword"
-                        ErrorMessage="New password is required."
-                        CssClass="reset-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator
+                            ID="valNewPasswordRequired"
+                            runat="server"
+                            ControlToValidate="txtNewPassword"
+                            ValidationGroup="ResetPassword"
+                            ErrorMessage="New password is required."
+                            CssClass="reset-validation-error"
+                            Display="Dynamic">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:RegularExpressionValidator
+                            ID="valNewPasswordLength"
+                            runat="server"
+                            ControlToValidate="txtNewPassword"
+                            ValidationGroup="ResetPassword"
+                            ValidationExpression="^.{8,}$"
+                            ErrorMessage="Password must be at least 8 characters."
+                            CssClass="reset-validation-error"
+                            Display="Dynamic">
+                        </asp:RegularExpressionValidator>
 
                 </div>
 
@@ -158,15 +169,26 @@
 
                     </div>
 
-                    <asp:RequiredFieldValidator
-                        ID="valConfirmPasswordRequired"
-                        runat="server"
-                        ControlToValidate="txtConfirmPassword"
-                        ValidationGroup="ResetPassword"
-                        ErrorMessage="Please confirm your password."
-                        CssClass="reset-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator
+                            ID="RequiredFieldValidator1"
+                            runat="server"
+                            ControlToValidate="txtNewPassword"
+                            ValidationGroup="ResetPassword"
+                            ErrorMessage="New password is required."
+                            CssClass="reset-validation-error"
+                            Display="Dynamic">
+                        </asp:RequiredFieldValidator>
+
+                        <asp:RegularExpressionValidator
+                            ID="RegularExpressionValidator1"
+                            runat="server"
+                            ControlToValidate="txtNewPassword"
+                            ValidationGroup="ResetPassword"
+                            ValidationExpression="^.{8,}$"
+                            ErrorMessage="Password must be at least 8 characters."
+                            CssClass="reset-validation-error"
+                            Display="Dynamic">
+                        </asp:RegularExpressionValidator>
 
                     <asp:CompareValidator
                         ID="valPasswordMatch"
