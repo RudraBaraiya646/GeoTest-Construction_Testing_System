@@ -5,7 +5,7 @@
     runat="server">
 
     <link rel="stylesheet"
-        href="<%= ResolveUrl("~/Content/GeoTest/profile-page.css") %>" />
+        href="<%= ResolveUrl("~/Content/GeoTest/profile.css") %>" />
 
 </asp:Content>
 
@@ -257,13 +257,6 @@
 
                     </div>
 
-                    <asp:ValidationSummary
-                        ID="vsProfile"
-                        runat="server"
-                        ValidationGroup="ProfileGroup"
-                        CssClass="validation-summary"
-                        HeaderText="Please correct the following:"
-                        DisplayMode="BulletList" />
 
                     <div class="profile-actions">
 

@@ -155,7 +155,7 @@
     <asp:HyperLink
         ID="navProfile"
         runat="server"
-        NavigateUrl="~/Pages/Application/Profile.aspx"
+        NavigateUrl="~/Pages/Application/Profile/profile.aspx"
         CssClass="nav-item">
 
         <i class="bi bi-person"></i>

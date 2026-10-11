@@ -1,56 +1,57 @@
-﻿
+﻿```css
 /* =========================================================
    PROFILE PAGE - MASTER PAGE CONTENT ONLY
    ========================================================= */
-
 .profile-page {
     width: 100%;
-    min-height: calc(100vh - 70px);
-    padding: 54px 36px;
+    min-height: calc(100vh - 80px);
+    padding: 35px 30px 30px !important;
+    margin: 0 !important;
+    background: #f7f8fc;
     box-sizing: border-box;
-    background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #10284b;
 }
 
-    .profile-page *,
-    .profile-page *::before,
-    .profile-page *::after {
-        box-sizing: border-box;
-    }
+.profile-page *,
+.profile-page *::before,
+.profile-page *::after {
+    box-sizing: border-box;
+}
 
 /* =========================================================
    MAIN LAYOUT
    ========================================================= */
 
-.profile-layout {
+.profile-page .profile-layout {
     width: 100%;
-    max-width: 1050px;
-    margin: 0 auto;
+    max-width: 1280px;
+    margin: 0 auto !important;
+    padding-top: 30px !important;
     display: grid;
-    grid-template-columns: 282px minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: 312px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
 }
 
 /* =========================================================
-   SHARED CARD STYLING
+   CARDS
    ========================================================= */
 
-.profile-info-card,
-.account-card {
+.profile-page .profile-info-card,
+.profile-page .account-card {
+    min-width: 0;
     background: #ffffff;
     border: 1px solid #cfd7e4;
-    border-radius: 9px;
+    border-radius: 10px;
+    box-shadow: none;
 }
 
-.profile-info-card {
+.profile-page .profile-info-card {
     min-height: 435px;
-    padding: 20px;
+    padding: 22px;
 }
 
-.account-card {
-    min-width: 0;
+.profile-page .account-card {
+    width: 100%;
     padding: 0;
 }
 
@@ -62,18 +63,20 @@
     margin: 0;
     padding: 0;
     color: #10284b;
-    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
 }
 
 /* =========================================================
-   AVATAR AND IDENTITY
+   PROFILE AVATAR
    ========================================================= */
 
-.profile-avatar {
-    width: 72px;
-    height: 72px;
+.profile-page .profile-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
     margin: 20px auto 12px;
     border-radius: 50%;
     background: #dce7ff;
@@ -82,53 +85,59 @@
     justify-content: center;
 }
 
-    .profile-avatar span {
-        font-size: 24px;
-        font-weight: 700;
+    .profile-page .profile-avatar span {
         color: #8b9bb5;
+        font-size: 26px;
+        font-weight: 700;
     }
 
-.profile-identity {
+/* =========================================================
+   PROFILE IDENTITY
+   ========================================================= */
+
+.profile-page .profile-identity {
     text-align: center;
 }
 
-    .profile-identity h3 {
+    .profile-page .profile-identity h3 {
         margin: 0;
-        font-size: 14px;
-        line-height: 20px;
         color: #172942;
+        font-size: 16px;
         font-weight: 700;
+        line-height: 22px;
     }
 
-    .profile-identity p {
-        margin: 2px 0 0;
-        font-size: 11px;
-        line-height: 16px;
+    .profile-page .profile-identity p {
+        margin: 3px 0 0;
         color: #68768b;
+        font-size: 12px;
+        line-height: 17px;
     }
 
 /* =========================================================
    ACTIVE STATUS
    ========================================================= */
 
-.profile-status {
+.profile-page .profile-status {
     width: fit-content;
-    margin: 10px auto 18px;
-    padding: 5px 10px;
+    margin: 11px auto 20px;
+    padding: 6px 11px;
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 6px;
     border-radius: 20px;
     background: #e7f8f1;
     color: #15996b;
-    font-size: 9px;
-    line-height: 12px;
+    font-size: 10px;
+    line-height: 13px;
     font-weight: 700;
 }
 
-.status-dot {
-    width: 5px;
-    height: 5px;
+.profile-page .status-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: #18b77a;
 }
@@ -138,65 +147,65 @@
    ========================================================= */
 
 .profile-page .profile-divider {
-    height: 1px;
     width: 100%;
-    margin-bottom: 18px;
+    height: 1px;
+    margin: 0 0 18px;
     background: #dce1e9;
 }
 
-.profile-detail {
+.profile-page .profile-detail {
     display: flex;
     align-items: flex-start;
     gap: 11px;
-    margin-bottom: 16px;
+    margin-bottom: 15px;
 }
 
-    .profile-detail > i {
-        width: 13px;
+    .profile-page .profile-detail > i {
+        width: 14px;
         flex-shrink: 0;
         padding-top: 2px;
         color: #34445b;
-        font-size: 12px;
+        font-size: 13px;
         text-align: center;
     }
 
-    .profile-detail > div {
+    .profile-page .profile-detail > div {
         min-width: 0;
     }
 
-    .profile-detail span {
+    .profile-page .profile-detail span {
         display: block;
-        margin-bottom: 2px;
+        margin-bottom: 3px;
         color: #25364d;
-        font-size: 10px;
-        line-height: 13px;
+        font-size: 11px;
+        line-height: 14px;
         font-weight: 600;
     }
 
-    .profile-detail p {
+    .profile-page .profile-detail p {
         margin: 0;
         overflow-wrap: anywhere;
         color: #68768b;
-        font-size: 10px;
-        line-height: 14px;
+        font-size: 11px;
+        line-height: 15px;
     }
 
 /* =========================================================
-   ACCOUNT DETAILS SECTION
+   ACCOUNT DETAILS
    ========================================================= */
 
 .profile-page .account-section {
-    padding: 20px 20px 22px;
+    padding: 24px;
 }
 
     .profile-page .account-section .card-heading {
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
 
 .profile-page .account-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 15px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
 }
 
 .profile-page .profile-field {
@@ -205,26 +214,28 @@
 
     .profile-page .profile-field label {
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 7px;
         color: #25364d;
-        font-size: 10px;
-        line-height: 13px;
+        font-size: 11px;
+        line-height: 14px;
         font-weight: 600;
     }
 
 .profile-page .profile-input {
     display: block;
     width: 100%;
-    height: 34px;
-    padding: 0 10px;
+    height: 39px;
+    margin: 0;
+    padding: 0 12px;
     border: 1px solid #cfd7e4;
     border-radius: 6px;
     outline: none;
     background: #ffffff;
     color: #34435b;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     line-height: normal;
+    box-shadow: none;
 }
 
     .profile-page .profile-input[readonly] {
@@ -235,6 +246,12 @@
 
     .profile-page .profile-input:focus {
         border-color: #8aaef7;
+        box-shadow: 0 0 0 2px rgba(7, 95, 232, 0.08);
+    }
+
+    .profile-page .profile-input::placeholder {
+        color: #8995a8;
+        opacity: 1;
     }
 
 /* =========================================================
@@ -242,56 +259,52 @@
    ========================================================= */
 
 .profile-page .password-section {
-    margin: 0 20px;
-    padding: 20px 0 20px;
+    margin: 0 24px;
+    padding: 24px 0;
     border-top: 1px solid #dce1e9;
 }
 
     .profile-page .password-section > .card-heading {
-        margin-bottom: 16px;
+        margin-bottom: 20px;
     }
 
 .profile-page .password-field {
     width: 100%;
-    max-width: 400px;
-    margin-bottom: 14px;
+    max-width: 480px;
+    margin-bottom: 17px;
 }
 
     .profile-page .password-field label {
         display: block;
-        margin-bottom: 6px;
+        margin-bottom: 7px;
         color: #25364d;
-        font-size: 10px;
-        line-height: 13px;
+        font-size: 11px;
+        line-height: 14px;
         font-weight: 600;
     }
 
     .profile-page .password-field .profile-input {
-        height: 36px;
+        height: 40px;
     }
 
-.profile-page .profile-input::placeholder {
-    color: #8995a8;
-    opacity: 1;
-}
-
 /* =========================================================
-   ASP.NET VALIDATORS
+   ASP.NET VALIDATION MESSAGES
    ========================================================= */
 
 .profile-page .validation-error {
-    display: block;
-    margin-top: 5px;
-    color: #dc2626;
-    font-size: 10px;
-    line-height: 14px;
+    color: #ff0000;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 13px;
+    margin-top: 3px;
+    margin-bottom: 0;
 }
 
 .profile-page .validation-summary {
-    margin: 10px 0;
+    margin: 12px 0;
     padding: 0;
     color: #dc2626;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -308,16 +321,17 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 25px;
 }
 
 .profile-page .profile-btn {
-    min-height: 36px;
-    padding: 0 16px;
+    min-height: 40px;
+    padding: 0 19px;
     border-radius: 7px;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.2;
     font-weight: 600;
     cursor: pointer;
@@ -332,6 +346,7 @@
 
     .profile-page .profile-btn-cancel:hover {
         background: #f5f7fb;
+        border-color: #b7c3d5;
     }
 
 .profile-page .profile-btn-save {
@@ -346,70 +361,114 @@
     }
 
 /* =========================================================
-   RESPONSIVE LAYOUT
+   TABLET RESPONSIVENESS
    ========================================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
     .profile-page {
-        padding: 35px 24px;
+        padding: 30px 22px;
     }
 
-    .profile-layout {
-        max-width: 760px;
-        grid-template-columns: 240px minmax(0, 1fr);
-        gap: 24px;
-    }
+        .profile-page .profile-layout {
+            max-width: 900px;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 24px;
+        }
 
-    .profile-info-card {
-        padding: 17px;
-    }
+        .profile-page .profile-info-card {
+            padding: 18px;
+        }
 
-    .profile-page .account-section {
-        padding: 18px;
-    }
+        .profile-page .account-section {
+            padding: 20px;
+        }
 
-    .profile-page .password-section {
-        margin: 0 18px;
-    }
+        .profile-page .password-section {
+            margin: 0 20px;
+        }
+
+        .profile-page .account-grid {
+            gap: 16px;
+        }
 }
 
-@media (max-width: 700px) {
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 720px) {
     .profile-page {
+        min-height: calc(100vh - 70px);
         padding: 24px 16px;
     }
 
-    .profile-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-    }
+        .profile-page .profile-layout {
+            max-width: 560px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
 
-    .profile-info-card {
-        min-height: auto;
-    }
+        .profile-page .profile-info-card {
+            min-height: auto;
+            padding: 20px;
+        }
 
-    .profile-page .account-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+        .profile-page .account-card {
+            width: 100%;
+        }
 
-    .profile-page .password-field {
-        max-width: none;
-    }
+        .profile-page .account-section {
+            padding: 20px;
+        }
+
+        .profile-page .account-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .profile-page .password-section {
+            margin: 0 20px;
+            padding: 20px 0;
+        }
+
+        .profile-page .password-field {
+            max-width: none;
+        }
 }
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
 
 @media (max-width: 420px) {
-    .profile-page .account-section {
-        padding: 15px;
+    .profile-page {
+        padding: 20px 10px;
     }
 
-    .profile-page .password-section {
-        margin: 0 15px;
-    }
+        .profile-page .profile-info-card {
+            padding: 16px;
+        }
 
-    .profile-page .profile-actions {
-        flex-wrap: wrap;
-    }
+        .profile-page .account-section {
+            padding: 16px;
+        }
 
-    .profile-page .profile-btn {
-        flex: 1;
-    }
+        .profile-page .password-section {
+            margin: 0 16px;
+        }
+
+        .profile-page .card-heading {
+            font-size: 15px;
+        }
+
+        .profile-page .profile-actions {
+            gap: 8px;
+        }
+
+        .profile-page .profile-btn {
+            flex: 1;
+            padding: 0 12px;
+        }
 }
+
+```
