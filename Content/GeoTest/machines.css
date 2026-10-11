@@ -9,9 +9,9 @@
 
 .machines-page {
     width: 100%;
-    padding: 28px 32px 40px;
-    background: #f7f8fc;
-    min-height: calc(100vh - 81px);
+    padding: 20px 24px 35px;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
 
@@ -30,32 +30,44 @@
 
     /* PAGE TITLE */
 
-    .machines-master-header h1 {
+    /*.machines-master-header h1 {
         margin: 0 !important;
-        color: #17233a !important;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 23px !important;
-        font-weight: 700 !important;
+        color: #172033 !important;
+        font-size: 25px !important;
         line-height: 1.2 !important;
-    }
+        font-weight: 700 !important;
+    }*/
 
 
     /* PAGE DESCRIPTION */
 
-    .machines-master-header p {
-        margin: 3px 0 0 !important;
+    /*.machines-master-header p {
+        margin: 0 !important;
         color: #7b8494 !important;
-        font-family: Arial, Helvetica, sans-serif;
         font-size: 12px !important;
-        font-weight: 400 !important;
         line-height: 1.4 !important;
-    }
+        font-weight: 400 !important;
+    }*/
 
 
+.page-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+}
 /* =========================================================
    PAGE ACTION HEADER
    ========================================================= */
-
 .machines-header {
     width: 100%;
     display: flex;
@@ -417,11 +429,10 @@
 
         .machines-table thead th {
             height: 52px;
-            padding: 0 15px;
+            padding: 0 17px;
             text-align: left;
             vertical-align: middle;
             color: #687286;
-            font-family: Arial, Helvetica, sans-serif;
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 0.5px;
@@ -435,13 +446,12 @@
    ========================================================= */
 
     .machines-table tbody td {
-        height: 50px;
-        padding: 8px 15px;
+        height: 55px;
+        padding: 8px 17px;
         vertical-align: middle;
         color: #303746;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 11px;
-        line-height: 13px;
+        font-size: 12px;
+        line-height: 14px;
         border-bottom: 1px solid #d9dde5;
     }
 
@@ -507,9 +517,8 @@
    ========================================================= */
 
 .machine-id {
-    color: #185bd6;
+    color: #185bd6 !important;
     font-weight: 600;
-    font-size: 9px;
 }
 
 

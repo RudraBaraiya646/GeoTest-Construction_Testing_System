@@ -25,6 +25,8 @@
 
     <div class="reports-page-header">
         <h1>Reports</h1>
+
+        <p>Manage and track your reports </p>
     </div>
 
 </asp:Content>
@@ -35,6 +37,14 @@
     runat="server">
 
     <div class="reports-page">
+
+
+        <asp:Button
+            ID="btnGenerateReport"
+            runat="server"
+            Text="+  Generate Report"
+            CssClass="generate-report-button"
+            PostBackUrl="~/Pages/Application/Reports/GenerateReport.aspx" />
 
         <!-- FILTERS -->
 
@@ -111,22 +121,12 @@
         </div>
 
 
+
         <!-- REPORTS LIST -->
 
         <div class="reports-table-container">
 
-            <div class="reports-table-heading">
 
-                <h2>Reports List</h2>
-
-                <asp:Button
-                    ID="btnGenerateReport"
-                    runat="server"
-                    Text="Generate Report"
-                    CssClass="generate-report-button"
-                    PostBackUrl="~/Pages/Application/Reports/GenerateReport.aspx" />
-
-            </div>
 
             <div class="reports-table-scroll">
 
@@ -146,7 +146,7 @@
                     <tbody>
 
                         <tr>
-                            <td>Machine Calibration Report</td>
+                            <td class="report-name" >MACHINE CALIBRATION REPORT </td>
                             <td>Calibration</td>
                             <td>All Machines</td>
                             <td>01-05-2024 – 31-05-2024</td>
@@ -169,7 +169,7 @@
                         </tr>
 
                         <tr>
-                            <td>Machine Usage Report</td>
+                            <td class="report-name" >MACHINE USAGE REPORT</td>
                             <td>Usage</td>
                             <td>Concrete Testing</td>
                             <td>01-05-2024 – 31-05-2024</td>
@@ -192,7 +192,7 @@
                         </tr>
 
                         <tr>
-                            <td>Employee Summary Report</td>
+                            <td class="report-name" >EMPLOYEE SUMMRY REPORT</td>
                             <td>Employee</td>
                             <td>All Departments</td>
                             <td>01-04-2024 – 30-04-2024</td>
@@ -215,7 +215,7 @@
                         </tr>
 
                         <tr>
-                            <td>Inventory Report</td>
+                            <td class="report-name">INVENTORY REPORT</td>
                             <td>Inventory</td>
                             <td>All Items</td>
                             <td>01-05-2024 – 31-05-2024</td>
@@ -238,7 +238,7 @@
                         </tr>
 
                         <tr>
-                            <td>Calibration Due Report</td>
+                            <td class="report-name">CALIBRATION DUE REPORT</td>
                             <td>Calibration</td>
                             <td>All Machines</td>
                             <td>01-06-2024 – 30-06-2024</td>
@@ -261,7 +261,7 @@
                         </tr>
 
                         <tr>
-                            <td>Maintenance Report</td>
+                            <td class="report-name">MAINTENANCE REPORT</td>
                             <td>Maintenance</td>
                             <td>All Machines</td>
                             <td>01-05-2024 – 31-05-2024</td>

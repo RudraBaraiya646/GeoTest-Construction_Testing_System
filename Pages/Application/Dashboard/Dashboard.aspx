@@ -209,7 +209,7 @@
 
                 <!-- NEW REPORT -->
 
-                <a href="<%= ResolveUrl("~/Pages/Application/Reports/Reports.aspx") %>"
+                <a href="<%= ResolveUrl("~/Pages/Application/Reports/GenerateReport.aspx") %>"
                    class="quick-action">
 
                     <div class="quick-action-icon">
@@ -225,7 +225,7 @@
 
                 <!-- ADD MACHINE -->
 
-                <a href="<%= ResolveUrl("~/Pages/Application/Machine/Machines.aspx") %>"
+                <a href="<%= ResolveUrl("~/Pages/Application/Machine/AddMachine.aspx") %>"
                    class="quick-action">
 
                     <div class="quick-action-icon">
@@ -265,7 +265,7 @@
                     </div>
 
                     <span>
-                        Add<br />
+                        Add
                         Employees
                     </span>
 

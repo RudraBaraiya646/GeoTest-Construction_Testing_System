@@ -17,10 +17,18 @@
 
 .reports-page-header h1 {
     margin: 0;
-    color: #18243a;
-    font-size: 20px;
-    line-height: 26px;
+    color: #172033;
+    font-size: 25px;
+    line-height: 1.2;
     font-weight: 700;
+}
+
+.reports-page-header p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
 }
 
 
@@ -150,11 +158,11 @@
 
 .reports-table-container {
     width: 100%;
-    overflow: hidden;
     background: #ffffff;
-    border: 1px solid #d0d5df;
+    border: 1px solid #cfd4df;
     border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 
@@ -187,29 +195,32 @@
 ========================================================= */
 
 .generate-report-button {
-    height: 40px;
-    padding: 0 15px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 7px;
+    padding: 0 16px;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     background: #2864e6;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     font-weight: 600;
-    white-space: nowrap;
     cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    width: fit-content;
+    margin-left: auto;
+    margin-bottom: 20px;
 }
 
     .generate-report-button:hover {
-        background: #2058d2;
+        background: #1f55c9
     }
 
     .generate-report-button i {
-        font-size: 11px;
+        font-size: 12px;
     }
 
 
@@ -232,35 +243,33 @@
     /* TABLE HEADER */
 
     .reports-table thead {
-        background: #f8f9fb;
+        background: #f0f2fa;
     }
 
         .reports-table thead th {
-            height: 34px;
-            padding: 0 10px;
+            height: 52px;
+            padding: 0 17px;
             text-align: left;
             vertical-align: middle;
-            color: #737d8d;
+            color: #687286;
             font-size: 11px;
-            font-weight: 550;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             line-height: 12px;
-            white-space: nowrap;
-            border-bottom: 1px solid #d0d5df;
+            border-bottom: 1px solid #cfd4df;
         }
 
 
     /* TABLE BODY */
 
     .reports-table tbody td {
-        height: 44px;
-        padding: 0 10px;
-        color: #515968;
-        font-size: 12px;
-        font-weight: 530;
-        line-height: 14px;
+        height: 55px;
+        padding: 8px 17px;
         vertical-align: middle;
-        white-space: nowrap;
-        border-bottom: 1px solid #d0d5df;
+        color: #303746;
+        font-size: 12px;
+        line-height: 14px;
+        border-bottom: 1px solid #d9dde5;
     }
 
     .reports-table tbody tr:last-child td {
@@ -270,6 +279,12 @@
     .reports-table tbody tr:hover {
         background: #fafbfe;
     }
+
+.report-name {
+    color: #185bd6 !important;
+    font-weight: 600;
+}
+
 
 
     /* COLUMN WIDTHS */

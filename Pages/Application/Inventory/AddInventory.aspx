@@ -14,10 +14,9 @@
     <link href="<%= ResolveUrl("~/Content/GeoTest/add-inventory.css") %>"
           rel="stylesheet" />
 
-    <a href="Inventory.aspx" class="add-back-btn">
-        <i class="bi bi-arrow-left"></i>
-        <span>Back to Inventory Page</span>
-    </a>
+    <H2>
+        Add Items
+    </H2>
 
 </asp:Content>
 

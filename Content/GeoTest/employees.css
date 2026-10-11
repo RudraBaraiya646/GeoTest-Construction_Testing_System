@@ -18,7 +18,7 @@
 .employees-page-header {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    
 }
 
     .employees-page-header h1 {
@@ -30,11 +30,12 @@
     }
 
     .employees-page-header p {
-        margin: 0;
-        color: #7b8494;
-        font-size: 12px;
-        line-height: 1.4;
-        font-weight: 400;
+        display: block;
+        margin-block-start: 1em;
+        margin-block-end: 1em;
+        margin-inline-start: 0px;
+        margin-inline-end: 0px;
+        unicode-bidi: isolate;
     }
 
 
@@ -56,27 +57,25 @@
 ========================================================= */
 
 .add-employee-button {
-    height: 42px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 0 18px;
+    gap: 7px;
+    padding: 0 16px;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     background: #2864e6;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
     font-weight: 600;
-    text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
     .add-employee-button:hover {
-        background: #2864e6;
-        color: #ffffff;
-        text-decoration: none;
+        background: #1f55c9
     }
 
     .add-employee-button i {

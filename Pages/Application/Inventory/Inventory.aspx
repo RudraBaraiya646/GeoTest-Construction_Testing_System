@@ -16,22 +16,26 @@
     runat="server">
 
     <style>
-    .page-heading {
-        padding: 20px 40px;
-    }
+        .page-heading {
+/*            padding: 20px 40px;*/
+        }
 
-    .page-heading h1 {
-        margin: 0 0 5px 0;
-        font-size: 24px;
-        color: #111111;
-    }
+            .page-heading h1 {
+                margin: 0;
+                color: #172033;
+                font-size: 25px;
+                line-height: 1.2;
+                font-weight: 700;
+            }
 
-    .page-heading p {
-        margin: 0;
-        font-size: 14px;
-        color: #718096;
-    }
-</style>
+            .page-heading p {
+                margin: 0;
+                color: #7b8494;
+                font-size: 12px;
+                line-height: 1.4;
+                font-weight: 400;
+            }
+    </style>
 
     <div class="page-heading">
 
