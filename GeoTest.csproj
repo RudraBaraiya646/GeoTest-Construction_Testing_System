@@ -132,6 +132,7 @@
     <Content Include="Content\GeoTest\machines.css" />
     <Content Include="Content\GeoTest\master.css" />
     <Content Include="Content\GeoTest\otp-verification.css" />
+    <Content Include="Content\GeoTest\profile.css" />
     <Content Include="Content\GeoTest\reports.css" />
     <Content Include="Content\GeoTest\signup.css" />
     <Content Include="Content\GeoTest\add-inventory.css" />
@@ -322,6 +323,7 @@
     <Content Include="Pages\Application\Inventory\Inventory.aspx" />
     <Content Include="Pages\Application\Inventory\InventoryDetails.aspx" />
     <Content Include="Pages\Application\Machine\Machines.aspx" />
+    <Content Include="Pages\Application\Profile\profile.aspx" />
     <Content Include="Pages\Application\Reports\DownloadReport.aspx" />
     <Content Include="Pages\Application\Reports\GenerateReport.aspx" />
     <Content Include="Pages\Application\Reports\Reports.aspx" />
@@ -580,6 +582,13 @@
     </Compile>
     <Compile Include="Pages\Application\Machine\Machines.aspx.designer.cs">
       <DependentUpon>Machines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Application\Profile\profile.aspx.cs">
+      <DependentUpon>profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Application\Profile\profile.aspx.designer.cs">
+      <DependentUpon>profile.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Application\Reports\DownloadReport.aspx.cs">
       <DependentUpon>DownloadReport.aspx</DependentUpon>
