@@ -20,16 +20,15 @@
       <a href="#" class="brand">GEOTEST</a>
 
       <nav class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">About Us</a>
-        <a href="#">Services</a>
-        <a href="#" class="active">FAQs</a>
-        <a href="#">Contact Us</a>
+        <a href="LandingPage.aspx">Home</a>
+        <a href="AboutUs.aspx">About Us</a
+        <a href="FAQs.aspx" class="active">FAQs</a>
+        <a href="ContactUs.aspx">Contact Us</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#" class="btn btn-outline">Login</a>
-        <a href="#" class="btn btn-primary">Get Started</a>
+        <a href="../Authentication/Login.aspx" class="btn btn-outline">Login</a>
+        <a href="../Authentication/SignUp.aspx" class="btn btn-primary">Get Started</a>
       </div>
     </div>
   </header>

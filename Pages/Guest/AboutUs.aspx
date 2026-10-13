@@ -42,21 +42,17 @@
 
             <nav class="nav-links">
 
-                <a href="#">Home</a>
+                <a href="LandingPage.aspx">Home</a>
 
                 <a href="AboutUs.aspx" class="active">
                     About Us
                 </a>
 
-                <a href="#">
-                    Services
-                </a>
-
-                <a href="#">
+                <a href="FAQs.aspx">
                     FAQs
                 </a>
 
-                <a href="#">
+                <a href="ContactUs.aspx">
                     Contact Us
                 </a>
 
@@ -67,12 +63,12 @@
 
             <div class="nav-buttons">
 
-                <a href="#"
+                <a href="../Authentication/Login.aspx"
                    class="login-btn">
                     Login
                 </a>
 
-                <a href="#"
+                <a href="../Authentication/SignUp.aspx"
                    class="get-started-btn">
                     Get Started
                 </a>
@@ -260,23 +256,23 @@
                     Quick Links
                 </h3>
 
-                <a href="Dashboard.aspx">
+                <a href="../Authentication/SignUp.aspx">
                     Dashboard
                 </a>
 
-                <a href="Machines.aspx">
+                <a href="../Authentication/SignUp.aspx">
                     Machines
                 </a>
 
-                <a href="Employees.aspx">
+                <a href="../Authentication/SignUp.aspx">
                     Employees
                 </a>
 
-                <a href="Reports.aspx">
+                <a href="../Authentication/SignUp.aspx">
                     Reports
                 </a>
 
-                <a href="Inventory.aspx">
+                <a href="../Authentication/SignUp.aspx">
                     Inventory
                 </a>
 
@@ -291,15 +287,15 @@
                     Support
                 </h3>
 
-                <a href="#">
+                <a href="AboutUs.aspx">
                     About Us
                 </a>
 
-                <a href="#">
+                <a href="ContactUs.aspx">
                     Contact Us
                 </a>
 
-                <a href="#">
+                <a href="FAQs.aspx">
                     FAQs
                 </a>
 
