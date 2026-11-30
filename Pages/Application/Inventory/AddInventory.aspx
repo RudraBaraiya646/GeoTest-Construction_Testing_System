@@ -1,4 +1,4 @@
-﻿
+
 <%@ Page Title="Add New Item"
     Language="C#"
     MasterPageFile="~/Site.Master"
@@ -7,12 +7,20 @@
     Inherits="GeoTest.Pages.Application.Inventory.AddInventory" %>
 
 <asp:Content
-    ID="HeaderContent"
-    ContentPlaceHolderID="HeaderContent"
+    ID="HeadContent"
+    ContentPlaceHolderID="HeadContent"
     runat="server">
 
     <link href="<%= ResolveUrl("~/Content/GeoTest/add-inventory.css") %>"
-          rel="stylesheet" />
+          rel="stylesheet"
+          type="text/css" />
+
+</asp:Content>
+
+<asp:Content
+    ID="HeaderContent"
+    ContentPlaceHolderID="HeaderContent"
+    runat="server">
 
     <H2>
         Add Items

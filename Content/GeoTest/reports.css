@@ -1,11 +1,11 @@
-﻿/* =========================================================
+/* =========================================================
    REPORTS PAGE
 ========================================================= */
 
 .reports-page {
     width: 100%;
-    padding: 20px 24px 35px;
-    background: #ffffff;
+    padding: 28px 32px 40px;
+    background: #f7f8fc;
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
@@ -39,43 +39,52 @@
 .reports-filters {
     width: 100%;
     min-height: 90px;
-    padding: 14px;
-    margin-bottom: 30px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
     display: flex;
-    align-items: center;
-    gap: 46px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px 18px;
     background: #ffffff;
-    border: 1px solid #d9dee8;
-    border-radius: 7px;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
     box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 .report-filter-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex: 1 1 165px;
     min-width: 0;
 }
 
+.report-filter-group.date-range-group {
+    flex: 1.5 1 260px;
+}
+
     .report-filter-group label {
-        color: #737d8d;
-        font-size: 10px;
+        color: #64748b;
+        font-size: 11px;
         font-weight: 600;
-        line-height: 12px;
+        letter-spacing: 0.3px;
+        line-height: 14px;
     }
 
 .report-filter {
-    width: 183px;
-    height: 31px;
-    padding: 0 9px;
-    border: 1px solid #d5dbe5;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #d0d5df;
     border-radius: 6px;
     background: #ffffff;
     color: #424b5b;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
-    font-weight: 545;
+    font-size: 12px;
+    font-weight: 500;
     outline: none;
+    box-sizing: border-box;
 }
 
     .report-filter:focus,
@@ -89,25 +98,30 @@
 ========================================================= */
 
 .report-date-range {
-    width: 183px;
-    height: 31px;
+    width: 100%;
+    height: 38px;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 0 9px;
-    border: 1px solid #d5dbe5;
+    padding: 0 10px;
+    border: 1px solid #d0d5df;
     border-radius: 6px;
+    background: #ffffff;
     box-sizing: border-box;
 }
 
+    .report-date-range:focus-within {
+        border-color: #2864e6;
+    }
+
     .report-date-range i {
         color: #687486;
-        font-size: 12px;
+        font-size: 13px;
         flex-shrink: 0;
     }
 
 .report-date-input {
-    width: 100%;
+    flex: 1;
     min-width: 0;
     padding: 0;
     border: none;
@@ -115,36 +129,72 @@
     background: transparent;
     color: #424b5b;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.date-separator {
+    color: #737d8d;
+    font-size: 12px;
     font-weight: 500;
 }
 
 
 /* =========================================================
-   RESET BUTTON
+   FILTER / RESET BUTTONS
 ========================================================= */
 
-.report-reset-button {
-    height: 35px;
-    padding: 0 18px;
+.report-filter-actions {
     margin-left: auto;
     display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.report-apply-button {
+    height: 38px;
+    padding: 0 20px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     background: #2864e6;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .report-apply-button:hover {
+        background: #1f55c9;
+    }
+
+.report-reset-button {
+    height: 38px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #d0d5df;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #424b5b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
 }
 
     .report-reset-button:hover {
-        background: #2058d2;
+        background: #f5f7fb;
     }
 
     .report-reset-button i {
@@ -291,8 +341,8 @@
 
     .reports-table th:nth-child(1),
     .reports-table td:nth-child(1) {
-        width: 23%;
-        padding-left: 42px;
+        width: 24%;
+        padding-left: 17px;
     }
 
     .reports-table th:nth-child(2),
@@ -378,36 +428,6 @@
 
 
 
-.report-date-range {
-    width: 300px;
-    height: 31px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0 8px;
-    border: 1px solid #d5dbe5;
-    border-radius: 6px;
-    box-sizing: border-box;
-}
-
-.report-date-input {
-    width: 50%;
-    min-width: 0;
-    padding: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #424b5b;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.date-separator {
-    color: #737d8d;
-    font-size: 11px;
-    font-weight: 500;
-}
 @media (max-width: 650px) {
 
     .reports-page {
@@ -425,9 +445,14 @@
         width: 100%;
     }
 
-    .report-reset-button {
+    .report-filter-actions {
         margin-left: 0;
-        align-self: flex-start;
+        width: 100%;
+    }
+
+    .report-apply-button,
+    .report-reset-button {
+        flex: 1;
     }
 
     .reports-table-heading {

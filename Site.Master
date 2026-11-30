@@ -171,14 +171,15 @@
 
             <div class="sidebar-bottom">
 
-                <a href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>"
-                   class="nav-item logout-item">
+                <asp:LinkButton ID="btnLogout" runat="server"
+                   CssClass="nav-item logout-item"
+                   OnClick="btnLogout_Click">
 
                     <i class="bi bi-box-arrow-right"></i>
 
                     <span>Logout</span>
 
-                </a>
+                </asp:LinkButton>
 
             </div>
 
@@ -217,14 +218,14 @@
                     <div class="header-profile">
 
                         <div class="profile-avatar">
-                            G
+                            <asp:Label ID="lblProfileInitial" runat="server" />
                         </div>
 
                         <div class="profile-details">
 
-                            <strong>Garvi Jagani</strong>
+                            <strong><asp:Label ID="lblProfileName" runat="server" /></strong>
 
-                            <span>garvi123@gmail.com</span>
+                            <span><asp:Label ID="lblProfileEmail" runat="server" /></span>
 
                         </div>
 

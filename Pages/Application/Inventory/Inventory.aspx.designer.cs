@@ -32,6 +32,8 @@ namespace GeoTest.Pages.Application.Inventory
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlStockFilter;
 
+        protected global::System.Web.UI.WebControls.Repeater rptInventory;
+
         /// <summary>
         /// Master property.
         /// </summary>

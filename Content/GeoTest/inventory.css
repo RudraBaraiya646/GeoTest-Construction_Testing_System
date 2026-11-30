@@ -1,11 +1,27 @@
-﻿ /* =========================================
+ /* =========================================
    INVENTORY PAGE
    ========================================= */
 
+.page-heading h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.page-heading p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
 .inventory-page {
     width: 100%;
-    padding: 20px 24px 35px;
-    background: #ffffff;
+    padding: 28px 32px 40px;
+    background: #f7f8fc;
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
@@ -20,9 +36,15 @@
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 31px 39px 36px 45px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
     box-sizing: border-box;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 
@@ -32,33 +54,31 @@
 
 .search-box {
     position: relative;
-    width: 657px;
-    height: 42px;
-    flex-shrink: 1;
+    flex: 1 1 260px;
+    min-width: 200px;
+    height: 38px;
 }
 
 .search-input {
     width: 100%;
-    height: 42px;
-    padding: 0 15px 0 43px;
-    background-color: #f5f6f8;
-    border: 1px solid #d8dde5;
-    border-radius: 8px;
+    height: 38px;
+    padding: 0 12px 0 38px;
+    background-color: #ffffff;
+    border: 1px solid #d0d5df;
+    border-radius: 6px;
     outline: none;
     font-family: inherit;
-    font-size: 14px;
-    color: #65728a;
+    font-size: 12px;
+    color: #343b49;
     box-sizing: border-box;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), inset 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
     .search-input::placeholder {
-        color: #7d899d;
+        color: #9aa2af;
     }
 
     .search-input:focus {
-        border-color: #b8c1cf;
-        background-color: #f8f9fa;
+        border-color: #2864e6;
     }
 
 
@@ -66,11 +86,11 @@
 
 .search-icon {
     position: absolute;
-    left: 15px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 16px;
-    color: #77849a;
+    font-size: 14px;
+    color: #7d8797;
     pointer-events: none;
 }
 
@@ -79,14 +99,14 @@
    ========================================= */
 
 .filter-dropdown {
-    width: 132px;
-    height: 36px;
+    width: 170px;
+    height: 38px;
     display: flex;
     align-items: center;
     position: relative;
-    margin-left: 28px;
+    margin-left: 0;
     background-color: #ffffff;
-    border: 1px solid #d6dbe3;
+    border: 1px solid #d0d5df;
     border-radius: 6px;
     box-sizing: border-box;
     flex-shrink: 0;
@@ -97,10 +117,10 @@
 
 .filter-icon {
     position: absolute;
-    left: 17px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 14px;
+    font-size: 13px;
     color: #69758a;
     pointer-events: none;
     z-index: 2;
@@ -112,13 +132,13 @@
 .filter-select {
     width: 100%;
     height: 100%;
-    padding: 0 30px 0 49px;
+    padding: 0 30px 0 36px;
     border: none;
     outline: none;
     background-color: transparent;
-    color: #69758a;
+    color: #424957;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     cursor: pointer;
     box-sizing: border-box;
@@ -152,38 +172,41 @@
 }
 
 .filter-dropdown:focus-within {
-    border-color: #b9c2cf;
+    border-color: #2864e6;
 }
 /* =========================================
    ADD INVENTORY BUTTON
    ========================================= */
 
 .add-inventory-btn {
-    width: 180px;
-    height: 40px;
-    display: flex;
+    width: auto;
+    min-width: 155px;
+    height: 38px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 7px;
+    padding: 0 16px;
     margin-left: auto;
-    background-color: #2864e8;
+    background-color: #2864e6;
     border-radius: 6px;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
     text-decoration: none;
     box-sizing: border-box;
     flex-shrink: 0;
+    transition: background-color 0.2s ease;
 }
 
     .add-inventory-btn:hover {
-        background-color: #2057d4;
+        background-color: #1f55c9;
         color: #ffffff;
         text-decoration: none;
     }
 
     .add-inventory-btn i {
-        font-size: 21px;
+        font-size: 14px;
         font-weight: 400;
     }
 
@@ -194,11 +217,10 @@
 
 .inventory-list {
     width: 100%;
-    max-width:1200px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 0 31px 40px 31px;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -209,22 +231,27 @@
 
 .inventory-item {
     width: 100%;
-    height: 138px;
+    min-height: 92px;
     display: flex;
     align-items: center;
-    padding: 8px 14px 8px 17px;
+    gap: 18px;
+    padding: 14px 20px;
     background-color: #ffffff;
-    border: 1px solid #d9dee6;
-    border-radius: 7px;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
     box-sizing: border-box;
     text-decoration: none;
     color: inherit;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
     .inventory-item:hover {
         color: inherit;
         text-decoration: none;
-        border-color: #cbd1da;
+        border-color: #b8cdf7;
+        box-shadow: 0 4px 10px rgba(23, 32, 51, 0.06);
+        transform: translateY(-1px);
     }
 
 
@@ -233,15 +260,15 @@
    ========================================= */
 
 .item-image {
-    width: 125px;
-    height: 118px;
+    width: 64px;
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 51px;
-    background-color: #ffffff;
-    border: 1px solid #d8dde5;
-    border-radius: 7px;
+    margin-right: 0;
+    background-color: #eef4ff;
+    border: 1px solid #dbe6fb;
+    border-radius: 8px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -251,6 +278,11 @@
         height: 100%;
         display: block;
         object-fit: contain;
+    }
+
+    .item-image i {
+        font-size: 28px;
+        color: #2864e6;
     }
 
 
@@ -265,29 +297,29 @@
 }
 
     .item-information h3 {
-        margin: 0 0 15px 0;
-        font-size: 16px;
+        margin: 0 0 5px 0;
+        font-size: 15px;
         font-weight: 700;
-        line-height: 1.2;
-        color: #111111;
+        line-height: 1.3;
+        color: #172033;
     }
 
     .item-information p {
         margin: 0;
-        font-size: 15px;
-        line-height: 1.2;
-        color: #718096;
+        font-size: 12px;
+        line-height: 1.4;
+        color: #64748b;
     }
 
     .item-information .item-code {
-        margin-bottom: 13px;
+        margin-bottom: 3px;
         font-weight: 600;
-        color: #718096;
+        color: #185bd6;
     }
 
     .item-information .item-unit {
-        font-weight: 600;
-        color: #718096;
+        font-weight: 500;
+        color: #64748b;
     }
 
 
@@ -296,31 +328,34 @@
    ========================================= */
 
 .stock-information {
-    width: 105px;
+    min-width: 110px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    margin-right: 22px;
+    margin-right: 8px;
     flex-shrink: 0;
-    text-align: center;
+    text-align: right;
 }
 
 .stock-quantity {
-    margin: 0 0 7px 0;
-    font-size: 27px;
+    margin: 0 0 6px 0;
+    font-size: 22px;
     line-height: 1;
-    font-weight: 500;
-    color: #111111;
-    font-weight:bold;
+    font-weight: 700;
+    color: #172033;
 }
 
 .stock-status {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.2;
-    font-weight: 700;
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 600;
 }
 
 
@@ -329,15 +364,18 @@
    ========================================= */
 
 .in-stock {
-    color: #16a34a;
+    background: #d9f4e8;
+    color: #0ca36c;
 }
 
 .low-stock {
-    color: #ff9800;
+    background: #fff0dc;
+    color: #e9931d;
 }
 
 .out-of-stock {
-    color: #ff3b30;
+    background: #ffe0e0;
+    color: #d93a3a;
 }
 
 
@@ -362,22 +400,13 @@
 
 @media (max-width: 1200px) {
 
-    .inventory-actions {
-        padding-left: 30px;
-        padding-right: 30px;
+    .inventory-page {
+        padding: 24px 22px 35px;
     }
 
     .search-box {
         width: auto;
-        flex: 1;
-    }
-
-    .filter-btn {
-        margin-left: 15px;
-    }
-
-    .item-image {
-        margin-right: 30px;
+        flex: 1 1 220px;
     }
 }
 
@@ -386,31 +415,29 @@
 
     .inventory-actions {
         flex-wrap: wrap;
-        padding: 25px 25px 30px;
     }
 
     .search-box {
-        flex: 1;
-        min-width: 250px;
+        flex: 1 1 220px;
+        min-width: 200px;
     }
 
     .add-inventory-btn {
         margin-left: auto;
-    }
-
-    .inventory-list {
-        padding-left: 20px;
-        padding-right: 20px;
     }
 }
 
 
 @media (max-width: 650px) {
 
+    .inventory-page {
+        padding: 18px 15px 30px;
+    }
+
     .inventory-actions {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        gap: 10px;
     }
 
     .search-box {
@@ -418,7 +445,7 @@
         min-width: 0;
     }
 
-    .filter-btn {
+    .filter-dropdown {
         width: 100%;
         margin-left: 0;
     }
@@ -429,31 +456,30 @@
     }
 
     .inventory-item {
-        height: auto;
-        min-height: 120px;
-        padding: 10px;
+        min-height: 82px;
+        padding: 12px 14px;
+        gap: 12px;
     }
 
     .item-image {
-        width: 85px;
-        height: 85px;
-        margin-right: 18px;
+        width: 52px;
+        height: 52px;
     }
+
+        .item-image i {
+            font-size: 22px;
+        }
 
     .item-information h3 {
         font-size: 14px;
     }
 
-    .item-information p {
-        font-size: 13px;
-    }
-
     .stock-information {
-        width: 70px;
-        margin-right: 10px;
+        min-width: 85px;
+        margin-right: 4px;
     }
 
     .stock-quantity {
-        font-size: 22px;
+        font-size: 18px;
     }
 }

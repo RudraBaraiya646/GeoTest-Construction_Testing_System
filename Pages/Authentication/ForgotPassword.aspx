@@ -1,175 +1,156 @@
-﻿<%@ Page Language="C#"
-    AutoEventWireup="true"
-    CodeBehind="ForgotPassword.aspx.cs"
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="ForgotPassword.aspx.cs"
     Inherits="GeoTest.Pages.Authentication.ForgotPassword" %>
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+    <html xmlns="http://www.w3.org/1999/xhtml">
 
-<head runat="server">
+    <head runat="server">
 
-    <meta charset="utf-8" />
+        <meta charset="utf-8" />
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Forgot Password - GeoTest</title>
+        <title>Forgot Password - GeoTest</title>
 
-    <link href="<%= ResolveUrl("~/Content/GeoTest/forgot-password.css") %>"
-          rel="stylesheet" />
+        <link href="<%= ResolveUrl("~/Content/GeoTest/forgot-password.css") %>"
+        rel="stylesheet" />
 
-</head>
+    </head>
 
-<body>
+    <body>
 
-<form id="form1" runat="server">
+        <form id="form1" runat="server">
 
-    <div class="forgot-page">
+            <div class="forgot-page">
 
-        <!-- =====================================
+                <!-- =====================================
              LEFT SIDE
         ====================================== -->
 
-        <div class="forgot-left">
+                <div class="forgot-left">
 
-            <!-- BRAND -->
+                    <!-- BRAND -->
 
-            <div class="brand">
+                    <div class="brand">
 
-                <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
-                     alt="GeoTest"
-                     class="brand-icon" />
+                        <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
+                        alt="GeoTest"
+                        class="brand-icon" />
 
-                <div class="brand-text">
+                        <div class="brand-text">
 
-                    <div class="brand-name">
-                        GeoTest
+                            <div class="brand-name">
+                                GeoTest
+                            </div>
+
+                            <div class="brand-subtitle">
+                                Geo Consultancy Solutions
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <div class="brand-subtitle">
-                        Geo Consultancy Solutions
+
+                    <!-- LEFT CONTENT -->
+
+                    <div class="forgot-left-content">
+
+                        <h1>
+                            Reliable Testing.<br />
+                            Accurate Results.<br />
+                            Stronger Foundations.
+                        </h1>
+
+                        <p>
+                            End-to-end Geo-Consultancy<br />
+                            solutions for a safer tomorrow.
+                        </p>
+
                     </div>
 
                 </div>
 
-            </div>
 
-
-            <!-- LEFT CONTENT -->
-
-            <div class="forgot-left-content">
-
-                <h1>
-                    Reliable Testing.<br />
-                    Accurate Results.<br />
-                    Stronger Foundations.
-                </h1>
-
-                <p>
-                    End-to-end Geo-Consultancy<br />
-                    solutions for a safer tomorrow.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- =====================================
+                <!-- =====================================
              RIGHT SIDE
         ====================================== -->
 
-        <div class="forgot-right">
+                <div class="forgot-right">
 
-            <!-- FORGOT PASSWORD CARD -->
+                    <!-- FORGOT PASSWORD CARD -->
 
-            <div class="forgot-card">
+                    <div class="forgot-card">
 
-                <!-- HEADING -->
+                        <!-- HEADING -->
 
-                <h2>
-                    Forgot Password?
-                </h2>
+                        <h2>
+                            Forgot Password?
+                        </h2>
 
-                <p class="card-subtitle">
-                    Enter your registered email address
-                    to reset your password.
-                </p>
-
-
-                <!-- EMAIL -->
-
-                <div class="form-group">
-
-                    <label>
-                        Email Address <span class="required-star">*</span>
-                    </label>
-
-                    <asp:TextBox
-                        ID="txtEmail"
-                        runat="server"
-                        CssClass="form-input"
-                        TextMode="Email"
-                        placeholder="Enter your email">
-                    </asp:TextBox>
-
-                    <asp:RequiredFieldValidator
-                        ID="valEmailRequired"
-                        runat="server"
-                        ControlToValidate="txtEmail"
-                        ValidationGroup="ForgotPassword"
-                        ErrorMessage="Email address is required."
-                        CssClass="forgot-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
-
-                    <asp:RegularExpressionValidator
-                        ID="valEmailFormat"
-                        runat="server"
-                        ControlToValidate="txtEmail"
-                        ValidationGroup="ForgotPassword"
-                        ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
-                        ErrorMessage="Please enter a valid email address."
-                        CssClass="forgot-validation-error"
-                        Display="Dynamic">
-                    </asp:RegularExpressionValidator>
-
-                </div>
+                        <p class="card-subtitle">
+                            Enter your registered email address
+                            to reset your password.
+                        </p>
 
 
-                <!-- SEND OTP -->
+                        <!-- EMAIL -->
 
-                <asp:Button
-                    ID="btnSendOTP"
-                    runat="server"
-                    Text="Send OTP"
-                    CssClass="forgot-button"
-                    CausesValidation="true"
-                    ValidationGroup="ForgotPassword"
-                    OnClick="btnSendOTP_Click" />
+                        <div class="form-group">
+
+                            <label>
+                                Email Address <span class="required-star">*</span>
+                            </label>
+
+                            <asp:TextBox ID="txtEmail" runat="server" CssClass="form-input" TextMode="Email"
+                                placeholder="Enter your email">
+                            </asp:TextBox>
+
+                            <asp:RequiredFieldValidator ID="valEmailRequired" runat="server"
+                                ControlToValidate="txtEmail" ValidationGroup="ForgotPassword"
+                                ErrorMessage="Email address is required." CssClass="forgot-validation-error"
+                                Display="Dynamic">
+                            </asp:RequiredFieldValidator>
+
+                            <asp:RegularExpressionValidator ID="valEmailFormat" runat="server"
+                                ControlToValidate="txtEmail" ValidationGroup="ForgotPassword"
+                                ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                                ErrorMessage="Please enter a valid email address." CssClass="forgot-validation-error"
+                                Display="Dynamic">
+                            </asp:RegularExpressionValidator>
+
+                        </div>
 
 
-                <!-- LOGIN -->
+                        <!-- SEND OTP -->
 
-                <div class="login-link">
+                        <asp:Button ID="btnSendOTP" runat="server" Text="Send OTP" CssClass="forgot-button"
+                            CausesValidation="true" ValidationGroup="ForgotPassword" OnClick="btnSendOTP_Click" />
 
-                    Remember your password ?
+                        <asp:Label ID="lblMessage" runat="server" CssClass="forgot-validation-error" />
 
-                    <a href="Login.aspx">
-                        Login
-                    </a>
+
+                        <!-- LOGIN -->
+
+                        <div class="login-link">
+
+                            Remember your password ?
+
+                            <a href="Login.aspx">
+                                Login
+                            </a>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
+        </form>
 
-    </div>
+    </body>
 
-</form>
-
-</body>
-
-</html>
+    </html>

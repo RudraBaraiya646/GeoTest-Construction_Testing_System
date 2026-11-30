@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using GeoTest.Helpers;
 
 namespace GeoTest
 {
@@ -6,8 +7,28 @@ namespace GeoTest
     {
         public string ActiveNavigation { get; set; }
 
+        protected override void OnInit(EventArgs e)
+        {
+            AuthHelper.RequireAuthenticated(Response);
+            base.OnInit(e);
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            AuthHelper.RequireAuthenticated(Response);
+
+            if (!IsPostBack && AuthHelper.CurrentUser != null)
+            {
+                AuthenticatedUser user = AuthHelper.CurrentUser;
+                lblProfileName.Text = Server.HtmlEncode(user.FullName);
+                lblProfileEmail.Text = Server.HtmlEncode(user.Email);
+                lblProfileInitial.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(user.FullName) ? "?" : user.FullName.Substring(0, 1).ToUpperInvariant());
+            }
+        }
+
+        protected void btnLogout_Click(object sender, EventArgs e)
+        {
+            AuthHelper.SignOut(Session, Response);
         }
 
         protected override void OnPreRender(EventArgs e)

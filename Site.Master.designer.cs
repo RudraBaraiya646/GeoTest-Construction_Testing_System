@@ -86,6 +86,8 @@ namespace GeoTest
         /// </remarks>
         protected global::System.Web.UI.WebControls.HyperLink navProfile;
 
+        protected global::System.Web.UI.WebControls.LinkButton btnLogout;
+
         /// <summary>
         /// HeaderContent control.
         /// </summary>
@@ -94,6 +96,10 @@ namespace GeoTest
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder HeaderContent;
+
+        protected global::System.Web.UI.WebControls.Label lblProfileInitial;
+        protected global::System.Web.UI.WebControls.Label lblProfileName;
+        protected global::System.Web.UI.WebControls.Label lblProfileEmail;
 
         /// <summary>
         /// MainContent control.

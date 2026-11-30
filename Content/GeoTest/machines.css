@@ -1,4 +1,4 @@
-﻿/* =========================================================
+/* =========================================================
    MACHINES PAGE
    ========================================================= */
 
@@ -9,8 +9,8 @@
 
 .machines-page {
     width: 100%;
-    padding: 20px 24px 35px;
-    background: #ffffff;
+    padding: 28px 32px 40px;
+    background: #f7f8fc;
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
@@ -276,15 +276,16 @@
 
 .machine-filters {
     width: 100%;
-    min-height: 47px;
+    min-height: 62px;
     background: #ffffff;
     border: 1px solid #d5d9e2;
     border-radius: 8px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 8px 10px;
-    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
     box-sizing: border-box;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
@@ -296,33 +297,33 @@
 
 .machine-search {
     position: relative;
-    width: 255px;
-    flex-shrink: 0;
+    flex: 1 1 220px;
+    min-width: 190px;
 }
 
 
     .machine-search i {
         position: absolute;
-        left: 10px;
+        left: 12px;
         top: 50%;
         transform: translateY(-50%);
         color: #7d8797;
-        font-size: 11px;
+        font-size: 14px;
         pointer-events: none;
     }
 
 
 .machine-search-input {
     width: 100%;
-    height: 34px;
-    padding: 0 10px 0 28px;
+    height: 38px;
+    padding: 0 12px 0 36px;
     border: 1px solid #d0d5df;
-    border-radius: 5px;
+    border-radius: 6px;
     outline: none;
     background: #ffffff;
     color: #343b49;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     box-sizing: border-box;
 }
 
@@ -342,16 +343,16 @@
    ========================================================= */
 
 .machine-filter {
-    height: 34px;
-    min-width: 130px;
-    padding: 0 10px;
+    height: 38px;
+    min-width: 140px;
+    padding: 0 12px;
     border: 1px solid #d0d5df;
-    border-radius: 5px;
+    border-radius: 6px;
     outline: none;
     background: #ffffff;
     color: #424957;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     cursor: pointer;
 }
 
@@ -365,20 +366,51 @@
    CLEAR FILTER BUTTON
    ========================================================= */
 
-.clear-filters-btn {
-    height: 34px;
+.machine-filter-actions {
+    margin-left: auto;
     display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.filter-apply-btn {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background: #2864e6;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .filter-apply-btn:hover {
+        background: #1f55c9;
+    }
+
+.clear-filters-btn {
+    height: 38px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    padding: 0 12px;
-    margin-left: auto;
+    padding: 0 14px;
     border: 1px solid #d0d5df;
-    border-radius: 5px;
+    border-radius: 6px;
     background: #ffffff;
     color: #596171;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -402,7 +434,7 @@
     background: #ffffff;
     border: 1px solid #cfd4df;
     border-radius: 8px;
-    overflow: hidden;
+    overflow-x: auto;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
@@ -509,6 +541,7 @@
     .machines-table th:nth-child(7),
     .machines-table td:nth-child(7) {
         width: 15%;
+        text-align: center;
     }
 
 
@@ -612,16 +645,17 @@
    ========================================================= */
 
 .action-btn {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     padding: 0;
+    margin: 0 auto;
     border: none;
     background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #747d8d;
-    font-size: 10px;
+    font-size: 13px;
     cursor: pointer;
     transition: color 0.2s ease;
 }
@@ -652,7 +686,7 @@
     }
 
     .machine-search {
-        width: 180px;
+        flex: 1 1 180px;
     }
 
     .machines-table {
@@ -680,7 +714,7 @@
         padding: 10px;
     }
 
-    .clear-filters-btn {
+    .machine-filter-actions {
         margin-left: 0;
     }
 }
@@ -714,7 +748,12 @@
         width: 100%;
     }
 
-    .clear-filters-btn {
+    .machine-filter-actions {
         width: 100%;
+    }
+
+    .filter-apply-btn,
+    .clear-filters-btn {
+        flex: 1;
     }
 }

@@ -1,296 +1,168 @@
-﻿<%@ Page Title="Reports"
-    Language="C#"
-    MasterPageFile="~/Site.Master"
-    AutoEventWireup="true"
-    CodeBehind="Reports.aspx.cs"
-    Inherits="GeoTest.Pages.Application.Reports.Reports" %>
+<%@ Page Title="Reports" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+    CodeBehind="Reports.aspx.cs" Inherits="GeoTest.Pages.Application.Reports.Reports" %>
 
-<%@ MasterType VirtualPath="~/Site.Master" %>
+    <%@ MasterType VirtualPath="~/Site.Master" %>
 
-<asp:Content
-    ID="HeadContent"
-    ContentPlaceHolderID="HeadContent"
-    runat="server">
+        <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
 
-    <link href="<%= ResolveUrl("~/Content/GeoTest/reports.css") %>"
-        rel="stylesheet"
-        type="text/css" />
+            <link href="<%= ResolveUrl("~/Content/GeoTest/reports.css?v=202611303") %>"
+            rel="stylesheet"
+            type="text/css" />
 
-</asp:Content>
+        </asp:Content>
 
-<asp:Content
-    ID="HeaderContent"
-    ContentPlaceHolderID="HeaderContent"
-    runat="server">
+        <asp:Content ID="HeaderContent" ContentPlaceHolderID="HeaderContent" runat="server">
 
-    <div class="reports-page-header">
-        <h1>Reports</h1>
+            <div class="reports-page-header">
+                <h1>Reports</h1>
 
-        <p>Manage and track your reports </p>
-    </div>
-
-</asp:Content>
-
-<asp:Content
-    ID="MainContent"
-    ContentPlaceHolderID="MainContent"
-    runat="server">
-
-    <div class="reports-page">
-
-
-        <asp:Button
-            ID="btnGenerateReport"
-            runat="server"
-            Text="+  Generate Report"
-            CssClass="generate-report-button"
-            PostBackUrl="~/Pages/Application/Reports/GenerateReport.aspx" />
-
-        <!-- FILTERS -->
-
-        <div class="reports-filters">
-
-            <div class="report-filter-group">
-                <label for="categoryFilter">CATEGORY</label>
-
-                <select id="categoryFilter"
-                    runat="server"
-                    class="report-filter">
-
-                    <option value="">All Categories</option>
-                    <option value="Machines">All Machines</option>
-                    <option value="Employees">All Departments</option>
-                    <option value="Inventory">All Items</option>
-
-                </select>
+                <p>Manage and track your reports </p>
             </div>
 
-            <div class="report-filter-group">
-                <label for="typeFilter">REPORT TYPE</label>
+        </asp:Content>
 
-                <select id="typeFilter"
-                    runat="server"
-                    class="report-filter">
+        <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
 
-                    <option value="">All Types</option>
-                    <option value="Calibration">Calibration</option>
-                    <option value="Usage">Usage</option>
-                    <option value="Employee">Employee</option>
-                    <option value="Inventory">Inventory</option>
-                    <option value="Maintenance">Maintenance</option>
+            <div class="reports-page">
 
-                </select>
-            </div>
 
-            <div class="report-filter-group">
-                <label>DATE RANGE</label>
+                <asp:Button ID="btnGenerateReport" runat="server" Text="+  Generate Report"
+                    CssClass="generate-report-button" PostBackUrl="~/Pages/Application/Reports/GenerateReport.aspx" />
 
-                <div class="report-date-range">
+                <!-- FILTERS -->
 
-                    <i class="bi bi-calendar-event"></i>
+                <div class="reports-filters">
 
-                    <input
-                        type="date"
-                        id="startDate"
-                        runat="server"
-                        class="report-date-input"
-                        value="2024-05-01"
-                        aria-label="Start date" />
+                    <div class="report-filter-group">
+                        <label for="categoryFilter">CATEGORY</label>
 
-                    <span class="date-separator">–</span>
+                        <select id="categoryFilter" runat="server" class="report-filter">
 
-                    <input
-                        type="date"
-                        id="endDate"
-                        runat="server"
-                        class="report-date-input"
-                        value="2024-05-31"
-                        aria-label="End date" />
+                            <option value="">All Categories</option>
+                            <option value="Testing">Testing</option>
+                            <option value="Machines">All Machines</option>
+                            <option value="Employees">All Departments</option>
+                            <option value="Inventory">All Items</option>
+
+                        </select>
+                    </div>
+
+                    <div class="report-filter-group">
+                        <label for="typeFilter">REPORT TYPE</label>
+
+                        <select id="typeFilter" runat="server" class="report-filter">
+
+                            <option value="">All Types</option>
+                            <option value="CompressiveStrength">Compressive Strength Test</option>
+                            <option value="ConcreteCube">Concrete Cube Test</option>
+                            <option value="Soil">Soil Test</option>
+                            <option value="Aggregate">Aggregate Test</option>
+                            <option value="Calibration">Calibration</option>
+                            <option value="Usage">Usage</option>
+                            <option value="Employee">Employee</option>
+                            <option value="Inventory">Inventory</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="report-filter-group date-range-group">
+                        <label>DATE RANGE</label>
+
+                        <div class="report-date-range">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                            <input type="date" id="startDate" runat="server" class="report-date-input" value=""
+                                aria-label="Start date" />
+
+                            <span class="date-separator">&ndash;</span>
+
+                            <input type="date" id="endDate" runat="server" class="report-date-input" value=""
+                                aria-label="End date" />
+
+                        </div>
+                    </div>
+
+                    <div class="report-filter-actions">
+
+                        <asp:Button ID="btnApplyFilters" runat="server" CssClass="report-apply-button" Text="Filter"
+                            CausesValidation="false" OnClick="btnApplyFilters_Click" />
+
+                        <asp:Button ID="btnResetFilters" runat="server" CssClass="report-reset-button" Text="Reset"
+                            CausesValidation="false" OnClick="btnResetFilters_Click" />
+
+                    </div>
 
                 </div>
-            </div>
 
-            <asp:Button
-                ID="btnResetFilters"
-                runat="server"
-                CssClass="report-reset-button"
-                Text="Reset"
-                CausesValidation="false"
-                OnClick="btnResetFilters_Click" />
-
-        </div>
+                <asp:Label ID="lblReportsMessage" runat="server" EnableViewState="false" />
 
 
 
-        <!-- REPORTS LIST -->
+                <!-- REPORTS LIST -->
 
-        <div class="reports-table-container">
+                <div class="reports-table-container">
 
 
 
-            <div class="reports-table-scroll">
+                    <div class="reports-table-scroll">
 
-                <table class="reports-table">
+                        <table class="reports-table">
 
-                    <thead>
-                        <tr>
-                            <th>REPORT NAME</th>
-                            <th>REPORT TYPE</th>
-                            <th>CATEGORY</th>
-                            <th>DATE RANGE</th>
-                            <th>GENERATED ON</th>
-                            <th>ACTIONS</th>
-                        </tr>
-                    </thead>
+                            <thead>
+                                <tr>
+                                    <th>REPORT NAME</th>
+                                    <th>REPORT TYPE</th>
+                                    <th>CATEGORY</th>
+                                    <th>DATE RANGE</th>
+                                    <th>GENERATED ON</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
 
-                    <tbody>
+                            <tbody>
+                                <asp:Repeater ID="rptReports" runat="server">
+                                    <ItemTemplate>
+                                        <tr>
+                                            <td class="report-name">
+                                                <%# Server.HtmlEncode(Convert.ToString(Eval("ReportName"))) %>
+                                            </td>
+                                            <td>
+                                                <%# Server.HtmlEncode(Convert.ToString(Eval("ReportType"))) %>
+                                            </td>
+                                            <td>
+                                                <%# Server.HtmlEncode(Convert.ToString(Eval("Category"))) %>
+                                            </td>
+                                            <td>
+                                                <%# Eval("StartDate", "{0:dd-MM-yyyy}" ) %> &ndash; <%#
+                                                        Eval("EndDate", "{0:dd-MM-yyyy}" ) %>
+                                            </td>
+                                            <td>
+                                                <%# Eval("GeneratedOn", "{0:dd-MM-yyyy}" ) %>
+                                            </td>
+                                            <td>
+                                                <div class="report-actions">
+                                                    <asp:HyperLink ID="lnkDownload" runat="server"
+                                                        CssClass="report-action-button"
+                                                        NavigateUrl='<%# "DownloadReport.aspx?id=" + Eval("ReportsID") %>'
+                                                        ToolTip="Download report">
+                                                        <i class="bi bi-download"></i>
+                                                    </asp:HyperLink>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                            </tbody>
 
-                        <tr>
-                            <td class="report-name" >MACHINE CALIBRATION REPORT </td>
-                            <td>Calibration</td>
-                            <td>All Machines</td>
-                            <td>01-05-2024 – 31-05-2024</td>
-                            <td>31-05-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
+                        </table>
 
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                    </div>
 
-                        <tr>
-                            <td class="report-name" >MACHINE USAGE REPORT</td>
-                            <td>Usage</td>
-                            <td>Concrete Testing</td>
-                            <td>01-05-2024 – 31-05-2024</td>
-                            <td>31-05-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
-
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="report-name" >EMPLOYEE SUMMRY REPORT</td>
-                            <td>Employee</td>
-                            <td>All Departments</td>
-                            <td>01-04-2024 – 30-04-2024</td>
-                            <td>30-04-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
-
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="report-name">INVENTORY REPORT</td>
-                            <td>Inventory</td>
-                            <td>All Items</td>
-                            <td>01-05-2024 – 31-05-2024</td>
-                            <td>30-05-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
-
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="report-name">CALIBRATION DUE REPORT</td>
-                            <td>Calibration</td>
-                            <td>All Machines</td>
-                            <td>01-06-2024 – 30-06-2024</td>
-                            <td>30-05-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
-
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="report-name">MAINTENANCE REPORT</td>
-                            <td>Maintenance</td>
-                            <td>All Machines</td>
-                            <td>01-05-2024 – 31-05-2024</td>
-                            <td>29-05-2024</td>
-                            <td>
-                                <div class="report-actions">
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="Download report">
-                                        <i class="bi bi-download"></i>
-                                    </button>
-
-                                    <button type="button"
-                                        class="report-action-button"
-                                        aria-label="More actions">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        </div>
-
-    </div>
-
-</asp:Content>
+        </asp:Content>

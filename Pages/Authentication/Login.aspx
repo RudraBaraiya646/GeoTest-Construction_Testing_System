@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#"
+<%@ Page Language="C#"
     AutoEventWireup="true"
     CodeBehind="Login.aspx.cs"
     Inherits="GeoTest.Pages.Authentication.Login" %>
@@ -19,7 +19,7 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-    <link href="<%= ResolveUrl("~/Content/GeoTest/login.css") %>"
+    <link runat="server" href="~/Content/GeoTest/login.css"
           rel="stylesheet" />
 
 </head>
@@ -38,7 +38,7 @@
 
             <div class="brand">
 
-                <img src="<%= ResolveUrl("~/Images/GeoTest - logo.png") %>"
+                <img src='<%= ResolveUrl("~/Images/GeoTest - logo.png") %>'
                      alt="GeoTest"
                      class="brand-icon" />
 
@@ -209,8 +209,9 @@
                     CssClass="login-button"
                     CausesValidation="true"
                     ValidationGroup="Login"
-                    OnClick="btnLogin_Click" 
-                    PostBackUrl="../Application/Dashboard/Dashboard.aspx"/>
+                    OnClick="btnLogin_Click" />
+
+                <asp:Label ID="lblMessage" runat="server" CssClass="login-validation-error" />
 
 
                 <!-- SIGN UP -->

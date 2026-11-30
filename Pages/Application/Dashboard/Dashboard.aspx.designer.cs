@@ -14,6 +14,15 @@ namespace GeoTest.Pages.Application.Dashboard
     public partial class Dashboard
     {
 
+        protected global::System.Web.UI.WebControls.Label lblTotalMachines;
+        protected global::System.Web.UI.WebControls.Label lblActiveMachines;
+        protected global::System.Web.UI.WebControls.Label lblInactiveMachines;
+        protected global::System.Web.UI.WebControls.Label lblMaintenanceMachines;
+        protected global::System.Web.UI.WebControls.Label lblTotalEmployees;
+        protected global::System.Web.UI.WebControls.Label lblOnLeaveEmployees;
+        protected global::System.Web.UI.WebControls.Repeater rptRecentReports;
+        protected global::System.Web.UI.WebControls.Label lblWelcomeName;
+
         /// <summary>
         /// Master property.
         /// </summary>

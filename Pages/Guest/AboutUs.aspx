@@ -1,340 +1,333 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AboutUs.aspx.cs" Inherits="GeoTest.Pages.Guest.AboutUs" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="AboutUs.aspx.cs" Inherits="GeoTest.Pages.Guest.AboutUs" %>
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+    <html xmlns="http://www.w3.org/1999/xhtml">
 
-<head runat="server">
+    <head runat="server">
 
-    <title>About Us - GeoTest</title>
+        <title>About Us - GeoTest</title>
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <link rel="stylesheet"
-          href="<%= ResolveUrl("~/Content/GeoTest/about.css") %>" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/about.css") %>" />
 
-</head>
+    </head>
 
-<body>
+    <body>
 
-<form id="form1" runat="server">
+        <form id="form1" runat="server">
 
-    <!-- =====================================================
+            <!-- =====================================================
          NAVBAR
          ===================================================== -->
 
-    <header class="navbar">
+            <header class="navbar">
 
-        <div class="navbar-container">
+                <div class="navbar-container">
 
-            <!-- Logo -->
+                    <!-- Logo -->
 
-            <div class="logo">
-                GEOTEST
-            </div>
-
-
-            <!-- Navigation -->
-
-            <nav class="nav-links">
-
-                <a href="LandingPage.aspx">Home</a>
-
-                <a href="AboutUs.aspx" class="active">
-                    About Us
-                </a>
-
-                <a href="FAQs.aspx">
-                    FAQs
-                </a>
-
-                <a href="ContactUs.aspx">
-                    Contact Us
-                </a>
-
-            </nav>
+                    <div class="logo">
+                        GEOTEST
+                    </div>
 
 
-            <!-- Right Buttons -->
+                    <!-- Navigation -->
 
-            <div class="nav-buttons">
+                    <nav class="nav-links">
 
-                <a href="../Authentication/Login.aspx"
-                   class="login-btn">
-                    Login
-                </a>
+                        <a href="LandingPage.aspx">Home</a>
 
-                <a href="../Authentication/SignUp.aspx"
-                   class="get-started-btn">
-                    Get Started
-                </a>
+                        <a href="AboutUs.aspx" class="active">
+                            About Us
+                        </a>
 
-            </div>
+                        <a href="FAQs.aspx">
+                            FAQs
+                        </a>
 
-        </div>
+                        <a href="ContactUs.aspx">
+                            Contact Us
+                        </a>
 
-    </header>
+                    </nav>
 
 
-    <!-- =====================================================
+                    <!-- Right Buttons -->
+
+                    <div class="nav-buttons">
+
+                        <a href="../Authentication/Login.aspx" class="login-btn">
+                            Login
+                        </a>
+
+                        <a href="../Authentication/SignUp.aspx" class="get-started-btn">
+                            Get Started
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================================
          HERO SECTION
          ===================================================== -->
 
-    <section class="hero-section">
+            <section class="hero-section">
 
-        <div class="hero-container">
+                <div class="hero-container">
 
-            <div class="hero-content">
+                    <div class="hero-content">
 
-                <div class="section-badge">
-                    <span></span>
-                    ABOUT GEOTEST
+                        <div class="section-badge">
+                            <span></span>
+                            ABOUT GEOTEST
+                        </div>
+
+                        <h1>
+                            About <span>GeoTest</span>
+                        </h1>
+
+                        <p>
+                            GeoTest provides reliable testing and
+                            geo-consultancy solutions to support better
+                            construction and engineering decisions.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="../Authentication/SignUp.aspx" class="primary-btn">
+                                Get Started
+                            </a>
+
+                            <a href="ContactUs.aspx" class="secondary-btn">
+                                Contact Us
+                            </a>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <h1>
-                    About <span>GeoTest</span>
-                </h1>
-
-                <p>
-                    GeoTest provides reliable testing and
-                    geo-consultancy solutions to support better
-                    construction and engineering decisions.
-                </p>
-
-                <div class="hero-buttons">
-
-                    <a href="#"
-                       class="primary-btn">
-                        Get Started
-                    </a>
-
-                    <a href="#"
-                       class="secondary-btn">
-                        Contact Us
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
+            </section>
 
 
-    <!-- =====================================================
+            <!-- =====================================================
          WHO WE ARE
          ===================================================== -->
 
-    <section class="about-section">
+            <section class="about-section">
 
-        <div class="about-container">
+                <div class="about-container">
 
-            <div class="section-badge">
-                <span></span>
-                WHO WE ARE
-            </div>
-
-            <h2>
-                Who We Are
-            </h2>
-
-            <p class="about-description">
-                GeoTest is focused on making testing and
-                geo-consultancy services more organized,
-                accessible, and reliable. We aim to provide
-                clear technical results that help clients make
-                informed project decisions.
-            </p>
-
-
-            <!-- Feature Cards -->
-
-            <div class="feature-grid">
-
-
-                <!-- Card 1 -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fa-regular fa-gem"></i>
+                    <div class="section-badge">
+                        <span></span>
+                        WHO WE ARE
                     </div>
 
-                    <h3>
-                        Reliable Testing
-                    </h3>
+                    <h2>
+                        Who We Are
+                    </h2>
 
-                    <p>
-                        Dependable testing processes and results.
+                    <p class="about-description">
+                        GeoTest is focused on making testing and
+                        geo-consultancy services more organized,
+                        accessible, and reliable. We aim to provide
+                        clear technical results that help clients make
+                        informed project decisions.
                     </p>
+
+
+                    <!-- Feature Cards -->
+
+                    <div class="feature-grid">
+
+
+                        <!-- Card 1 -->
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-regular fa-gem"></i>
+                            </div>
+
+                            <h3>
+                                Reliable Testing
+                            </h3>
+
+                            <p>
+                                Dependable testing processes and results.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Card 2 -->
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+
+                            <h3>
+                                Accurate Results
+                            </h3>
+
+                            <p>
+                                Clear and consistent technical information.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Card 3 -->
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                            </div>
+
+                            <h3>
+                                Better Decisions
+                            </h3>
+
+                            <p>
+                                Supporting informed project decisions.
+                            </p>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-
-                <!-- Card 2 -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-bullseye"></i>
-                    </div>
-
-                    <h3>
-                        Accurate Results
-                    </h3>
-
-                    <p>
-                        Clear and consistent technical information.
-                    </p>
-
-                </div>
+            </section>
 
 
-                <!-- Card 3 -->
-
-                <div class="feature-card">
-
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                    </div>
-
-                    <h3>
-                        Better Decisions
-                    </h3>
-
-                    <p>
-                        Supporting informed project decisions.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================================================
+            <!-- =====================================================
          FOOTER
          ===================================================== -->
 
-    <footer class="footer">
+            <footer class="footer">
 
-        <div class="footer-container">
-
-
-            <!-- About -->
-
-            <div class="footer-column">
-
-                <h3>
-                    About Us
-                </h3>
-
-                <p>
-                    GeoConsult provides industry-leading civil
-                    engineering consultancy and testing services.
-                    We empower construction projects with accurate
-                    data, reliable reporting, and innovative
-                    solutions for a safer tomorrow.
-                </p>
-
-            </div>
+                <div class="footer-container">
 
 
-            <!-- Quick Links -->
+                    <!-- About -->
 
-            <div class="footer-column">
+                    <div class="footer-column">
 
-                <h3>
-                    Quick Links
-                </h3>
+                        <h3>
+                            About Us
+                        </h3>
 
-                <a href="../Authentication/SignUp.aspx">
-                    Dashboard
-                </a>
+                        <p>
+                            GeoConsult provides industry-leading civil
+                            engineering consultancy and testing services.
+                            We empower construction projects with accurate
+                            data, reliable reporting, and innovative
+                            solutions for a safer tomorrow.
+                        </p>
 
-                <a href="../Authentication/SignUp.aspx">
-                    Machines
-                </a>
-
-                <a href="../Authentication/SignUp.aspx">
-                    Employees
-                </a>
-
-                <a href="../Authentication/SignUp.aspx">
-                    Reports
-                </a>
-
-                <a href="../Authentication/SignUp.aspx">
-                    Inventory
-                </a>
-
-            </div>
+                    </div>
 
 
-            <!-- Legal -->
+                    <!-- Quick Links -->
 
-            <div class="footer-column">
+                    <div class="footer-column">
 
-                <h3>
-                    Support
-                </h3>
+                        <h3>
+                            Quick Links
+                        </h3>
 
-                <a href="AboutUs.aspx">
-                    About Us
-                </a>
+                        <a href="../Authentication/SignUp.aspx">
+                            Dashboard
+                        </a>
 
-                <a href="ContactUs.aspx">
-                    Contact Us
-                </a>
+                        <a href="../Authentication/SignUp.aspx">
+                            Machines
+                        </a>
 
-                <a href="FAQs.aspx">
-                    FAQs
-                </a>
+                        <a href="../Authentication/SignUp.aspx">
+                            Employees
+                        </a>
 
-            </div>
+                        <a href="../Authentication/SignUp.aspx">
+                            Reports
+                        </a>
+
+                        <a href="../Authentication/SignUp.aspx">
+                            Inventory
+                        </a>
+
+                    </div>
 
 
-            <!-- Contact -->
+                    <!-- Legal -->
 
-            <div class="footer-column">
+                    <div class="footer-column">
 
-                <h3>
-                    Contact Us
-                </h3>
+                        <h3>
+                            Support
+                        </h3>
 
-                <p>
-                    <i class="fa-regular fa-envelope"></i>
-                    geotest@gmail.com
-                </p>
+                        <a href="AboutUs.aspx">
+                            About Us
+                        </a>
 
-                <p>
-                    <i class="fa-solid fa-phone"></i>
-                    +91 12345 67890
-                </p>
+                        <a href="ContactUs.aspx">
+                            Contact Us
+                        </a>
 
-                <p>
-                    <i class="fa-solid fa-location-dot"></i>
-                    42, Shreyas Park Society,<br />
-                    Near Sardar Patel Circle,<br />
-                    Vadodara, Gujarat - 390019.
-                </p>
+                        <a href="FAQs.aspx">
+                            FAQs
+                        </a>
 
-            </div>
+                    </div>
 
-        </div>
 
-    </footer>
+                    <!-- Contact -->
 
-</form>
+                    <div class="footer-column">
 
-</body>
+                        <h3>
+                            Contact Us
+                        </h3>
 
-</html>
+                        <p>
+                            <i class="fa-regular fa-envelope"></i>
+                            geotest@gmail.com
+                        </p>
+
+                        <p>
+                            <i class="fa-solid fa-phone"></i>
+                            +91 12345 67890
+                        </p>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            42, Shreyas Park Society,<br />
+                            Near Sardar Patel Circle,<br />
+                            Vadodara, Gujarat - 390019.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </footer>
+
+        </form>
+
+    </body>
+
+    </html>

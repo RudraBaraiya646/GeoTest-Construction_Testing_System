@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+using System;
 using System.Web;
 using System.Web.Optimization;
 using System.Web.Routing;
-using System.Web.Security;
-using System.Web.SessionState;
+using GeoTest.Helpers;
 
 namespace GeoTest
 {
@@ -13,9 +10,47 @@ namespace GeoTest
     {
         void Application_Start(object sender, EventArgs e)
         {
-            // Code that runs on application startup
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+        }
+
+        void Application_AcquireRequestState(object sender, EventArgs e)
+        {
+            HttpContext context = HttpContext.Current;
+            if (context == null || context.Session == null)
+            {
+                return;
+            }
+
+            string path = context.Request.AppRelativeCurrentExecutionFilePath ?? string.Empty;
+            if (path.Equals("~/", StringComparison.OrdinalIgnoreCase) ||
+                path.Equals("~/Default.aspx", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.Redirect("~/Pages/Guest/LandingPage.aspx", false);
+                context.Response.SuppressContent = true;
+                context.ApplicationInstance.CompleteRequest();
+                return;
+            }
+
+            bool requiresAuth =
+                path.StartsWith("~/Pages/Application/", StringComparison.OrdinalIgnoreCase) ||
+                path.Equals("~/Pages/Application", StringComparison.OrdinalIgnoreCase) ||
+                path.StartsWith("~/DatabaseTest", StringComparison.OrdinalIgnoreCase) ||
+                path.StartsWith("~/Pages/Guest/AddMachine", StringComparison.OrdinalIgnoreCase);
+
+            if (requiresAuth && !AuthHelper.IsAuthenticated)
+            {
+                AuthHelper.RequireAuthenticated(context.Response);
+                return;
+            }
+
+            if (path.StartsWith("~/DatabaseTest", StringComparison.OrdinalIgnoreCase) && !AuthHelper.IsAdmin)
+            {
+                context.Response.StatusCode = 403;
+                context.Response.Redirect("~/Pages/Application/Dashboard/Dashboard.aspx", false);
+                context.Response.SuppressContent = true;
+                context.ApplicationInstance.CompleteRequest();
+            }
         }
     }
 }

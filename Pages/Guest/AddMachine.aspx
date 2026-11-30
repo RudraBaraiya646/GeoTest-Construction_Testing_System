@@ -1,4 +1,13 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddMachine.aspx.cs" Inherits="GeoTest.Pages.Guest.AddMachine" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AddMachine.aspx.cs" Inherits="GeoTest.Pages.Guest.AddMachine" %>
+
+<asp:Content ID="HeadContent"
+    ContentPlaceHolderID="HeadContent"
+    runat="server">
+
+    <link href="<%= ResolveUrl("~/Content/GeoTest/addmachine.css") %>"
+        rel="stylesheet" type="text/css" />
+
+</asp:Content>
 
 <asp:Content ID="HeaderContent"
     ContentPlaceHolderID="HeaderContent"
@@ -12,9 +21,6 @@
 <asp:Content ID="MainContent"
     ContentPlaceHolderID="MainContent"
     runat="server">
-
-    <link href="<%= ResolveUrl("~/Content/GeoTest/addmachine.css") %>"
-        rel="stylesheet" />
 
     <div class="add-machine-page">
 

@@ -1,735 +1,294 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machine.Machines" %>
+<%@ Page Title="Machines" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+    CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machine.Machines" %>
+
+    <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
+        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/machines.css?v=202611303") %>" type="text/css" />
+    </asp:Content>
+
+    <asp:Content ID="HeaderContent" ContentPlaceHolderID="HeaderContent" runat="server">
+
+        <div class="page-header">
+            <h1>Machines</h1>
+
+            <p>
+                Manage testing equipment and calibration details.
+            </p>
+        </div>
+
+    </asp:Content>
 
 
-<asp:Content
-    ID="HeaderContent"
-    ContentPlaceHolderID="HeaderContent"
-    runat="server">
+    <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="page-header">
-        <h1>Machines</h1>
-
-        <p>
-            Manage testing equipment and calibration details.
-        </p>
-    </div>
-
-</asp:Content>
-
-
-<asp:Content ID="Content1"
-    ContentPlaceHolderID="MainContent"
-    runat="server">
-
-    <link rel="stylesheet"
-        href="<%= ResolveUrl("~/Content/GeoTest/machines.css") %>" />
-
-    <!-- ================================
+        <!-- ================================
          MACHINES PAGE
          ================================ -->
 
-    <div class="machines-page">
+        <div class="machines-page">
 
 
-        <!-- ================================
+            <!-- ================================
              PAGE HEADER
              ================================ -->
 
-        <div class="machines-header">
+            <div class="machines-header">
 
-            <div class="machines-header-left">
-            </div>
+                <div class="machines-header-left">
+                </div>
 
 
-            <div class="machines-header-right">
+                <div class="machines-header-right">
 
-                <asp:Button
-                    ID="btnAddMachine"
-                    runat="server"
-                    Text="+ Add Machine"
-                    CssClass="add-machine-btn"
-                    PostBackUrl="~/Pages/Application/Machine/AddMachine.aspx"
-                    CausesValidation="false" />
+                    <asp:Button ID="btnAddMachine" runat="server" Text="+ Add Machine" CssClass="add-machine-btn"
+                        PostBackUrl="~/Pages/Application/Machine/AddMachine.aspx" CausesValidation="false" />
+
+                </div>
 
             </div>
 
-        </div>
 
-
-        <!-- ================================
+            <!-- ================================
              MACHINE STATISTICS
              ================================ -->
 
-        <div class="machine-statistics">
+            <div class="machine-statistics">
 
 
-            <!-- TOTAL MACHINES -->
+                <!-- TOTAL MACHINES -->
 
-            <div class="stat-card">
+                <div class="stat-card">
 
-                <div class="stat-icon stat-icon-blue">
+                    <div class="stat-icon stat-icon-blue">
 
-                    <i class="bi bi-tools"></i>
+                        <i class="bi bi-tools"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-title">Total Machines
+                        </span>
+
+                        <asp:Label ID="lblTotalMachines" runat="server" CssClass="stat-number" />
+
+                    </div>
 
                 </div>
 
-                <div class="stat-content">
 
-                    <span class="stat-title">Total Machines
-                    </span>
+                <!-- ACTIVE MACHINES -->
 
-                    <strong class="stat-number">18
-                    </strong>
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-icon-green">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-title">Active Machines
+                        </span>
+
+                        <asp:Label ID="lblActiveMachines" runat="server" CssClass="stat-number stat-number-green" />
+
+                    </div>
 
                 </div>
+
+
+                <!-- INACTIVE MACHINES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-icon-orange">
+
+                        <i class="bi bi-power"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-title">Inactive Machines
+                        </span>
+
+                        <asp:Label ID="lblInactiveMachines" runat="server" CssClass="stat-number stat-number-orange" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAINTENANCE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon stat-icon-red">
+
+                        <i class="bi bi-wrench"></i>
+
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-title">Maintenance
+                        </span>
+
+                        <asp:Label ID="lblMaintenanceMachines" runat="server" CssClass="stat-number stat-number-red" />
+
+                    </div>
+
+                </div>
+
 
             </div>
 
 
-            <!-- ACTIVE MACHINES -->
-
-            <div class="stat-card">
-
-                <div class="stat-icon stat-icon-green">
-
-                    <i class="bi bi-shield-check"></i>
-
-                </div>
-
-                <div class="stat-content">
-
-                    <span class="stat-title">Active Machines
-                    </span>
-
-                    <strong class="stat-number stat-number-green">15
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <!-- INACTIVE MACHINES -->
-
-            <div class="stat-card">
-
-                <div class="stat-icon stat-icon-orange">
-
-                    <i class="bi bi-power"></i>
-
-                </div>
-
-                <div class="stat-content">
-
-                    <span class="stat-title">Inactive Machines
-                    </span>
-
-                    <strong class="stat-number stat-number-orange">2
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <!-- MAINTENANCE -->
-
-            <div class="stat-card">
-
-                <div class="stat-icon stat-icon-red">
-
-                    <i class="bi bi-wrench"></i>
-
-                </div>
-
-                <div class="stat-content">
-
-                    <span class="stat-title">Maintenance
-                    </span>
-
-                    <strong class="stat-number stat-number-red">1
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- ================================
+            <!-- ================================
              FILTER BAR
              ================================ -->
 
-        <div class="machine-filters">
+            <div class="machine-filters">
 
 
-            <!-- SEARCH -->
+                <!-- SEARCH -->
 
-            <div class="machine-search">
+                <div class="machine-search">
 
-                <i class="bi bi-search"></i>
+                    <i class="bi bi-search"></i>
 
-                <input type="text"
-                    placeholder="Search machines..."
-                    class="machine-search-input" />
+                    <asp:TextBox ID="txtSearchMachine" runat="server" placeholder="Search machines..."
+                        CssClass="machine-search-input" />
+
+                </div>
+
+
+                <!-- MACHINE TYPE -->
+
+                <asp:DropDownList ID="ddlTypeFilter" runat="server" CssClass="machine-filter">
+                    <asp:ListItem Text="All Types" Value="" />
+                </asp:DropDownList>
+
+
+                <!-- STATUS -->
+
+                <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="machine-filter">
+                    <asp:ListItem Text="All Status" Value="" />
+                    <asp:ListItem Text="Active" Value="Active" />
+                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                    <asp:ListItem Text="Maintenance" Value="Maintenance" />
+                </asp:DropDownList>
+
+
+                <!-- CALIBRATION -->
+
+                <asp:DropDownList ID="ddlCalibrationFilter" runat="server" CssClass="machine-filter">
+                    <asp:ListItem Text="Calibration: All" Value="" />
+                    <asp:ListItem Text="Due Soon" Value="due" />
+                    <asp:ListItem Text="Overdue" Value="overdue" />
+                    <asp:ListItem Text="Up to Date" Value="up-to-date" />
+                </asp:DropDownList>
+
+
+                <!-- SEARCH & CLEAR FILTERS -->
+
+                <div class="machine-filter-actions">
+
+                    <asp:Button ID="btnApplyFilters" runat="server" Text="Filter" CssClass="filter-apply-btn"
+                        CausesValidation="false" OnClick="btnApplyFilters_Click" />
+
+                    <asp:Button ID="btnClearFilters" runat="server" Text="Clear Filters" CssClass="clear-filters-btn"
+                        CausesValidation="false" OnClick="btnClearFilters_Click" />
+
+                </div>
+
 
             </div>
 
 
-            <!-- MACHINE TYPE -->
-
-            <select class="machine-filter">
-
-                <option value="">All Types
-                </option>
-
-                <option value="concrete">Concrete Testing
-                </option>
-
-                <option value="material">Material Testing
-                </option>
-
-                <option value="soil">Soil Testing
-                </option>
-
-                <option value="general">General Testing
-                </option>
-
-            </select>
-
-
-            <!-- STATUS -->
-
-            <select class="machine-filter">
-
-                <option value="">All Status
-                </option>
-
-                <option value="active">Active
-                </option>
-
-                <option value="inactive">Inactive
-                </option>
-
-                <option value="maintenance">Maintenance
-                </option>
-
-            </select>
-
-
-            <!-- CALIBRATION -->
-
-            <select class="machine-filter">
-
-                <option value="">Calibration: All
-                </option>
-
-                <option value="due">Due Soon
-                </option>
-
-                <option value="overdue">Overdue
-                </option>
-
-                <option value="up-to-date">Up to Date
-                </option>
-
-            </select>
-
-
-            <!-- CLEAR FILTERS -->
-
-            <button type="button"
-                class="clear-filters-btn">
-
-                <i class="bi bi-x"></i>
-
-                <span>Clear Filters</span>
-
-            </button>
-
-
-        </div>
-
-
-        <!-- ================================
+            <!-- ================================
              MACHINES TABLE
              ================================ -->
 
-        <div class="machines-table-container">
+            <div class="machines-table-container">
 
-            <table class="machines-table">
+                <table class="machines-table">
 
 
-                <!-- TABLE HEADER -->
+                    <!-- TABLE HEADER -->
 
-                <thead>
+                    <thead>
 
-                    <tr>
+                        <tr>
 
-                        <th>MACHINE
-                            ID
-                        </th>
+                            <th>MACHINE
+                                ID
+                            </th>
 
-                        <th>MACHINE NAME
-                        </th>
+                            <th>MACHINE NAME
+                            </th>
 
-                        <th>TYPE
-                        </th>
+                            <th>TYPE
+                            </th>
 
-                        <th>LAST
-                            CALIBRATION
-                        </th>
+                            <th>LAST
+                                CALIBRATION
+                            </th>
 
-                        <th>NEXT
-                            DUE DATE
-                        </th>
+                            <th>NEXT
+                                DUE DATE
+                            </th>
 
-                        <th>STATUS
-                        </th>
+                            <th>STATUS
+                            </th>
 
-                        <th>ACTIONS
-                        </th>
+                            <th>ACTIONS
+                            </th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
 
-                <!-- TABLE BODY -->
+                    <!-- TABLE BODY -->
 
-                <tbody>
+                    <tbody>
 
+                        <asp:Repeater ID="rptMachines" runat="server">
+                            <ItemTemplate>
+                                <tr>
+                                    <td><span class="machine-id">
+                                            <%# Server.HtmlEncode(Convert.ToString(Eval("MachineCode"))) %>
+                                        </span></td>
+                                    <td><span class="machine-name">
+                                            <%# Server.HtmlEncode(Convert.ToString(Eval("MachineName"))) %>
+                                        </span></td>
+                                    <td><span class="machine-type">
+                                            <%# Server.HtmlEncode(Convert.ToString(Eval("CategoryName"))) %>
+                                        </span></td>
+                                    <td><span class="calibration-date">
+                                            <%# Eval("CalibrationDate", "{0:dd MMM yyyy}" ) %>
+                                        </span></td>
+                                    <td><span class="due-date">
+                                            <%# Eval("NextDueDate", "{0:dd MMM yyyy}" ) %>
+                                        </span></td>
+                                    <td><span class='<%# GetStatusCssClass(Eval("CurrentStatus")) %>'>
+                                            <%# Server.HtmlEncode(Convert.ToString(Eval("CurrentStatus"))) %>
+                                        </span></td>
+                                    <td><a class="action-btn" href='AddMachine.aspx?id=<%# Eval("MachineID") %>'
+                                            title="Edit Machine"><i class="bi bi-pencil"></i></a></td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
 
-                    <!-- ==========================
-                         MACHINE 1
-                         ========================== -->
+                    </tbody>
 
-                    <tr>
+                </table>
 
-                        <td>
+            </div>
 
-                            <span class="machine-id">CTM-001
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-name">Compression
-                                Testing Machine
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-type">Concrete
-                                Testing
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="calibration-date">15 Apr 2024
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="due-date">15 Apr
-                                2025
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge status-active">Active
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <div class="machine-actions">
-
-                                <button type="button"
-                                    class="action-btn"
-                                    title="Edit Machine">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </button>
-
-
-                                <button type="button"
-                                    class="action-btn delete-action"
-                                    title="Delete Machine">
-
-                                    <i class="bi bi-trash"></i>
-
-                                </button>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- ==========================
-                         MACHINE 2
-                         ========================== -->
-
-                    <tr>
-
-                        <td>
-
-                            <span class="machine-id">UTM-002
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-name">Universal Testing
-                                Machine
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-type">Material
-                                Testing
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="calibration-date">10 Mar 2024
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="due-date">10 Mar
-                                2025
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge status-active">Active
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <div class="machine-actions">
-
-                                <button type="button"
-                                    class="action-btn"
-                                    title="Edit Machine">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </button>
-
-
-                                <button type="button"
-                                    class="action-btn delete-action"
-                                    title="Delete Machine">
-
-                                    <i class="bi bi-trash"></i>
-
-                                </button>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- ==========================
-                         MACHINE 3
-                         ========================== -->
-
-                    <tr>
-
-                        <td>
-
-                            <span class="machine-id">SIV-003
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-name">Sieve Shaker
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-type">Soil Testing
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="calibration-date">05 May 2024
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="due-date">05 May
-                                2025
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge status-inactive">Inactive
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <div class="machine-actions">
-
-                                <button type="button"
-                                    class="action-btn"
-                                    title="Edit Machine">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </button>
-
-
-                                <button type="button"
-                                    class="action-btn delete-action"
-                                    title="Delete Machine">
-
-                                    <i class="bi bi-trash"></i>
-
-                                </button>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- ==========================
-                         MACHINE 4
-                         ========================== -->
-
-                    <tr>
-
-                        <td>
-
-                            <span class="machine-id">BLB-005
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-name">Balance
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-type">General
-                                Testing
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="calibration-date">18 Jan 2024
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="due-date">18 Jan
-                                2025
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge status-maintenance">Maintenance
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <div class="machine-actions">
-
-                                <button type="button"
-                                    class="action-btn"
-                                    title="Edit Machine">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </button>
-
-
-                                <button type="button"
-                                    class="action-btn delete-action"
-                                    title="Delete Machine">
-
-                                    <i class="bi bi-trash"></i>
-
-                                </button>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- ==========================
-                         MACHINE 5
-                         ========================== -->
-
-                    <tr>
-
-                        <td>
-
-                            <span class="machine-id">MIX-006
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-name">Concrete Mixer
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="machine-type">Concrete
-                                Testing
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="calibration-date">12 Apr 2024
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="due-date">12 Apr
-                                2025
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <span class="status-badge status-maintenance">Maintenance
-                            </span>
-
-                        </td>
-
-
-                        <td>
-
-                            <div class="machine-actions">
-
-                                <button type="button"
-                                    class="action-btn"
-                                    title="Edit Machine">
-
-                                    <i class="bi bi-pencil"></i>
-
-                                </button>
-
-
-                                <button type="button"
-                                    class="action-btn delete-action"
-                                    title="Delete Machine">
-
-                                    <i class="bi bi-trash"></i>
-
-                                </button>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                </tbody>
-
-            </table>
 
         </div>
 
-
-    </div>
-
-</asp:Content>
+    </asp:Content>

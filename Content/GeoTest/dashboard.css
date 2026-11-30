@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    DASHBOARD RESET
 ========================================= */
 
@@ -341,7 +341,8 @@
 
 .quick-action {
     height: 95px;
-    width : 175px;
+    width: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -538,8 +539,8 @@
     .footer-column h3 {
         margin: 0 0 13px;
         color: #ffffff;
-        font-size: 10px;
-        line-height: 13px;
+        font-size: 13px;
+        line-height: 18px;
         font-weight: 600;
     }
 
@@ -547,8 +548,8 @@
     .footer-column a {
         margin: 0 0 8px;
         color: #aeb8ca;
-        font-size: 8px;
-        line-height: 12px;
+        font-size: 12px;
+        line-height: 18px;
         font-weight: 400;
         text-decoration: none;
     }

@@ -1,929 +1,720 @@
-﻿<%@ Page Title="Item Details"
-    Language="C#"
-    MasterPageFile="~/Site.Master"
-    AutoEventWireup="true"
-    CodeFile="InventoryDetails.aspx.cs" 
-    Inherits="GeoTest.Pages.Application.Inventory.InventoryDetails" %>
+<%@ Page Title="Item Details" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+    CodeBehind="InventoryDetails.aspx.cs" Inherits="GeoTest.Pages.Application.Inventory.InventoryDetails" %>
 
-<asp:Content
-    ID="HeaderContent"
-    ContentPlaceHolderID="HeaderContent"
-    runat="server">
+    <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
 
-    <link href="<%= ResolveUrl("~/Content/GeoTest/inventory-details.css") %>"
-          rel="stylesheet" />
+        <link href="<%= ResolveUrl("~/Content/GeoTest/inventory-details.css?v=202611304") %>"
+        rel="stylesheet" type="text/css" />
 
-    <a href="Inventory.aspx" class="back-inventory-btn">
-        <i class="bi bi-arrow-left"></i>
-        <span>Back to Inventory Page</span>
-    </a>
+    </asp:Content>
 
-</asp:Content>
+    <asp:Content ID="HeaderContent" ContentPlaceHolderID="HeaderContent" runat="server">
+
+        <a href="Inventory.aspx" class="back-inventory-btn">
+            <i class="bi bi-arrow-left"></i>
+            <span>Back to Inventory Page</span>
+        </a>
+
+    </asp:Content>
 
 
-<asp:Content
-    ID="MainContent"
-    ContentPlaceHolderID="MainContent"
-    runat="server">
+    <asp:Content ID="MainContent" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="item-details-page">
+        <div class="item-details-page">
 
-        <!-- =========================
+            <!-- =========================
              PAGE HEADING
              ========================= -->
 
-        <div class="details-heading">
+            <div class="details-heading">
 
-            <h1>Item Details</h1>
+                <h1>Item Details</h1>
 
-            <p>
-                View detailed information about the inventory item
-            </p>
+                <p>
+                    View detailed information about the inventory item
+                </p>
 
-        </div>
+                <asp:Label ID="lblActionMessage" runat="server" CssClass="inventory-validation-error"
+                    EnableViewState="false" />
+
+            </div>
 
 
-        <!-- =========================
+            <!-- =========================
              ITEM SUMMARY
              ========================= -->
 
-        <div class="item-summary">
+            <div class="item-summary">
 
-            <div class="details-item-image">
+                <div class="details-item-image">
 
-                <img src="../../../../Images/Cement.png"
-                     alt="Cement OPC 53 Grade" />
+                    <asp:Image ID="imgItem" runat="server" ImageUrl="~/Images/cement.png"
+                        AlternateText="Inventory Item" />
 
-            </div>
-
-
-            <div class="details-item-information">
-
-                <h2>
-                    Cement (OPC 53 Grade)
-                </h2>
-
-                <p class="details-item-code">
-                    CEM - 001
-                </p>
-
-                <p class="details-item-unit">
-                    Unit : Bag
-                </p>
-
-                <span class="details-stock-badge">
-                    In Stock
-                </span>
-
-            </div>
-
-
-            <div class="current-stock-summary">
-
-                <strong>50</strong>
-
-                <span>
-                    Current Stock
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- =========================
-             ITEM INFORMATION
-             ========================= -->
-
-        <div class="item-information-table">
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-box-seam"></i>
                 </div>
 
-                <div class="information-text">
 
-                    <span class="information-label">
-                        Category
-                    </span>
+                <div class="details-item-information">
+
+                    <h2>
+                        <asp:Label ID="lblItemName" runat="server" />
+                    </h2>
+
+                    <p class="details-item-code">
+                        <asp:Label ID="lblItemCode" runat="server" />
+                    </p>
+
+                    <p class="details-item-unit">
+                        Unit :
+                        <asp:Label ID="lblUnitSummary" runat="server" />
+                    </p>
+
+                    <asp:Label ID="lblStockBadge" runat="server" CssClass="details-stock-badge" />
+
+                </div>
+
+
+                <div class="current-stock-summary">
 
                     <strong>
-                        Construction Material
+                        <asp:Label ID="lblCurrentStockSummary" runat="server" />
                     </strong>
 
-                </div>
-
-            </div>
-
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-hourglass-split"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
-                        Unit
-                    </span>
-
-                    <strong>
-                        Bag
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-clipboard-check"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
+                    <span>
                         Current Stock
                     </span>
 
-                    <strong>
-                        50 Unit
-                    </strong>
-
                 </div>
 
             </div>
 
 
-            <div class="information-cell">
+            <!-- =========================
+             ITEM INFORMATION
+             ========================= -->
 
-                <div class="information-icon">
-                    <i class="bi bi-exclamation-triangle"></i>
+            <div class="item-information-table">
+
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Category</span>
+                        <strong>
+                            <asp:Label ID="lblCategory" runat="server" />
+                        </strong>
+                    </div>
                 </div>
 
-                <div class="information-text">
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Unit</span>
+                        <strong>
+                            <asp:Label ID="lblUnit" runat="server" />
+                        </strong>
+                    </div>
+                </div>
 
-                    <span class="information-label">
-                        Minimum Stock Level
-                    </span>
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Current Stock</span>
+                        <strong>
+                            <asp:Label ID="lblCurrentStock" runat="server" />
+                        </strong>
+                    </div>
+                </div>
 
-                    <strong>
-                        20 Unit
-                    </strong>
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Minimum Stock Level</span>
+                        <strong>
+                            <asp:Label ID="lblMinimumStock" runat="server" />
+                        </strong>
+                    </div>
+                </div>
 
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-house"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Storage Location</span>
+                        <strong>
+                            <asp:Label ID="lblStorageLocation" runat="server" />
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Supplier</span>
+                        <strong>
+                            <asp:Label ID="lblSupplier" runat="server" />
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="information-cell">
+                    <div class="information-icon">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Purchase Date</span>
+                        <strong>
+                            <asp:Label ID="lblPurchaseDate" runat="server" />
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="information-cell information-cell-wide">
+                    <div class="information-icon">
+                        <i class="bi bi-list"></i>
+                    </div>
+                    <div class="information-text">
+                        <span class="information-label">Notes</span>
+                        <strong>
+                            <asp:Label ID="lblNotes" runat="server" />
+                        </strong>
+                    </div>
                 </div>
 
             </div>
 
 
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-house"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
-                        Storage Location
-                    </span>
-
-                    <strong>
-                        Godown - A
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-truck"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
-                        Supplier
-                    </span>
-
-                    <strong>
-                        UltraTech Cement
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-calendar-event"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
-                        Purchase Date
-                    </span>
-
-                    <strong>
-                        15-07-2026
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="information-cell">
-
-                <div class="information-icon">
-                    <i class="bi bi-list"></i>
-                </div>
-
-                <div class="information-text">
-
-                    <span class="information-label">
-                        Notes
-                    </span>
-
-                    <strong>
-                        Keep in dry place.
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- =========================
+            <!-- =========================
              ACTION BUTTONS
              ========================= -->
 
-        <div class="details-actions">
+            <div class="details-actions">
 
-            <label for="stockInModal"
-                   class="details-action-button stock-in-btn">
+                <label for="stockInModal" class="details-action-button stock-in-btn">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Stock In</span>
+                </label>
 
-                <i class="bi bi-plus-circle"></i>
+                <label for="stockOutModal" class="details-action-button stock-out-btn">
+                    <i class="bi bi-dash-circle"></i>
+                    <span>Stock Out</span>
+                </label>
 
-                <span>
-                    Stock In
-                </span>
+                <label for="editItemModal" class="details-action-button edit-item-btn">
+                    <i class="bi bi-pencil"></i>
+                    <span>Edit</span>
+                </label>
 
-            </label>
-
-
-            <label for="stockOutModal"
-                   class="details-action-button stock-out-btn">
-
-                <i class="bi bi-dash-circle"></i>
-
-                <span>
-                    Stock Out
-                </span>
-
-            </label>
+            </div>
 
 
-            <label for="editItemModal"
-                   class="details-action-button edit-item-btn">
-
-                <i class="bi bi-pencil"></i>
-
-                <span>
-                    Edit
-                </span>
-
-            </label>
-
-        </div>
-
-
-        <!-- =====================================================
+                                        <!-- =====================================================
              STOCK IN CHECKBOX
              ===================================================== -->
 
-        <input type="checkbox"
-               id="stockInModal"
-               runat="server"
-               clientidmode="Static"
-               class="modal-toggle" />
+                                        <input type="checkbox" id="stockInModal" runat="server" clientidmode="Static"
+                                            class="modal-toggle" />
 
 
-        <!-- =========================
+                                        <!-- =========================
              STOCK IN MODAL
              ========================= -->
 
-        <div class="inventory-modal">
+                                        <div class="inventory-modal">
 
-            <div class="inventory-modal-content stock-modal-content">
-
-
-                <!-- HEADER -->
-
-                <div class="inventory-modal-header">
-
-                    <div>
-
-                        <div class="inventory-modal-title stock-in-title">
-
-                            <i class="bi bi-plus-circle"></i>
-
-                            <h2>
-                                Stock In
-                            </h2>
-
-                        </div>
-
-                        <p class="inventory-modal-description">
-                            Add quantity to current stock.
-                        </p>
-
-                    </div>
+                                            <div class="inventory-modal-content stock-modal-content">
 
 
-                    <label for="stockInModal"
-                           class="modal-close">
+                                                <!-- HEADER -->
 
-                        <i class="bi bi-x"></i>
+                                                <div class="inventory-modal-header">
 
-                    </label>
+                                                    <div>
 
-                </div>
+                                                        <div class="inventory-modal-title stock-in-title">
 
+                                                            <i class="bi bi-plus-circle"></i>
 
-                <!-- BODY -->
+                                                            <h2>
+                                                                Stock In
+                                                            </h2>
 
-                <div class="inventory-modal-body">
+                                                        </div>
 
-                    <label for="txtStockInQuantity">
-                        Quantity to Add
-                    </label>
+                                                        <p class="inventory-modal-description">
+                                                            Add quantity to current stock.
+                                                        </p>
 
-
-                    <asp:TextBox
-                        ID="txtStockInQuantity"
-                        runat="server"
-                        CssClass="inventory-modal-input"
-                        TextMode="Number"
-                        placeholder="Enter quantity">
-                    </asp:TextBox>
+                                                    </div>
 
 
-                    <asp:RequiredFieldValidator
-                        ID="reqStockInQuantity"
-                        runat="server"
-                        ControlToValidate="txtStockInQuantity"
-                        ValidationGroup="StockIn"
-                        ErrorMessage="Please enter quantity."
-                        CssClass="inventory-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
+                                                    <label for="stockInModal" class="modal-close">
+
+                                                        <i class="bi bi-x"></i>
+
+                                                    </label>
+
+                                                </div>
 
 
-                    <asp:RangeValidator
-                        ID="rangeStockInQuantity"
-                        runat="server"
-                        ControlToValidate="txtStockInQuantity"
-                        ValidationGroup="StockIn"
-                        Type="Integer"
-                        MinimumValue="1"
-                        MaximumValue="999999"
-                        ErrorMessage="Quantity must be at least 1."
-                        CssClass="inventory-validation-error"
-                        Display="Dynamic">
-                    </asp:RangeValidator>
+                                                <!-- BODY -->
 
-                </div>
+                                                <div class="inventory-modal-body">
+
+                                                    <label for="txtStockInQuantity">
+                                                        Quantity to Add
+                                                    </label>
 
 
-                <!-- FOOTER -->
-
-                <div class="inventory-modal-footer">
-
-                    <label for="stockInModal"
-                           class="modal-cancel-btn">
-
-                        Cancel
-
-                    </label>
+                                                    <asp:TextBox ID="txtStockInQuantity" runat="server"
+                                                        CssClass="inventory-modal-input" TextMode="Number"
+                                                        placeholder="Enter quantity">
+                                                    </asp:TextBox>
 
 
-                    <asp:Button
-                        ID="btnAddStock"
-                        runat="server"
-                        Text="Add Stock"
-                        ValidationGroup="StockIn"
-                        CausesValidation="true"
-                        CssClass="modal-stock-in-btn"
-                        OnClick="btnAddStock_Click" />
-
-                </div>
-
-            </div>
-
-        </div>
+                                                    <asp:RequiredFieldValidator ID="reqStockInQuantity" runat="server"
+                                                        ControlToValidate="txtStockInQuantity" ValidationGroup="StockIn"
+                                                        ErrorMessage="Please enter quantity."
+                                                        CssClass="inventory-validation-error" Display="Dynamic">
+                                                    </asp:RequiredFieldValidator>
 
 
-        <!-- =====================================================
+                                                    <asp:RangeValidator ID="rangeStockInQuantity" runat="server"
+                                                        ControlToValidate="txtStockInQuantity" ValidationGroup="StockIn"
+                                                        Type="Integer" MinimumValue="1" MaximumValue="999999"
+                                                        ErrorMessage="Quantity must be at least 1."
+                                                        CssClass="inventory-validation-error" Display="Dynamic">
+                                                    </asp:RangeValidator>
+
+                                                </div>
+
+
+                                                <!-- FOOTER -->
+
+                                                <div class="inventory-modal-footer">
+
+                                                    <label for="stockInModal" class="modal-cancel-btn">
+
+                                                        Cancel
+
+                                                    </label>
+
+
+                                                    <asp:Button ID="btnAddStock" runat="server" Text="Add Stock"
+                                                        ValidationGroup="StockIn" CausesValidation="true"
+                                                        CssClass="modal-stock-in-btn" OnClick="btnAddStock_Click" />
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- =====================================================
              STOCK OUT CHECKBOX
              ===================================================== -->
 
-        <input type="checkbox"
-               id="stockOutModal"
-               runat="server"
-               clientidmode="Static"
-               class="modal-toggle" />
+                                        <input type="checkbox" id="stockOutModal" runat="server" clientidmode="Static"
+                                            class="modal-toggle" />
 
 
-        <!-- =========================
+                                        <!-- =========================
              STOCK OUT MODAL
              ========================= -->
 
-        <div class="inventory-modal">
+                                        <div class="inventory-modal">
 
-            <div class="inventory-modal-content stock-modal-content">
-
-
-                <!-- HEADER -->
-
-                <div class="inventory-modal-header">
-
-                    <div>
-
-                        <div class="inventory-modal-title stock-out-title">
-
-                            <i class="bi bi-dash-circle"></i>
-
-                            <h2>
-                                Stock Out
-                            </h2>
-
-                        </div>
-
-                        <p class="inventory-modal-description">
-                            Remove quantity from current stock.
-                        </p>
-
-                    </div>
+                                            <div class="inventory-modal-content stock-modal-content">
 
 
-                    <label for="stockOutModal"
-                           class="modal-close">
+                                                <!-- HEADER -->
 
-                        <i class="bi bi-x"></i>
+                                                <div class="inventory-modal-header">
 
-                    </label>
+                                                    <div>
 
-                </div>
+                                                        <div class="inventory-modal-title stock-out-title">
 
+                                                            <i class="bi bi-dash-circle"></i>
 
-                <!-- BODY -->
+                                                            <h2>
+                                                                Stock Out
+                                                            </h2>
 
-                <div class="inventory-modal-body">
+                                                        </div>
 
-                    <label for="txtStockOutQuantity">
-                        Quantity to Remove
-                    </label>
+                                                        <p class="inventory-modal-description">
+                                                            Remove quantity from current stock.
+                                                        </p>
 
-
-                    <asp:TextBox
-                        ID="txtStockOutQuantity"
-                        runat="server"
-                        CssClass="inventory-modal-input"
-                        TextMode="Number"
-                        placeholder="Enter quantity">
-                    </asp:TextBox>
+                                                    </div>
 
 
-                    <asp:RequiredFieldValidator
-                        ID="reqStockOutQuantity"
-                        runat="server"
-                        ControlToValidate="txtStockOutQuantity"
-                        ValidationGroup="StockOut"
-                        ErrorMessage="Please enter quantity."
-                        CssClass="inventory-validation-error"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
+                                                    <label for="stockOutModal" class="modal-close">
+
+                                                        <i class="bi bi-x"></i>
+
+                                                    </label>
+
+                                                </div>
 
 
-                    <asp:RangeValidator
-                        ID="rangeStockOutQuantity"
-                        runat="server"
-                        ControlToValidate="txtStockOutQuantity"
-                        ValidationGroup="StockOut"
-                        Type="Integer"
-                        MinimumValue="1"
-                        MaximumValue="999999"
-                        ErrorMessage="Quantity must be at least 1."
-                        CssClass="inventory-validation-error"
-                        Display="Dynamic">
-                    </asp:RangeValidator>
+                                                <!-- BODY -->
 
-                    <asp:RangeValidator
-                        ID="RangeValidator1"
-                        runat="server"
-                        ControlToValidate="txtStockOutQuantity"
-                        ValidationGroup="StockOut"
-                        Type="Integer"
-                        MinimumValue="1"
-                        MaximumValue="50"
-                        ErrorMessage="Quantity must be between 1 and 50."
-                        CssClass="inventory-validation-error"
-                        Display="Dynamic">
-                    </asp:RangeValidator>
+                                                <div class="inventory-modal-body">
 
-                </div>
+                                                    <label for="txtStockOutQuantity">
+                                                        Quantity to Remove
+                                                    </label>
 
 
-                <!-- FOOTER -->
-
-                <div class="inventory-modal-footer">
-
-                    <label for="stockOutModal"
-                           class="modal-cancel-btn">
-
-                        Cancel
-
-                    </label>
+                                                    <asp:TextBox ID="txtStockOutQuantity" runat="server"
+                                                        CssClass="inventory-modal-input" TextMode="Number"
+                                                        placeholder="Enter quantity">
+                                                    </asp:TextBox>
 
 
-                    <asp:Button
-                        ID="btnRemoveStock"
-                        runat="server"
-                        Text="Remove Stock"
-                        ValidationGroup="StockOut"
-                        CausesValidation="true"
-                        CssClass="modal-stock-out-btn"
-                        OnClick="btnRemoveStock_Click" />
-
-                </div>
-
-            </div>
-
-        </div>
+                                                    <asp:RequiredFieldValidator ID="reqStockOutQuantity" runat="server"
+                                                        ControlToValidate="txtStockOutQuantity"
+                                                        ValidationGroup="StockOut" ErrorMessage="Please enter quantity."
+                                                        CssClass="inventory-validation-error" Display="Dynamic">
+                                                    </asp:RequiredFieldValidator>
 
 
-        <!-- =====================================================
+                                                    <asp:RangeValidator ID="rangeStockOutQuantity" runat="server"
+                                                        ControlToValidate="txtStockOutQuantity"
+                                                        ValidationGroup="StockOut" Type="Integer" MinimumValue="1"
+                                                        MaximumValue="999999"
+                                                        ErrorMessage="Quantity must be at least 1."
+                                                        CssClass="inventory-validation-error" Display="Dynamic">
+                                                    </asp:RangeValidator>
+
+                                                    <asp:RangeValidator ID="RangeValidator1" runat="server"
+                                                        ControlToValidate="txtStockOutQuantity"
+                                                        ValidationGroup="StockOut" Type="Integer" MinimumValue="1"
+                                                        MaximumValue="50"
+                                                        ErrorMessage="Quantity must be between 1 and 50."
+                                                        CssClass="inventory-validation-error" Display="Dynamic">
+                                                    </asp:RangeValidator>
+
+                                                </div>
+
+                                                <!-- FOOTER -->
+
+                                                <div class="inventory-modal-footer">
+
+                                                    <label for="stockOutModal" class="modal-cancel-btn">
+
+                                                        Cancel
+
+                                                    </label>
+
+
+                                                    <asp:Button ID="btnRemoveStock" runat="server" Text="Remove Stock"
+                                                        ValidationGroup="StockOut" CausesValidation="true"
+                                                        CssClass="modal-stock-out-btn" OnClick="btnRemoveStock_Click" />
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- =====================================================
              EDIT CHECKBOX
              ===================================================== -->
 
-        <input type="checkbox"
-               id="editItemModal"
-               runat="server"
-               clientidmode="Static"
-               class="modal-toggle" />
+                                        <input type="checkbox" id="editItemModal" runat="server" clientidmode="Static"
+                                            class="modal-toggle" />
 
 
-        <!-- =========================
+                                        <!-- =========================
              EDIT MODAL
              ========================= -->
 
-        <div class="inventory-modal">
+                                        <div class="inventory-modal">
 
-            <div class="inventory-modal-content edit-modal-content">
+                                            <div class="inventory-modal-content edit-modal-content">
 
 
-                <!-- HEADER -->
+                                                <!-- HEADER -->
 
-                <div class="inventory-modal-header">
+                                                <div class="inventory-modal-header">
 
-                    <div>
+                                                    <div>
 
-                        <div class="inventory-modal-title edit-title">
+                                                        <div class="inventory-modal-title edit-title">
 
-                            <i class="bi bi-pencil"></i>
+                                                            <i class="bi bi-pencil"></i>
 
-                            <h2>
-                                Edit Item
-                            </h2>
+                                                            <h2>
+                                                                Edit Item
+                                                            </h2>
 
-                        </div>
+                                                        </div>
 
-                        <p class="inventory-modal-description">
-                            Update inventory item information.
-                        </p>
+                                                        <p class="inventory-modal-description">
+                                                            Update inventory item information.
+                                                        </p>
 
-                    </div>
+                                                    </div>
 
 
-                    <label for="editItemModal"
-                           class="modal-close">
+                                                    <label for="editItemModal" class="modal-close">
 
-                        <i class="bi bi-x"></i>
+                                                        <i class="bi bi-x"></i>
 
-                    </label>
+                                                    </label>
 
-                </div>
+                                                </div>
 
 
-                <!-- BODY -->
+                                                <!-- BODY -->
 
-                <div class="inventory-modal-body">
+                                                <div class="inventory-modal-body">
 
 
-                    <!-- ITEM NAME -->
+                                                    <!-- ITEM NAME -->
 
-                    <div class="edit-form-group full-width">
+                                                    <div class="edit-form-group full-width">
 
-                        <label for="txtEditItemName">
-                            Item Name
-                        </label>
+                                                        <label for="txtEditItemName">
+                                                            Item Name
+                                                        </label>
 
 
-                        <asp:TextBox
-                            ID="txtEditItemName"
-                            runat="server"
-                            CssClass="edit-form-input"
-                            Text="Cement (OPC 53 Grade)">
-                        </asp:TextBox>
+                                                        <asp:TextBox ID="txtEditItemName" runat="server"
+                                                            CssClass="edit-form-input" Text="Cement (OPC 53 Grade)">
+                                                        </asp:TextBox>
 
 
-                        <asp:RequiredFieldValidator
-                            ID="reqEditItemName"
-                            runat="server"
-                            ControlToValidate="txtEditItemName"
-                            ValidationGroup="EditItem"
-                            ErrorMessage="Item name is required."
-                            CssClass="inventory-validation-error"
-                            Display="Dynamic">
-                        </asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="reqEditItemName" runat="server"
+                                                            ControlToValidate="txtEditItemName"
+                                                            ValidationGroup="EditItem"
+                                                            ErrorMessage="Item name is required."
+                                                            CssClass="inventory-validation-error" Display="Dynamic">
+                                                        </asp:RequiredFieldValidator>
 
-                    </div>
+                                                    </div>
 
 
-                    <!-- ITEM CODE + CATEGORY -->
+                                                    <!-- ITEM CODE + CATEGORY -->
 
-                    <div class="edit-form-row">
+                                                    <div class="edit-form-row">
 
-                        <div class="edit-form-group">
+                                                        <div class="edit-form-group">
 
-                            <label for="txtEditItemCode">
-                                Item Code
-                            </label>
+                                                            <label for="txtEditItemCode">
+                                                                Item Code
+                                                            </label>
 
 
-                            <asp:TextBox
-                                ID="txtEditItemCode"
-                                runat="server"
-                                CssClass="edit-form-input"
-                                Text="CEM - 001">
-                            </asp:TextBox>
+                                                            <asp:TextBox ID="txtEditItemCode" runat="server"
+                                                                CssClass="edit-form-input" Text="CEM - 001">
+                                                            </asp:TextBox>
 
 
-                            <asp:RequiredFieldValidator
-                                ID="reqEditItemCode"
-                                runat="server"
-                                ControlToValidate="txtEditItemCode"
-                                ValidationGroup="EditItem"
-                                ErrorMessage="Item code is required."
-                                CssClass="inventory-validation-error"
-                                Display="Dynamic">
-                            </asp:RequiredFieldValidator>
+                                                            <asp:RequiredFieldValidator ID="reqEditItemCode"
+                                                                runat="server" ControlToValidate="txtEditItemCode"
+                                                                ValidationGroup="EditItem"
+                                                                ErrorMessage="Item code is required."
+                                                                CssClass="inventory-validation-error" Display="Dynamic">
+                                                            </asp:RequiredFieldValidator>
 
-                        </div>
+                                                        </div>
 
 
-                        <div class="edit-form-group">
+                                                        <div class="edit-form-group">
 
-                            <label for="txtEditCategory">
-                                Category
-                            </label>
+                                                            <label for="txtEditCategory">
+                                                                Category
+                                                            </label>
 
 
-                            <asp:TextBox
-                                ID="txtEditCategory"
-                                runat="server"
-                                CssClass="edit-form-input"
-                                Text="Construction Material">
-                            </asp:TextBox>
+                                                            <asp:TextBox ID="txtEditCategory" runat="server"
+                                                                CssClass="edit-form-input" Text="Construction Material">
+                                                            </asp:TextBox>
 
 
-                            <asp:RequiredFieldValidator
-                                ID="reqEditCategory"
-                                runat="server"
-                                ControlToValidate="txtEditCategory"
-                                ValidationGroup="EditItem"
-                                ErrorMessage="Category is required."
-                                CssClass="inventory-validation-error"
-                                Display="Dynamic">
-                            </asp:RequiredFieldValidator>
+                                                            <asp:RequiredFieldValidator ID="reqEditCategory"
+                                                                runat="server" ControlToValidate="txtEditCategory"
+                                                                ValidationGroup="EditItem"
+                                                                ErrorMessage="Category is required."
+                                                                CssClass="inventory-validation-error" Display="Dynamic">
+                                                            </asp:RequiredFieldValidator>
 
-                        </div>
+                                                        </div>
 
-                    </div>
+                                                    </div>
 
 
-                    <!-- UNIT + MINIMUM STOCK -->
+                                                    <!-- UNIT + MINIMUM STOCK -->
 
-                    <div class="edit-form-row">
+                                                    <div class="edit-form-row">
 
-                        <div class="edit-form-group">
+                                                        <div class="edit-form-group">
 
-                            <label for="txtEditUnit">
-                                Unit
-                            </label>
+                                                            <label for="txtEditUnit">
+                                                                Unit
+                                                            </label>
 
 
-                            <asp:TextBox
-                                ID="txtEditUnit"
-                                runat="server"
-                                CssClass="edit-form-input"
-                                Text="Bag">
-                            </asp:TextBox>
+                                                            <asp:TextBox ID="txtEditUnit" runat="server"
+                                                                CssClass="edit-form-input" Text="Bag">
+                                                            </asp:TextBox>
 
 
-                            <asp:RequiredFieldValidator
-                                ID="reqEditUnit"
-                                runat="server"
-                                ControlToValidate="txtEditUnit"
-                                ValidationGroup="EditItem"
-                                ErrorMessage="Unit is required."
-                                CssClass="inventory-validation-error"
-                                Display="Dynamic">
-                            </asp:RequiredFieldValidator>
+                                                            <asp:RequiredFieldValidator ID="reqEditUnit" runat="server"
+                                                                ControlToValidate="txtEditUnit"
+                                                                ValidationGroup="EditItem"
+                                                                ErrorMessage="Unit is required."
+                                                                CssClass="inventory-validation-error" Display="Dynamic">
+                                                            </asp:RequiredFieldValidator>
 
-                        </div>
+                                                        </div>
 
 
-                        <div class="edit-form-group">
+                                                        <div class="edit-form-group">
 
-                            <label for="txtEditMinimumStock">
-                                Minimum Stock Level
-                            </label>
+                                                            <label for="txtEditMinimumStock">
+                                                                Minimum Stock Level
+                                                            </label>
 
 
-                            <asp:TextBox
-                                ID="txtEditMinimumStock"
-                                runat="server"
-                                CssClass="edit-form-input"
-                                TextMode="Number"
-                                Text="20">
-                            </asp:TextBox>
+                                                            <asp:TextBox ID="txtEditMinimumStock" runat="server"
+                                                                CssClass="edit-form-input" TextMode="Number" Text="20">
+                                                            </asp:TextBox>
 
 
-                            <asp:RequiredFieldValidator
-                                ID="reqEditMinimumStock"
-                                runat="server"
-                                ControlToValidate="txtEditMinimumStock"
-                                ValidationGroup="EditItem"
-                                ErrorMessage="Minimum stock level is required."
-                                CssClass="inventory-validation-error"
-                                Display="Dynamic">
-                            </asp:RequiredFieldValidator>
+                                                            <asp:RequiredFieldValidator ID="reqEditMinimumStock"
+                                                                runat="server" ControlToValidate="txtEditMinimumStock"
+                                                                ValidationGroup="EditItem"
+                                                                ErrorMessage="Minimum stock level is required."
+                                                                CssClass="inventory-validation-error" Display="Dynamic">
+                                                            </asp:RequiredFieldValidator>
 
 
-                            <asp:RangeValidator
-                                ID="rangeEditMinimumStock"
-                                runat="server"
-                                ControlToValidate="txtEditMinimumStock"
-                                ValidationGroup="EditItem"
-                                Type="Integer"
-                                MinimumValue="0"
-                                MaximumValue="999999"
-                                ErrorMessage="Minimum stock level cannot be negative."
-                                CssClass="inventory-validation-error"
-                                Display="Dynamic">
-                            </asp:RangeValidator>
+                                                            <asp:RangeValidator ID="rangeEditMinimumStock"
+                                                                runat="server" ControlToValidate="txtEditMinimumStock"
+                                                                ValidationGroup="EditItem" Type="Integer"
+                                                                MinimumValue="0" MaximumValue="999999"
+                                                                ErrorMessage="Minimum stock level cannot be negative."
+                                                                CssClass="inventory-validation-error" Display="Dynamic">
+                                                            </asp:RangeValidator>
 
-                        </div>
+                                                        </div>
 
-                    </div>
+                                                    </div>
 
 
-                    <!-- STORAGE LOCATION -->
+                                                    <!-- STORAGE LOCATION -->
 
-                    <div class="edit-form-group full-width">
+                                                    <div class="edit-form-group full-width">
 
-                        <label for="txtEditStorageLocation">
-                            Storage Location
-                        </label>
+                                                        <label for="txtEditStorageLocation">
+                                                            Storage Location
+                                                        </label>
 
 
-                        <asp:TextBox
-                            ID="txtEditStorageLocation"
-                            runat="server"
-                            CssClass="edit-form-input"
-                            Text="Godown - A">
-                        </asp:TextBox>
+                                                        <asp:TextBox ID="txtEditStorageLocation" runat="server"
+                                                            CssClass="edit-form-input" Text="Godown - A">
+                                                        </asp:TextBox>
 
 
-                        <asp:RequiredFieldValidator
-                            ID="reqEditStorageLocation"
-                            runat="server"
-                            ControlToValidate="txtEditStorageLocation"
-                            ValidationGroup="EditItem"
-                            ErrorMessage="Storage location is required."
-                            CssClass="inventory-validation-error"
-                            Display="Dynamic">
-                        </asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="reqEditStorageLocation"
+                                                            runat="server" ControlToValidate="txtEditStorageLocation"
+                                                            ValidationGroup="EditItem"
+                                                            ErrorMessage="Storage location is required."
+                                                            CssClass="inventory-validation-error" Display="Dynamic">
+                                                        </asp:RequiredFieldValidator>
 
-                    </div>
+                                                    </div>
 
 
-                    <!-- SUPPLIER -->
+                                                    <!-- SUPPLIER -->
 
-                    <div class="edit-form-group full-width">
+                                                    <div class="edit-form-group full-width">
 
-                        <label for="txtEditSupplier">
-                            Supplier
-                        </label>
+                                                        <label for="txtEditSupplier">
+                                                            Supplier
+                                                        </label>
 
 
-                        <asp:TextBox
-                            ID="txtEditSupplier"
-                            runat="server"
-                            CssClass="edit-form-input"
-                            Text="UltraTech Cement">
-                        </asp:TextBox>
+                                                        <asp:TextBox ID="txtEditSupplier" runat="server"
+                                                            CssClass="edit-form-input" Text="UltraTech Cement">
+                                                        </asp:TextBox>
 
 
-                        <asp:RequiredFieldValidator
-                            ID="reqEditSupplier"
-                            runat="server"
-                            ControlToValidate="txtEditSupplier"
-                            ValidationGroup="EditItem"
-                            ErrorMessage="Supplier is required."
-                            CssClass="inventory-validation-error"
-                            Display="Dynamic">
-                        </asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="reqEditSupplier" runat="server"
+                                                            ControlToValidate="txtEditSupplier"
+                                                            ValidationGroup="EditItem"
+                                                            ErrorMessage="Supplier is required."
+                                                            CssClass="inventory-validation-error" Display="Dynamic">
+                                                        </asp:RequiredFieldValidator>
 
-                    </div>
+                                                    </div>
 
 
-                    <!-- NOTES -->
+                                                    <!-- NOTES -->
 
-                    <div class="edit-form-group full-width">
+                                                    <div class="edit-form-group full-width">
 
-                        <label for="txtEditNotes">
-                            Notes
-                        </label>
+                                                        <label for="txtEditNotes">
+                                                            Notes
+                                                        </label>
 
 
-                        <asp:TextBox
-                            ID="txtEditNotes"
-                            runat="server"
-                            CssClass="edit-form-textarea"
-                            TextMode="MultiLine"
-                            Text="Keep in dry place.">
-                        </asp:TextBox>
+                                                        <asp:TextBox ID="txtEditNotes" runat="server"
+                                                            CssClass="edit-form-textarea" TextMode="MultiLine"
+                                                            Text="Keep in dry place.">
+                                                        </asp:TextBox>
 
 
-                        <asp:RequiredFieldValidator
-                            ID="reqEditNotes"
-                            runat="server"
-                            ControlToValidate="txtEditNotes"
-                            ValidationGroup="EditItem"
-                            ErrorMessage="Notes are required."
-                            CssClass="inventory-validation-error"
-                            Display="Dynamic">
-                        </asp:RequiredFieldValidator>
+                                                        <asp:RequiredFieldValidator ID="reqEditNotes" runat="server"
+                                                            ControlToValidate="txtEditNotes" ValidationGroup="EditItem"
+                                                            ErrorMessage="Notes are required."
+                                                            CssClass="inventory-validation-error" Display="Dynamic">
+                                                        </asp:RequiredFieldValidator>
 
-                    </div>
+                                                    </div>
 
-                </div>
+                                                </div>
 
 
-                <!-- FOOTER -->
+                                                <!-- FOOTER -->
 
-                <div class="inventory-modal-footer">
+                                                <div class="inventory-modal-footer">
 
-                    <label for="editItemModal"
-                           class="modal-cancel-btn">
+                                                    <label for="editItemModal" class="modal-cancel-btn">
 
-                        Cancel
+                                                        Cancel
 
-                    </label>
+                                                    </label>
 
 
-                <asp:Button
-                    ID="btnSaveChanges"
-                    runat="server"
-                    Text="Save Changes"
-                    ValidationGroup="EditItem"
-                    CausesValidation="true"
-                    CssClass="modal-save-btn"
-                    OnClick="btnSaveChanges_Click"
-                    UseSubmitBehavior="false" />
+                                                    <asp:Button ID="btnSaveChanges" runat="server" Text="Save Changes"
+                                                        ValidationGroup="EditItem" CausesValidation="true"
+                                                        CssClass="modal-save-btn" OnClick="btnSaveChanges_Click"
+                                                        UseSubmitBehavior="false" />
 
-                </div>
+                                                </div>
 
-            </div>
+                                            </div>
 
-        </div>
+                                        </div>
 
-    </div>
+                                    </div>
 
-</asp:Content>
+    </asp:Content>
