@@ -16,6 +16,8 @@ namespace GeoTest.Pages.Application.Inventory
                 siteMaster.ActiveNavigation = "Inventory";
             }
 
+            btnDeleteItem.Visible = AuthHelper.CanDeleteInventory;
+
             if (!IsPostBack)
             {
                 LoadItem();
@@ -300,6 +302,92 @@ namespace GeoTest.Pages.Application.Inventory
             catch (SqlException)
             {
                 ShowActionError("Unable to record stock transaction right now.");
+            }
+        }
+
+        protected void btnDeleteItem_Click(object sender, EventArgs e)
+        {
+            if (!AuthHelper.CanDeleteInventory)
+            {
+                ShowActionError("Access denied: only administrators can permanently delete inventory items.");
+                return;
+            }
+
+            if (ItemId <= 0)
+            {
+                ShowActionError("Invalid inventory item ID.");
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = Db.GetConnection())
+                using (SqlCommand command = new SqlCommand(
+                    "SELECT TOP 1 ItemName, ItemCode FROM dbo.Inventory_Items WHERE ItemID = @ItemID;",
+                    connection))
+                {
+                    command.Parameters.Add("@ItemID", SqlDbType.Int).Value = ItemId;
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (!reader.Read())
+                        {
+                            ShowActionError("Inventory item not found.");
+                            return;
+                        }
+
+                        lblDeleteItemConfirmMessage.Text = "Are you sure you want to permanently delete <strong>" +
+                            Server.HtmlEncode(Convert.ToString(reader["ItemName"])) + " (" +
+                            Server.HtmlEncode(Convert.ToString(reader["ItemCode"])) + ")</strong>?";
+                        pnlDeleteItemConfirm.Visible = true;
+                    }
+                }
+            }
+            catch (SqlException)
+            {
+                ShowActionError("Unable to load inventory item confirmation details right now.");
+            }
+        }
+
+        protected void btnCancelDeleteItem_Click(object sender, EventArgs e)
+        {
+            lblDeleteItemConfirmMessage.Text = string.Empty;
+            pnlDeleteItemConfirm.Visible = false;
+        }
+
+        protected void btnConfirmDeleteItem_Click(object sender, EventArgs e)
+        {
+            lblDeleteItemConfirmMessage.Text = string.Empty;
+            pnlDeleteItemConfirm.Visible = false;
+
+            if (!AuthHelper.CanDeleteInventory)
+            {
+                ShowActionError("Access denied: only administrators can permanently delete inventory items.");
+                return;
+            }
+
+            if (ItemId <= 0)
+            {
+                ShowActionError("Invalid inventory item ID.");
+                return;
+            }
+
+            try
+            {
+                PermanentDeleteResult result = ModuleDeleteHelper.DeleteInventoryItemPermanent(ItemId);
+                if (result.Status == PermanentDeleteStatus.Deleted)
+                {
+                    Response.Redirect("Inventory.aspx?deleted=1", false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
+
+                ShowActionError(result.Message);
+            }
+            catch (SqlException ex)
+            {
+                System.Diagnostics.Trace.TraceError("Delete inventory details error: {0}", ex.Message);
+                ShowActionError("Unable to delete inventory item right now.");
             }
         }
 

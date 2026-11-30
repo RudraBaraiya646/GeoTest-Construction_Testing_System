@@ -34,7 +34,9 @@ namespace GeoTest.Pages.Authentication
                 {
                     connection.Open();
                     int? userId = null;
-                    using (SqlCommand findCommand = new SqlCommand("SELECT TOP 1 UserID FROM dbo.User_Accounts WHERE Email = @Email AND isActive = 1;", connection))
+                    using (SqlCommand findCommand = new SqlCommand(
+                        "SELECT TOP 1 U.UserID FROM dbo.User_Accounts U LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID WHERE U.Email = @Email AND U.isActive = 1 AND (E.EmployeeID IS NULL OR UPPER(LTRIM(RTRIM(E.Status))) <> 'INACTIVE');",
+                        connection))
                     {
                         findCommand.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = email;
                         object result = findCommand.ExecuteScalar();

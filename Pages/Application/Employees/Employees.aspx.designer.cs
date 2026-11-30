@@ -118,6 +118,13 @@ namespace GeoTest.Pages.Application.Employees
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlNoEmployees;
 
+        protected global::System.Web.UI.WebControls.Panel pnlStatusConfirm;
+        protected global::System.Web.UI.WebControls.HiddenField hfStatusEmployeeId;
+        protected global::System.Web.UI.WebControls.Label lblStatusConfirmMessage;
+        protected global::System.Web.UI.WebControls.DropDownList ddlModalStatus;
+        protected global::System.Web.UI.WebControls.Button btnCancelStatus;
+        protected global::System.Web.UI.WebControls.Button btnConfirmStatus;
+
         protected global::System.Web.UI.WebControls.Panel pnlDeleteConfirm;
         protected global::System.Web.UI.WebControls.HiddenField hfDeleteEmployeeId;
         protected global::System.Web.UI.WebControls.Label lblDeleteConfirmMessage;

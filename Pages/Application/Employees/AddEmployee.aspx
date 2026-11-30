@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Add Employee"
+<%@ Page Title="Add Employee"
     Language="C#"
     MasterPageFile="~/Site.Master"
     AutoEventWireup="true"
@@ -36,7 +36,20 @@
 
     <div class="add-employee-page">
 
-        <div class="employee-form-card">
+        <asp:Panel ID="pnlAccessDenied" runat="server" Visible="false" CssClass="employee-form-card">
+            <div class="employee-form-header">
+                <h2>Access Denied</h2>
+                <p>Administrator privileges are required to add or edit employees.</p>
+            </div>
+            <div class="employee-form-footer">
+                <div class="employee-footer-actions">
+                    <a href="Employees.aspx" class="cancel-button">Back to Employees</a>
+                    <a href="../Dashboard/Dashboard.aspx" class="save-employee-button">Go to Dashboard</a>
+                </div>
+            </div>
+        </asp:Panel>
+
+        <asp:Panel ID="pnlEmployeeForm" runat="server" CssClass="employee-form-card">
 
             <!-- FORM HEADER -->
 
@@ -865,7 +878,7 @@
 
             </div>
 
-        </div>
+        </asp:Panel>
 
     </div>
 

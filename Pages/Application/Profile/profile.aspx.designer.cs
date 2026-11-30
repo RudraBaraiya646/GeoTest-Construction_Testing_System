@@ -131,6 +131,11 @@ namespace GeoTest.Pages.Application.Profile
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtLocation;
 
+        protected global::System.Web.UI.WebControls.Label lblEmployeeId;
+        protected global::System.Web.UI.WebControls.TextBox txtEmployeeId;
+        protected global::System.Web.UI.WebControls.Label lblAccountRole;
+        protected global::System.Web.UI.WebControls.TextBox txtAccountRole;
+
         /// <summary>
         /// lblCurrentPassword control.
         /// </summary>

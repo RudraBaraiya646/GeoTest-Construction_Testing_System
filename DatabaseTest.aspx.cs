@@ -11,9 +11,14 @@ namespace GeoTest
         {
             if (!AuthHelper.RequireAdmin(Response))
             {
-                Response.StatusCode = 403;
-                Response.Redirect("~/Pages/Application/Dashboard/Dashboard.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
+                if (AuthHelper.IsAuthenticated)
+                {
+                    Response.StatusCode = 403;
+                    Response.TrySkipIisCustomErrors = true;
+                    btnTest.Visible = false;
+                    lblResult.Text = "Access denied. Administrator privileges are required.";
+                    lblResult.ForeColor = System.Drawing.Color.Red;
+                }
             }
         }
 

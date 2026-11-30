@@ -35,6 +35,13 @@ namespace GeoTest.Pages.Application.Machine
         protected global::System.Web.UI.WebControls.Button btnApplyFilters;
         protected global::System.Web.UI.WebControls.Button btnClearFilters;
 
+        protected global::System.Web.UI.WebControls.Panel pnlMachineMessage;
+        protected global::System.Web.UI.WebControls.Label lblMachineMessage;
         protected global::System.Web.UI.WebControls.Repeater rptMachines;
+        protected global::System.Web.UI.WebControls.Panel pnlDeleteMachineConfirm;
+        protected global::System.Web.UI.WebControls.HiddenField hfDeleteMachineId;
+        protected global::System.Web.UI.WebControls.Label lblDeleteMachineConfirmMessage;
+        protected global::System.Web.UI.WebControls.Button btnCancelDeleteMachine;
+        protected global::System.Web.UI.WebControls.Button btnConfirmDeleteMachine;
     }
 }

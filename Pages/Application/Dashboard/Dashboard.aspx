@@ -6,7 +6,7 @@
 
         <asp:Content ID="DashboardHeadContent" ContentPlaceHolderID="HeadContent" runat="server">
 
-            <link href="<%= ResolveUrl("~/Content/GeoTest/dashboard.css") %>"
+            <link href="<%= ResolveUrl("~/Content/GeoTest/dashboard.css?v=202611305") %>"
             rel="stylesheet"
             type="text/css" />
 
@@ -187,7 +187,7 @@
 
                         <!-- NEW REPORT -->
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Reports/GenerateReport.aspx") %>"
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Reports/GenerateReport.aspx") %>"
                             class="quick-action">
 
                             <div class="quick-action-icon">
@@ -203,7 +203,7 @@
 
                         <!-- ADD MACHINE -->
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Machine/AddMachine.aspx") %>"
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Machine/AddMachine.aspx") %>"
                             class="quick-action">
 
                             <div class="quick-action-icon">
@@ -219,7 +219,7 @@
 
                         <!-- ADD ITEM -->
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Inventory/AddInventory.aspx") %>"
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Inventory/AddInventory.aspx") %>"
                             class="quick-action">
 
                             <div class="quick-action-icon">
@@ -235,8 +235,8 @@
 
                         <!-- ADD EMPLOYEES -->
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Employees/AddEmployee.aspx") %>"
-                            class="quick-action">
+                        <asp:HyperLink ID="lnkQuickAddEmployee" runat="server"
+                            NavigateUrl="~/Pages/Application/Employees/AddEmployee.aspx" CssClass="quick-action">
 
                             <div class="quick-action-icon">
                                 <i class="bi bi-people"></i>
@@ -246,12 +246,12 @@
                                 Add Employees
                             </span>
 
-                        </a>
+                        </asp:HyperLink>
 
 
                         <!-- PROFILE -->
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Profile/profile.aspx") %>"
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Profile/profile.aspx") %>"
                             class="quick-action">
 
                             <div class="quick-action-icon">
@@ -356,23 +356,23 @@
                             Quick Links
                         </h3>
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Dashboard/Dashboard.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Dashboard/Dashboard.aspx") %>">
                             Dashboard
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Machine/Machines.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Machine/Machines.aspx") %>">
                             Machines
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Employees/Employees.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Employees/Employees.aspx") %>">
                             Employees
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Reports/Reports.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Reports/Reports.aspx") %>">
                             Reports
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Application/Inventory/Inventory.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Application/Inventory/Inventory.aspx") %>">
                             Inventory
                         </a>
 
@@ -387,15 +387,15 @@
                             Support
                         </h3>
 
-                        <a href="<%= ResolveUrl("~/Pages/Guest/AboutUs.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Guest/AboutUs.aspx") %>">
                             About Us
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Guest/ContactUs.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Guest/ContactUs.aspx") %>">
                             Contact Us
                         </a>
 
-                        <a href="<%= ResolveUrl("~/Pages/Guest/FAQs.aspx") %>">
+                        <a href="<%= ResolveUrl(" ~/Pages/Guest/FAQs.aspx") %>">
                             FAQs
                         </a>
 

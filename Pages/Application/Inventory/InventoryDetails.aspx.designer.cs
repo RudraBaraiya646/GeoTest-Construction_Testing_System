@@ -290,5 +290,11 @@ namespace GeoTest.Pages.Application.Inventory
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSaveChanges;
+
+        protected global::System.Web.UI.WebControls.LinkButton btnDeleteItem;
+        protected global::System.Web.UI.WebControls.Panel pnlDeleteItemConfirm;
+        protected global::System.Web.UI.WebControls.Label lblDeleteItemConfirmMessage;
+        protected global::System.Web.UI.WebControls.Button btnCancelDeleteItem;
+        protected global::System.Web.UI.WebControls.Button btnConfirmDeleteItem;
     }
 }

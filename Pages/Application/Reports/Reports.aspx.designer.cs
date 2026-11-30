@@ -68,9 +68,15 @@ namespace GeoTest.Pages.Application.Reports
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnApplyFilters;
         protected global::System.Web.UI.WebControls.Button btnResetFilters;
+        protected global::System.Web.UI.WebControls.Panel pnlReportsMessage;
         protected global::System.Web.UI.WebControls.Label lblReportsMessage;
 
         protected global::System.Web.UI.WebControls.Repeater rptReports;
+        protected global::System.Web.UI.WebControls.Panel pnlDeleteReportConfirm;
+        protected global::System.Web.UI.WebControls.HiddenField hfDeleteReportId;
+        protected global::System.Web.UI.WebControls.Label lblDeleteReportConfirmMessage;
+        protected global::System.Web.UI.WebControls.Button btnCancelDeleteReport;
+        protected global::System.Web.UI.WebControls.Button btnConfirmDeleteReport;
 
         /// <summary>
         /// Master property.

@@ -441,7 +441,7 @@
 
     .employee-table th:nth-child(5),
     .employee-table td:nth-child(5) {
-        width: 17%;
+        width: 15%;
     }
 
     .employee-table th:nth-child(6),
@@ -456,7 +456,7 @@
 
     .employee-table th:nth-child(8),
     .employee-table td:nth-child(8) {
-        width: 9%;
+        width: 11%;
     }
 
 
@@ -519,30 +519,47 @@
 .employee-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
 }
 
 .employee-action-button {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: none;
+    border-radius: 5px;
     background: transparent;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #6f7b8d;
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
 }
 
     .employee-action-button:hover {
         color: #2864e6;
+        background: #eef3ff;
     }
 
-    .employee-action-delete:hover {
+    .employee-action-status {
+        color: #12345a;
+    }
+
+        .employee-action-status:hover {
+            color: #2864e6;
+            background: #eef3ff;
+        }
+
+    .employee-action-delete {
         color: #dc3b3b;
     }
+
+        .employee-action-delete:hover {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
 
     .employee-action-disabled {
         opacity: 0.35;
@@ -683,6 +700,44 @@
 
     .confirm-btn-danger:hover {
         background: #b91c1c;
+    }
+
+.confirm-modal-icon-blue {
+    background: #e8efff;
+    color: #2864e6;
+}
+
+.status-modal-field {
+    margin: 0 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .status-modal-field label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #12345a;
+    }
+
+.status-modal-select {
+    width: 100%;
+}
+
+.confirm-btn-primary {
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2864e6;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .confirm-btn-primary:hover {
+        background: #1f55c9;
     }
 
 

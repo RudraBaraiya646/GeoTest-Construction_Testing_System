@@ -3,7 +3,7 @@
 
     <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
 
-        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/profile.css") %>" type="text/css" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/profile.css?v=202611305") %>" type="text/css" />
 
     </asp:Content>
 
@@ -56,37 +56,37 @@
                                 <asp:Label ID="lblCardEmail" runat="server" />
                             </p>
                         </div>
-                </div>
+                    </div>
 
-                        <div class="profile-detail">
-                            <i class="bi bi-telephone"></i>
-                            <div>
-                                <span>Phone</span>
-                                <p>
-                                    <asp:Label ID="lblCardPhone" runat="server" />
-                                </p>
-                            </div>
-                </div>
+                    <div class="profile-detail">
+                        <i class="bi bi-telephone"></i>
+                        <div>
+                            <span>Phone</span>
+                            <p>
+                                <asp:Label ID="lblCardPhone" runat="server" />
+                            </p>
+                        </div>
+                    </div>
 
-                            <div class="profile-detail">
-                                <i class="bi bi-building"></i>
-                                <div>
-                                    <span>Department</span>
-                                    <p>
-                                        <asp:Label ID="lblCardDepartment" runat="server" />
-                                    </p>
-                                </div>
-                </div>
+                    <div class="profile-detail">
+                        <i class="bi bi-building"></i>
+                        <div>
+                            <span>Department</span>
+                            <p>
+                                <asp:Label ID="lblCardDepartment" runat="server" />
+                            </p>
+                        </div>
+                    </div>
 
-                                <div class="profile-detail">
-                                    <i class="bi bi-geo-alt"></i>
-                                    <div>
-                                        <span>Location</span>
-                                        <p>
-                                            <asp:Label ID="lblCardLocation" runat="server" />
-                                        </p>
-                                    </div>
-                </div>
+                    <div class="profile-detail">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <span>Location</span>
+                            <p>
+                                <asp:Label ID="lblCardLocation" runat="server" />
+                            </p>
+                        </div>
+                    </div>
 
                 </section>
 
@@ -144,84 +144,100 @@
                                 <asp:TextBox ID="txtLocation" runat="server" CssClass="profile-input" ReadOnly="true" />
                             </div>
 
+                            <div class="profile-field">
+                                <asp:Label ID="lblEmployeeId" runat="server" AssociatedControlID="txtEmployeeId"
+                                    Text="Employee ID" />
+
+                                <asp:TextBox ID="txtEmployeeId" runat="server" CssClass="profile-input"
+                                    ReadOnly="true" />
+                            </div>
+
+                            <div class="profile-field">
+                                <asp:Label ID="lblAccountRole" runat="server" AssociatedControlID="txtAccountRole"
+                                    Text="Account Role" />
+
+                                <asp:TextBox ID="txtAccountRole" runat="server" CssClass="profile-input"
+                                    ReadOnly="true" />
+                            </div>
+
                         </div>
 
 
                         <!-- CHANGE PASSWORD -->
-                </div>
+                    </div>
 
 
-                        <div class="password-section">
+                    <div class="password-section">
 
-                            <h2 class="card-heading">Change Password</h2>
+                        <h2 class="card-heading">Change Password</h2>
 
-                            <div class="password-field">
+                        <div class="password-field">
 
-                                <asp:Label ID="lblCurrentPassword" runat="server"
-                                    AssociatedControlID="txtCurrentPassword" Text="Current Password" />
+                            <asp:Label ID="lblCurrentPassword" runat="server" AssociatedControlID="txtCurrentPassword"
+                                Text="Current Password" />
 
-                                <asp:TextBox ID="txtCurrentPassword" runat="server" TextMode="Password"
-                                    CssClass="profile-input" placeholder="Enter current password" />
+                            <asp:TextBox ID="txtCurrentPassword" runat="server" TextMode="Password"
+                                CssClass="profile-input" placeholder="Enter current password" />
 
-                                <asp:RequiredFieldValidator ID="rfvCurrentPassword" runat="server"
-                                    ControlToValidate="txtCurrentPassword" ErrorMessage="Current Password is required."
-                                    Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
-
-                            </div>
-
-                            <div class="password-field">
-
-                                <asp:Label ID="lblNewPassword" runat="server" AssociatedControlID="txtNewPassword"
-                                    Text="New Password" />
-
-                                <asp:TextBox ID="txtNewPassword" runat="server" TextMode="Password"
-                                    CssClass="profile-input" placeholder="Enter new password" />
-
-                                <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server"
-                                    ControlToValidate="txtNewPassword" ErrorMessage="New Password is required."
-                                    Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
-
-                            </div>
-
-                            <asp:RegularExpressionValidator ID="revNewPasswordLength" runat="server"
-                                ControlToValidate="txtNewPassword" ValidationExpression="^.{8,}$"
-                                ErrorMessage="New Password must be at least 8 characters." Display="Dynamic"
-                                CssClass="validation-error" ValidationGroup="ProfileGroup" />
-
-                            <div class="password-field">
-
-                                <asp:Label ID="lblConfirmPassword" runat="server"
-                                    AssociatedControlID="txtConfirmPassword" Text="Confirm Password" />
-
-                                <asp:TextBox ID="txtConfirmPassword" runat="server" TextMode="Password"
-                                    CssClass="profile-input" placeholder="Confirm new password" />
-
-                                <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server"
-                                    ControlToValidate="txtConfirmPassword" ErrorMessage="Confirm Password is required."
-                                    Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
-
-                                <asp:CompareValidator ID="cvConfirmPassword" runat="server"
-                                    ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword"
-                                    Operator="Equal" Type="String" ErrorMessage="Passwords do not match."
-                                    Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
-
-                            </div>
-
-
-                            <div class="profile-actions">
-
-                                <asp:Label ID="lblMessage" runat="server" CssClass="validation-error" />
-
-                                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CausesValidation="false"
-                                    CssClass="profile-btn profile-btn-cancel" OnClick="btnCancel_Click" />
-
-                                <asp:Button ID="btnSaveChanges" runat="server" Text="Save Changes"
-                                    CausesValidation="true" ValidationGroup="ProfileGroup"
-                                    CssClass="profile-btn profile-btn-save" OnClick="btnSaveChanges_Click" />
-
-                            </div>
+                            <asp:RequiredFieldValidator ID="rfvCurrentPassword" runat="server"
+                                ControlToValidate="txtCurrentPassword" ErrorMessage="Current Password is required."
+                                Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
 
                         </div>
+
+                        <div class="password-field">
+
+                            <asp:Label ID="lblNewPassword" runat="server" AssociatedControlID="txtNewPassword"
+                                Text="New Password" />
+
+                            <asp:TextBox ID="txtNewPassword" runat="server" TextMode="Password" CssClass="profile-input"
+                                placeholder="Enter new password" />
+
+                            <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server"
+                                ControlToValidate="txtNewPassword" ErrorMessage="New Password is required."
+                                Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
+
+                        </div>
+
+                        <asp:RegularExpressionValidator ID="revNewPasswordLength" runat="server"
+                            ControlToValidate="txtNewPassword" ValidationExpression="^.{8,}$"
+                            ErrorMessage="New Password must be at least 8 characters." Display="Dynamic"
+                            CssClass="validation-error" ValidationGroup="ProfileGroup" />
+
+                        <div class="password-field">
+
+                            <asp:Label ID="lblConfirmPassword" runat="server" AssociatedControlID="txtConfirmPassword"
+                                Text="Confirm Password" />
+
+                            <asp:TextBox ID="txtConfirmPassword" runat="server" TextMode="Password"
+                                CssClass="profile-input" placeholder="Confirm new password" />
+
+                            <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server"
+                                ControlToValidate="txtConfirmPassword" ErrorMessage="Confirm Password is required."
+                                Display="Dynamic" CssClass="validation-error" ValidationGroup="ProfileGroup" />
+
+                            <asp:CompareValidator ID="cvConfirmPassword" runat="server"
+                                ControlToValidate="txtConfirmPassword" ControlToCompare="txtNewPassword"
+                                Operator="Equal" Type="String" ErrorMessage="Passwords do not match." Display="Dynamic"
+                                CssClass="validation-error" ValidationGroup="ProfileGroup" />
+
+                        </div>
+
+
+                        <div class="profile-actions">
+
+                            <asp:Label ID="lblMessage" runat="server" CssClass="validation-error" />
+
+                            <asp:Button ID="btnCancel" runat="server" Text="Cancel" CausesValidation="false"
+                                CssClass="profile-btn profile-btn-cancel" OnClick="btnCancel_Click" />
+
+                            <asp:Button ID="btnSaveChanges" runat="server" Text="Save Changes" CausesValidation="true"
+                                ValidationGroup="ProfileGroup" CssClass="profile-btn profile-btn-save"
+                                OnClick="btnSaveChanges_Click" />
+
+                        </div>
+
+                    </div>
 
                 </section>
 

@@ -24,12 +24,20 @@ namespace GeoTest.Pages.Application.Employees
                 siteMaster.ActiveNavigation = "Employees";
             }
 
-            if (!AuthHelper.IsAdmin)
+            if (!AuthHelper.RequireAdmin(Response))
             {
-                ShowMessage("Access denied: only administrators can add or edit employees.", false);
-                btnSaveEmployee.Enabled = false;
+                if (AuthHelper.IsAuthenticated)
+                {
+                    Response.StatusCode = 403;
+                    Response.TrySkipIisCustomErrors = true;
+                    pnlEmployeeForm.Visible = false;
+                    pnlAccessDenied.Visible = true;
+                }
                 return;
             }
+
+            pnlEmployeeForm.Visible = true;
+            pnlAccessDenied.Visible = false;
 
             if (!IsPostBack)
             {

@@ -1,7 +1,9 @@
 
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using GeoTest.Helpers;
 using GeoTest.Models;
 
 namespace GeoTest.Data
@@ -9,8 +11,7 @@ namespace GeoTest.Data
     public enum EmployeeDeleteOutcome
     {
         Deleted,
-        Deactivated,
-        AlreadyInactive,
+        BlockedByDependencies,
         NotFound
     }
 
@@ -184,70 +185,114 @@ namespace GeoTest.Data
         {
             using (SqlConnection connection = Db.GetConnection())
             {
-                const string query = @"
-                    UPDATE dbo.Employees
-                    SET DepartmentID = @DepartmentID,
-                        FullName = @FullName,
-                        Email = @Email,
-                        Phone = @Phone,
-                        JoiningDate = @JoiningDate,
-                        Status = @Status
-                    WHERE EmployeeID = @EmployeeID;";
-
-                using (SqlCommand command = new SqlCommand(query, connection))
+                connection.Open();
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
                 {
-                    command.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employee.EmployeeID;
-                    command.Parameters.Add("@DepartmentID", SqlDbType.Int).Value = employee.DepartmentID;
-                    command.Parameters.Add("@FullName", SqlDbType.VarChar, 50).Value = employee.FullName;
-                    command.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = employee.Email;
-                    command.Parameters.Add("@Phone", SqlDbType.VarChar, 10).Value = employee.Phone;
-                    command.Parameters.Add("@JoiningDate", SqlDbType.Date).Value = employee.JoiningDate.Date;
-                    command.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = employee.Status;
+                    const string query = @"
+                        UPDATE dbo.Employees
+                        SET DepartmentID = @DepartmentID,
+                            FullName = @FullName,
+                            Email = @Email,
+                            Phone = @Phone,
+                            JoiningDate = @JoiningDate,
+                            Status = @Status
+                        WHERE EmployeeID = @EmployeeID;";
 
-                    connection.Open();
-                    return command.ExecuteNonQuery();
+                    int rows;
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employee.EmployeeID;
+                        command.Parameters.Add("@DepartmentID", SqlDbType.Int).Value = employee.DepartmentID;
+                        command.Parameters.Add("@FullName", SqlDbType.VarChar, 50).Value = employee.FullName;
+                        command.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = employee.Email;
+                        command.Parameters.Add("@Phone", SqlDbType.VarChar, 10).Value = employee.Phone;
+                        command.Parameters.Add("@JoiningDate", SqlDbType.Date).Value = employee.JoiningDate.Date;
+                        command.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = employee.Status;
+                        rows = command.ExecuteNonQuery();
+                    }
+
+                    if (rows > 0)
+                    {
+                        using (SqlCommand syncAccCmd = new SqlCommand(
+                            "UPDATE dbo.User_Accounts SET isActive = @IsActive WHERE EmployeeID = @EmployeeID;",
+                            connection,
+                            transaction))
+                        {
+                            syncAccCmd.Parameters.Add("@IsActive", SqlDbType.Bit).Value = !AuthHelper.IsInactiveEmployeeStatus(employee.Status);
+                            syncAccCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employee.EmployeeID;
+                            syncAccCmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    transaction.Commit();
+                    return rows;
                 }
             }
         }
 
         // ==========================================
-        // 5. DEACTIVATE EMPLOYEE
+        // 5. CHANGE EMPLOYEE STATUS (ADMIN ONLY)
         // ==========================================
 
-        public int Deactivate(string employeeId)
+        public bool ChangeStatus(string employeeId, string newStatus)
         {
+            if (newStatus != "Active" && newStatus != "Inactive" && newStatus != "On Leave")
+            {
+                throw new ArgumentException("Unsupported employee status.", nameof(newStatus));
+            }
+
             using (SqlConnection connection = Db.GetConnection())
             {
-                string query = @"
-                    UPDATE dbo.Employees
-                    SET Status = @Status
-                    WHERE EmployeeID = @EmployeeID
-                      AND Status <> @Status;";
-
-                using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                connection.Open();
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
                 {
-                    command.Parameters.Add(
-                        "@Status", SqlDbType.VarChar, 50
-                    ).Value = "Inactive";
+                    using (SqlCommand existsCmd = new SqlCommand(
+                        "SELECT COUNT(1) FROM dbo.Employees WHERE EmployeeID = @EmployeeID;",
+                        connection,
+                        transaction))
+                    {
+                        existsCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
+                        if (Convert.ToInt32(existsCmd.ExecuteScalar()) == 0)
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+                    }
 
-                    command.Parameters.Add(
-                        "@EmployeeID", SqlDbType.VarChar, 50
-                    ).Value = employeeId;
+                    using (SqlCommand statusCmd = new SqlCommand(
+                        "UPDATE dbo.Employees SET Status = @Status WHERE EmployeeID = @EmployeeID;",
+                        connection,
+                        transaction))
+                    {
+                        statusCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = newStatus;
+                        statusCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
+                        statusCmd.ExecuteNonQuery();
+                    }
 
-                    connection.Open();
+                    using (SqlCommand accountCmd = new SqlCommand(
+                        "UPDATE dbo.User_Accounts SET isActive = @IsActive WHERE EmployeeID = @EmployeeID;",
+                        connection,
+                        transaction))
+                    {
+                        accountCmd.Parameters.Add("@IsActive", SqlDbType.Bit).Value = !AuthHelper.IsInactiveEmployeeStatus(newStatus);
+                        accountCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
+                        accountCmd.ExecuteNonQuery();
+                    }
 
-                    return command.ExecuteNonQuery();
+                    transaction.Commit();
+                    return true;
                 }
             }
         }
 
         // ==========================================
-        // 6. SAFE DELETE OR DEACTIVATE EMPLOYEE
+        // 6. PERMANENT DELETE EMPLOYEE (NO AUTO-DEACTIVATE)
         // ==========================================
 
-        public EmployeeDeleteOutcome DeleteOrDeactivate(string employeeId)
+        public EmployeeDeleteOutcome DeletePermanent(string employeeId, out string blockedReason)
         {
+            blockedReason = null;
+
             using (SqlConnection connection = Db.GetConnection())
             {
                 connection.Open();
@@ -267,71 +312,73 @@ namespace GeoTest.Data
                         }
                     }
 
-                    int dependentAccounts = 0;
-                    using (SqlCommand userCountCmd = new SqlCommand(
+                    int dependentAccounts = CountDependent(
+                        connection,
+                        transaction,
                         "SELECT COUNT(1) FROM dbo.User_Accounts WHERE EmployeeID = @EmployeeID;",
-                        connection,
-                        transaction))
-                    {
-                        userCountCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
-                        dependentAccounts = Convert.ToInt32(userCountCmd.ExecuteScalar());
-                    }
+                        employeeId);
 
-                    int dependentTransactions = 0;
-                    using (SqlCommand txCountCmd = new SqlCommand(
+                    int dependentTransactions = CountDependent(
+                        connection,
+                        transaction,
                         "SELECT COUNT(1) FROM dbo.Inventory_Transactions WHERE EmployeeID = @EmployeeID;",
+                        employeeId);
+
+                    int dependentReports = CountDependent(
                         connection,
-                        transaction))
+                        transaction,
+                        "SELECT COUNT(1) FROM dbo.Reports R INNER JOIN dbo.User_Accounts U ON U.UserID = R.UserID WHERE U.EmployeeID = @EmployeeID;",
+                        employeeId);
+
+                    int dependentOtps = CountDependent(
+                        connection,
+                        transaction,
+                        "SELECT COUNT(1) FROM dbo.Password_Reset_OTPs O INNER JOIN dbo.User_Accounts U ON U.UserID = O.UserID WHERE U.EmployeeID = @EmployeeID;",
+                        employeeId);
+
+                    if (dependentAccounts > 0 || dependentTransactions > 0 || dependentReports > 0 || dependentOtps > 0)
                     {
-                        txCountCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
-                        dependentTransactions = Convert.ToInt32(txCountCmd.ExecuteScalar());
+                        transaction.Rollback();
+                        List<string> reasons = new List<string>();
+                        if (dependentAccounts > 0) reasons.Add(dependentAccounts + " user account(s)");
+                        if (dependentTransactions > 0) reasons.Add(dependentTransactions + " inventory transaction(s)");
+                        if (dependentReports > 0) reasons.Add(dependentReports + " report(s)");
+                        if (dependentOtps > 0) reasons.Add(dependentOtps + " password reset OTP record(s)");
+                        blockedReason = string.Join(", ", reasons);
+                        return EmployeeDeleteOutcome.BlockedByDependencies;
                     }
 
-                    if (dependentAccounts > 0 || dependentTransactions > 0)
+                    try
                     {
-                        int affected = 0;
-
-                        using (SqlCommand deactivateEmpCmd = new SqlCommand(
-                            "UPDATE dbo.Employees SET Status = @Status WHERE EmployeeID = @EmployeeID AND Status <> @Status;",
+                        using (SqlCommand deleteCmd = new SqlCommand(
+                            "DELETE FROM dbo.Employees WHERE EmployeeID = @EmployeeID;",
                             connection,
                             transaction))
                         {
-                            deactivateEmpCmd.Parameters.Add("@Status", SqlDbType.VarChar, 50).Value = "Inactive";
-                            deactivateEmpCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
-                            affected += deactivateEmpCmd.ExecuteNonQuery();
+                            deleteCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
+                            int deletedRows = deleteCmd.ExecuteNonQuery();
+                            transaction.Commit();
+                            return deletedRows > 0
+                                ? EmployeeDeleteOutcome.Deleted
+                                : EmployeeDeleteOutcome.NotFound;
                         }
-
-                        if (dependentAccounts > 0)
-                        {
-                            using (SqlCommand deactivateAccCmd = new SqlCommand(
-                                "UPDATE dbo.User_Accounts SET isActive = 0 WHERE EmployeeID = @EmployeeID AND isActive = 1;",
-                                connection,
-                                transaction))
-                            {
-                                deactivateAccCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
-                                affected += deactivateAccCmd.ExecuteNonQuery();
-                            }
-                        }
-
-                        transaction.Commit();
-                        return affected > 0
-                            ? EmployeeDeleteOutcome.Deactivated
-                            : EmployeeDeleteOutcome.AlreadyInactive;
                     }
-
-                    using (SqlCommand deleteCmd = new SqlCommand(
-                        "DELETE FROM dbo.Employees WHERE EmployeeID = @EmployeeID;",
-                        connection,
-                        transaction))
+                    catch (SqlException ex) when (ex.Number == 547)
                     {
-                        deleteCmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
-                        int deletedRows = deleteCmd.ExecuteNonQuery();
-                        transaction.Commit();
-                        return deletedRows > 0
-                            ? EmployeeDeleteOutcome.Deleted
-                            : EmployeeDeleteOutcome.NotFound;
+                        transaction.Rollback();
+                        blockedReason = "other dependent system records";
+                        return EmployeeDeleteOutcome.BlockedByDependencies;
                     }
                 }
+            }
+        }
+
+        private static int CountDependent(SqlConnection connection, SqlTransaction transaction, string sql, string employeeId)
+        {
+            using (SqlCommand cmd = new SqlCommand(sql, connection, transaction))
+            {
+                cmd.Parameters.Add("@EmployeeID", SqlDbType.VarChar, 50).Value = employeeId;
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 

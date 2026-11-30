@@ -24,39 +24,76 @@ namespace GeoTest.Pages.Application.Profile
 
         private void LoadProfileData(AuthenticatedUser user)
         {
-            string designation = user.Role ?? string.Empty;
+            string fullName = user.FullName;
+            string email = user.Email;
+            string phone = user.Phone;
+            string departmentName = user.DepartmentName;
+            string employeeId = user.EmployeeId ?? string.Empty;
+            string accountRole = AuthHelper.NormalizeRole(user.Role);
+            string status = string.IsNullOrWhiteSpace(user.EmployeeStatus)
+                ? "ACTIVE"
+                : user.EmployeeStatus.Trim().ToUpperInvariant();
+            string explicitDesignation = string.Empty;
             string location = string.Empty;
-            string status = "ACTIVE";
 
             try
             {
                 using (SqlConnection connection = Db.GetConnection())
                 {
                     connection.Open();
-                    bool hasDesignation = Db.ColumnExists(connection, "User_Accounts", "Designation");
+                    bool hasEmpDesignation = Db.ColumnExists(connection, "Employees", "Designation");
+                    bool hasUserDesignation = Db.ColumnExists(connection, "User_Accounts", "Designation");
                     bool hasLocation = Db.ColumnExists(connection, "User_Accounts", "Location");
-                    bool hasStatus = Db.ColumnExists(connection, "User_Accounts", "AccountStatus");
 
-                    if (hasDesignation || hasLocation || hasStatus)
+                    string designationSelect = hasEmpDesignation
+                        ? "E.Designation AS ExplicitDesignation"
+                        : (hasUserDesignation ? "U.Designation AS ExplicitDesignation" : "CAST(NULL AS varchar(100)) AS ExplicitDesignation");
+
+                    string query = @"
+                        SELECT TOP 1
+                            U.EmployeeID, U.Email, U.Role,
+                            E.FullName, E.Phone, E.Status AS EmployeeStatus,
+                            D.DepartmentName, " +
+                            designationSelect + ", " +
+                            (hasLocation ? "U.Location" : "CAST(NULL AS varchar(200)) AS Location") + @"
+                        FROM dbo.User_Accounts U
+                        LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID
+                        LEFT JOIN dbo.Departments D ON D.DepartmentID = E.DepartmentID
+                        WHERE U.UserID = @UserID;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        string query = "SELECT " +
-                            (hasDesignation ? "Designation" : "CAST(NULL AS varchar(100)) AS Designation") + ", " +
-                            (hasLocation ? "Location" : "CAST(NULL AS varchar(200)) AS Location") + ", " +
-                            (hasStatus ? "AccountStatus" : "CAST(NULL AS varchar(30)) AS AccountStatus") +
-                            " FROM dbo.User_Accounts WHERE UserID = @UserID;";
-                        using (SqlCommand command = new SqlCommand(query, connection))
+                        command.Parameters.Add("@UserID", SqlDbType.Int).Value = user.UserId;
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            command.Parameters.Add("@UserID", SqlDbType.Int).Value = user.UserId;
-                            using (SqlDataReader reader = command.ExecuteReader())
+                            if (reader.Read())
                             {
-                                if (reader.Read())
+                                employeeId = reader["EmployeeID"] == DBNull.Value ? string.Empty : Convert.ToString(reader["EmployeeID"]);
+                                email = reader["Email"] == DBNull.Value ? email : Convert.ToString(reader["Email"]);
+                                accountRole = AuthHelper.NormalizeRole(Convert.ToString(reader["Role"]));
+                                if (reader["FullName"] != DBNull.Value && !string.IsNullOrWhiteSpace(Convert.ToString(reader["FullName"])))
                                 {
-                                    if (reader["Designation"] != DBNull.Value && !string.IsNullOrWhiteSpace(Convert.ToString(reader["Designation"])))
-                                        designation = Convert.ToString(reader["Designation"]);
-                                    if (reader["Location"] != DBNull.Value)
-                                        location = Convert.ToString(reader["Location"]);
-                                    if (reader["AccountStatus"] != DBNull.Value && !string.IsNullOrWhiteSpace(Convert.ToString(reader["AccountStatus"])))
-                                        status = Convert.ToString(reader["AccountStatus"]).ToUpperInvariant();
+                                    fullName = Convert.ToString(reader["FullName"]);
+                                }
+                                if (reader["Phone"] != DBNull.Value)
+                                {
+                                    phone = Convert.ToString(reader["Phone"]);
+                                }
+                                if (reader["DepartmentName"] != DBNull.Value)
+                                {
+                                    departmentName = Convert.ToString(reader["DepartmentName"]);
+                                }
+                                if (reader["EmployeeStatus"] != DBNull.Value && !string.IsNullOrWhiteSpace(Convert.ToString(reader["EmployeeStatus"])))
+                                {
+                                    status = Convert.ToString(reader["EmployeeStatus"]).Trim().ToUpperInvariant();
+                                }
+                                if (reader["ExplicitDesignation"] != DBNull.Value && !string.IsNullOrWhiteSpace(Convert.ToString(reader["ExplicitDesignation"])))
+                                {
+                                    explicitDesignation = Convert.ToString(reader["ExplicitDesignation"]);
+                                }
+                                if (reader["Location"] != DBNull.Value)
+                                {
+                                    location = Convert.ToString(reader["Location"]);
                                 }
                             }
                         }
@@ -65,23 +102,27 @@ namespace GeoTest.Pages.Application.Profile
             }
             catch (SqlException)
             {
-                // Fall back to session claims if extended profile columns are unavailable.
+                // Fall back to authenticated user claims if database lookup fails.
             }
 
-            txtFullName.Text = user.FullName;
-            txtEmail.Text = user.Email;
-            txtPhone.Text = user.Phone;
-            txtDepartment.Text = user.DepartmentName;
+            string designation = AuthHelper.ResolveEmployeeDesignation(explicitDesignation, departmentName);
+
+            txtFullName.Text = fullName;
+            txtEmail.Text = email;
+            txtPhone.Text = phone;
+            txtDepartment.Text = departmentName;
             txtDesignation.Text = designation;
             txtLocation.Text = location;
+            txtEmployeeId.Text = string.IsNullOrWhiteSpace(employeeId) ? "Not assigned" : employeeId;
+            txtAccountRole.Text = accountRole;
 
-            lblCardInitial.Text = string.IsNullOrWhiteSpace(user.FullName) ? "?" : Server.HtmlEncode(user.FullName.Substring(0, 1).ToUpperInvariant());
-            lblCardName.Text = Server.HtmlEncode(user.FullName);
-            lblCardDesignation.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(designation) ? "Role not specified" : designation);
+            lblCardInitial.Text = string.IsNullOrWhiteSpace(fullName) ? "?" : Server.HtmlEncode(fullName.Substring(0, 1).ToUpperInvariant());
+            lblCardName.Text = Server.HtmlEncode(fullName);
+            lblCardDesignation.Text = Server.HtmlEncode(designation);
             lblCardStatus.Text = Server.HtmlEncode(status);
-            lblCardEmail.Text = Server.HtmlEncode(user.Email);
-            lblCardPhone.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(user.Phone) ? "Not available" : user.Phone);
-            lblCardDepartment.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(user.DepartmentName) ? "Not available" : user.DepartmentName);
+            lblCardEmail.Text = Server.HtmlEncode(email);
+            lblCardPhone.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(phone) ? "Not available" : phone);
+            lblCardDepartment.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(departmentName) ? "Not available" : departmentName);
             lblCardLocation.Text = Server.HtmlEncode(string.IsNullOrWhiteSpace(location) ? "Not available" : location);
         }
 

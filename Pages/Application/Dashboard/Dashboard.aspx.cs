@@ -12,6 +12,8 @@ namespace GeoTest.Pages.Application.Dashboard
             SiteMaster master = (SiteMaster)this.Master;
             master.ActiveNavigation = "Dashboard";
 
+            lnkQuickAddEmployee.Visible = AuthHelper.CanManageEmployees;
+
             if (!IsPostBack)
             {
                 AuthenticatedUser user = AuthHelper.CurrentUser;

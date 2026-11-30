@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Configuration;
 using System.Data;
@@ -101,13 +101,21 @@ namespace GeoTest.Helpers
         public string Email { get; set; }
         public string FullName { get; set; }
         public string Phone { get; set; }
+        public int DepartmentId { get; set; }
         public string DepartmentName { get; set; }
+        public string EmployeeStatus { get; set; }
+        public string Designation { get; set; }
         public string Role { get; set; }
     }
 
     public static class AuthHelper
     {
+        public const string RoleAdmin = "Admin";
+        public const string RoleEmployee = "Employee";
+
         private const string UserSessionKey = "GeoTest.AuthenticatedUser";
+        private const string RequestUserItemKey = "GeoTest.RequestVerifiedUser";
+        private const string RequestUserCheckedKey = "GeoTest.RequestUserChecked";
         private const string RememberCookieName = "GeoTest.Remember";
         private const string FailedLoginCachePrefix = "GeoTest.LoginFail.";
         private const int MaxFailedLoginAttempts = 5;
@@ -132,13 +140,83 @@ namespace GeoTest.Helpers
                     return null;
                 }
 
+                if (context.Items.Contains(RequestUserCheckedKey))
+                {
+                    return context.Items[RequestUserItemKey] as AuthenticatedUser;
+                }
+
                 AuthenticatedUser sessionUser = context.Session[UserSessionKey] as AuthenticatedUser;
                 if (sessionUser != null)
                 {
-                    return sessionUser;
+                    AuthenticatedUser verified = RefreshActiveUserFromDb(context, sessionUser.UserId);
+                    context.Items[RequestUserCheckedKey] = true;
+                    context.Items[RequestUserItemKey] = verified;
+                    if (verified == null)
+                    {
+                        context.Session.Remove(UserSessionKey);
+                        ExpireRememberCookie(context);
+                    }
+                    else
+                    {
+                        context.Session[UserSessionKey] = verified;
+                    }
+                    return verified;
                 }
 
-                return TryRestoreFromRememberCookie(context);
+                AuthenticatedUser restored = TryRestoreFromRememberCookie(context);
+                context.Items[RequestUserCheckedKey] = true;
+                context.Items[RequestUserItemKey] = restored;
+                return restored;
+            }
+        }
+
+        private static AuthenticatedUser RefreshActiveUserFromDb(HttpContext context, int userId)
+        {
+            try
+            {
+                using (SqlConnection connection = Db.GetConnection())
+                {
+                    return LoadActiveUserById(connection, userId);
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public static string NormalizeRole(string role)
+        {
+            return string.Equals((role ?? string.Empty).Trim(), RoleAdmin, StringComparison.OrdinalIgnoreCase)
+                ? RoleAdmin
+                : RoleEmployee;
+        }
+
+        public static bool IsInactiveEmployeeStatus(string status)
+        {
+            return string.Equals((status ?? string.Empty).Trim(), "Inactive", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static string ResolveEmployeeDesignation(string explicitDesignation, string departmentName)
+        {
+            if (!string.IsNullOrWhiteSpace(explicitDesignation))
+            {
+                return explicitDesignation.Trim();
+            }
+
+            string dept = (departmentName ?? string.Empty).Trim();
+            switch (dept.ToLowerInvariant())
+            {
+                case "engineering":
+                    return "Engineer";
+                case "laboratory":
+                    return "Laboratory Technician";
+                case "quality control":
+                    return "Quality Analyst";
+                case "administration":
+                    return "Manager";
+                default:
+                    return string.IsNullOrWhiteSpace(dept) ? "Employee" : dept;
             }
         }
 
@@ -152,9 +230,21 @@ namespace GeoTest.Helpers
             get
             {
                 AuthenticatedUser user = CurrentUser;
-                return user != null && string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase);
+                return user != null && string.Equals(NormalizeRole(user.Role), RoleAdmin, StringComparison.OrdinalIgnoreCase);
             }
         }
+
+        public static bool IsEmployee
+        {
+            get { return CurrentUser != null && !IsAdmin; }
+        }
+
+        public static bool CanManageEmployees { get { return IsAdmin; } }
+        public static bool CanChangeEmployeeStatus { get { return IsAdmin; } }
+        public static bool CanDeleteEmployees { get { return IsAdmin; } }
+        public static bool CanDeleteMachines { get { return IsAdmin; } }
+        public static bool CanDeleteReports { get { return IsAdmin; } }
+        public static bool CanDeleteInventory { get { return IsAdmin; } }
 
         public static bool IsValidEmail(string email, int maxLength = 50)
         {
@@ -299,6 +389,9 @@ namespace GeoTest.Helpers
             {
                 return;
             }
+
+            context.Items[RequestUserCheckedKey] = true;
+            context.Items[RequestUserItemKey] = user;
 
             if (rememberMe)
             {
@@ -563,18 +656,34 @@ namespace GeoTest.Helpers
 
         public static AuthenticatedUser Authenticate(SqlConnection connection, string email, string password)
         {
-            const string query = @"
-                SELECT TOP 1 U.UserID, U.EmployeeID, U.Email, U.PasswordHash,
-                       U.Role, E.FullName, E.Phone, D.DepartmentName
-                FROM dbo.User_Accounts U
-                LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID
-                LEFT JOIN dbo.Departments D ON D.DepartmentID = E.DepartmentID
-                WHERE U.Email = @Email AND U.isActive = 1;";
+            bool inactiveBlocked;
+            return Authenticate(connection, email, password, out inactiveBlocked);
+        }
+
+        public static AuthenticatedUser Authenticate(SqlConnection connection, string email, string password, out bool isInactiveBlocked)
+        {
+            isInactiveBlocked = false;
 
             if (connection.State != ConnectionState.Open)
             {
                 connection.Open();
             }
+
+            bool hasEmpDesignation = Db.ColumnExists(connection, "Employees", "Designation");
+            bool hasUserDesignation = Db.ColumnExists(connection, "User_Accounts", "Designation");
+
+            string designationSelect = hasEmpDesignation
+                ? "E.Designation AS ExplicitDesignation"
+                : (hasUserDesignation ? "U.Designation AS ExplicitDesignation" : "CAST(NULL AS varchar(100)) AS ExplicitDesignation");
+
+            string query = @"
+                SELECT TOP 1 U.UserID, U.EmployeeID, U.Email, U.PasswordHash,
+                       U.Role, U.isActive, E.DepartmentID, E.FullName, E.Phone,
+                       E.Status AS EmployeeStatus, D.DepartmentName, " + designationSelect + @"
+                FROM dbo.User_Accounts U
+                LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID
+                LEFT JOIN dbo.Departments D ON D.DepartmentID = E.DepartmentID
+                WHERE U.Email = @Email;";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
@@ -586,6 +695,17 @@ namespace GeoTest.Helpers
                         return null;
                     }
 
+                    bool isAccountActive = reader["isActive"] != DBNull.Value && Convert.ToBoolean(reader["isActive"]);
+                    string employeeId = reader["EmployeeID"] == DBNull.Value ? null : Convert.ToString(reader["EmployeeID"]);
+                    string empStatus = reader["EmployeeStatus"] == DBNull.Value ? string.Empty : Convert.ToString(reader["EmployeeStatus"]);
+                    bool isEmployeeActive = string.IsNullOrWhiteSpace(employeeId) || !IsInactiveEmployeeStatus(empStatus);
+
+                    if (!isAccountActive || !isEmployeeActive)
+                    {
+                        isInactiveBlocked = true;
+                        return null;
+                    }
+
                     return MapAuthenticatedUser(reader);
                 }
             }
@@ -593,18 +713,28 @@ namespace GeoTest.Helpers
 
         public static AuthenticatedUser LoadActiveUserById(SqlConnection connection, int userId)
         {
-            const string query = @"
-                SELECT TOP 1 U.UserID, U.EmployeeID, U.Email,
-                       U.Role, E.FullName, E.Phone, D.DepartmentName
-                FROM dbo.User_Accounts U
-                LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID
-                LEFT JOIN dbo.Departments D ON D.DepartmentID = E.DepartmentID
-                WHERE U.UserID = @UserID AND U.isActive = 1;";
-
             if (connection.State != ConnectionState.Open)
             {
                 connection.Open();
             }
+
+            bool hasEmpDesignation = Db.ColumnExists(connection, "Employees", "Designation");
+            bool hasUserDesignation = Db.ColumnExists(connection, "User_Accounts", "Designation");
+
+            string designationSelect = hasEmpDesignation
+                ? "E.Designation AS ExplicitDesignation"
+                : (hasUserDesignation ? "U.Designation AS ExplicitDesignation" : "CAST(NULL AS varchar(100)) AS ExplicitDesignation");
+
+            string query = @"
+                SELECT TOP 1 U.UserID, U.EmployeeID, U.Email,
+                       U.Role, E.DepartmentID, E.FullName, E.Phone,
+                       E.Status AS EmployeeStatus, D.DepartmentName, " + designationSelect + @"
+                FROM dbo.User_Accounts U
+                LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID
+                LEFT JOIN dbo.Departments D ON D.DepartmentID = E.DepartmentID
+                WHERE U.UserID = @UserID
+                  AND U.isActive = 1
+                  AND (E.EmployeeID IS NULL OR UPPER(LTRIM(RTRIM(E.Status))) <> 'INACTIVE');";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
@@ -618,6 +748,9 @@ namespace GeoTest.Helpers
 
         private static AuthenticatedUser MapAuthenticatedUser(SqlDataReader reader)
         {
+            string departmentName = reader["DepartmentName"] == DBNull.Value ? string.Empty : Convert.ToString(reader["DepartmentName"]);
+            string explicitDesignation = reader["ExplicitDesignation"] == DBNull.Value ? string.Empty : Convert.ToString(reader["ExplicitDesignation"]);
+
             return new AuthenticatedUser
             {
                 UserId = Convert.ToInt32(reader["UserID"]),
@@ -625,8 +758,11 @@ namespace GeoTest.Helpers
                 Email = Convert.ToString(reader["Email"]),
                 FullName = reader["FullName"] == DBNull.Value ? Convert.ToString(reader["Email"]) : Convert.ToString(reader["FullName"]),
                 Phone = reader["Phone"] == DBNull.Value ? string.Empty : Convert.ToString(reader["Phone"]),
-                DepartmentName = reader["DepartmentName"] == DBNull.Value ? string.Empty : Convert.ToString(reader["DepartmentName"]),
-                Role = Convert.ToString(reader["Role"])
+                DepartmentId = reader["DepartmentID"] == DBNull.Value ? 0 : Convert.ToInt32(reader["DepartmentID"]),
+                DepartmentName = departmentName,
+                EmployeeStatus = reader["EmployeeStatus"] == DBNull.Value ? "Active" : Convert.ToString(reader["EmployeeStatus"]),
+                Designation = ResolveEmployeeDesignation(explicitDesignation, departmentName),
+                Role = NormalizeRole(Convert.ToString(reader["Role"]))
             };
         }
 
@@ -656,6 +792,337 @@ namespace GeoTest.Helpers
                 command.Parameters.Add("@Email", SqlDbType.VarChar, 50).Value = email;
                 object value = command.ExecuteScalar();
                 return value == null || value == DBNull.Value ? null : Convert.ToString(value);
+            }
+        }
+    }
+
+    public enum PermanentDeleteStatus
+    {
+        Deleted,
+        BlockedByDependencies,
+        NotFound
+    }
+
+    public sealed class PermanentDeleteResult
+    {
+        public PermanentDeleteStatus Status { get; set; }
+        public string Message { get; set; }
+    }
+
+    public static class ModuleDeleteHelper
+    {
+        public static PermanentDeleteResult DeleteMachinePermanent(int machineId)
+        {
+            string imagePathToDelete = null;
+
+            using (SqlConnection connection = Db.GetConnection())
+            {
+                connection.Open();
+                bool hasImagePath = Db.ColumnExists(connection, "Machines", "ImagePath");
+
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    string machineLabel;
+                    string selectSql = hasImagePath
+                        ? "SELECT TOP 1 MachineName, MachineCode, ImagePath FROM dbo.Machines WHERE MachineID = @MachineID;"
+                        : "SELECT TOP 1 MachineName, MachineCode, CAST(NULL AS varchar(500)) AS ImagePath FROM dbo.Machines WHERE MachineID = @MachineID;";
+
+                    using (SqlCommand selectCmd = new SqlCommand(selectSql, connection, transaction))
+                    {
+                        selectCmd.Parameters.Add("@MachineID", SqlDbType.Int).Value = machineId;
+                        using (SqlDataReader reader = selectCmd.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                reader.Close();
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Machine record not found."
+                                };
+                            }
+
+                            machineLabel = Convert.ToString(reader["MachineName"]) + " (" + Convert.ToString(reader["MachineCode"]) + ")";
+                            imagePathToDelete = reader["ImagePath"] == DBNull.Value ? null : Convert.ToString(reader["ImagePath"]);
+                        }
+                    }
+
+                    int calibrationCount = CountByIntKey(connection, transaction, "SELECT COUNT(1) FROM dbo.Calibration WHERE MachineID = @Id;", machineId);
+                    int maintenanceCount = CountByIntKey(connection, transaction, "SELECT COUNT(1) FROM dbo.Maintenance_Records WHERE MachineID = @Id;", machineId);
+
+                    if (calibrationCount > 0 || maintenanceCount > 0)
+                    {
+                        transaction.Rollback();
+                        string detail = BuildDependencySummary(
+                            calibrationCount > 0 ? calibrationCount + " calibration record(s)" : null,
+                            maintenanceCount > 0 ? maintenanceCount + " maintenance record(s)" : null);
+
+                        return new PermanentDeleteResult
+                        {
+                            Status = PermanentDeleteStatus.BlockedByDependencies,
+                            Message = "Cannot permanently delete machine " + machineLabel + " because it has linked " + detail + "."
+                        };
+                    }
+
+                    try
+                    {
+                        using (SqlCommand deleteCmd = new SqlCommand("DELETE FROM dbo.Machines WHERE MachineID = @Id;", connection, transaction))
+                        {
+                            deleteCmd.Parameters.Add("@Id", SqlDbType.Int).Value = machineId;
+                            if (deleteCmd.ExecuteNonQuery() != 1)
+                            {
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Machine record not found."
+                                };
+                            }
+                        }
+
+                        transaction.Commit();
+                    }
+                    catch (SqlException ex) when (ex.Number == 547)
+                    {
+                        transaction.Rollback();
+                        return new PermanentDeleteResult
+                        {
+                            Status = PermanentDeleteStatus.BlockedByDependencies,
+                            Message = "Cannot permanently delete machine " + machineLabel + " because related records depend on it."
+                        };
+                    }
+
+                    TryDeleteUploadFile(imagePathToDelete, "~/Uploads/Machines");
+
+                    return new PermanentDeleteResult
+                    {
+                        Status = PermanentDeleteStatus.Deleted,
+                        Message = "Machine " + machineLabel + " was permanently deleted."
+                    };
+                }
+            }
+        }
+
+        public static PermanentDeleteResult DeleteReportPermanent(int reportId)
+        {
+            string filePathToDelete = null;
+
+            using (SqlConnection connection = Db.GetConnection())
+            {
+                connection.Open();
+                bool hasFilePath = Db.ColumnExists(connection, "Reports", "FilePath");
+                bool hasPdfPath = !hasFilePath && Db.ColumnExists(connection, "Reports", "PdfPath");
+                string pathColSelect = hasFilePath
+                    ? "FilePath"
+                    : (hasPdfPath ? "PdfPath" : "CAST(NULL AS varchar(500))");
+
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    string reportLabel;
+                    string selectSql = "SELECT TOP 1 ReportName, " + pathColSelect + " AS StoredPath FROM dbo.Reports WHERE ReportsID = @ReportsID;";
+
+                    using (SqlCommand selectCmd = new SqlCommand(selectSql, connection, transaction))
+                    {
+                        selectCmd.Parameters.Add("@ReportsID", SqlDbType.Int).Value = reportId;
+                        using (SqlDataReader reader = selectCmd.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                reader.Close();
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Report record not found."
+                                };
+                            }
+
+                            reportLabel = Convert.ToString(reader["ReportName"]);
+                            filePathToDelete = reader["StoredPath"] == DBNull.Value ? null : Convert.ToString(reader["StoredPath"]);
+                        }
+                    }
+
+                    try
+                    {
+                        using (SqlCommand deleteCmd = new SqlCommand("DELETE FROM dbo.Reports WHERE ReportsID = @ReportsID;", connection, transaction))
+                        {
+                            deleteCmd.Parameters.Add("@ReportsID", SqlDbType.Int).Value = reportId;
+                            if (deleteCmd.ExecuteNonQuery() != 1)
+                            {
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Report record not found."
+                                };
+                            }
+                        }
+
+                        transaction.Commit();
+                    }
+                    catch (SqlException ex) when (ex.Number == 547)
+                    {
+                        transaction.Rollback();
+                        return new PermanentDeleteResult
+                        {
+                            Status = PermanentDeleteStatus.BlockedByDependencies,
+                            Message = "Cannot permanently delete report \"" + reportLabel + "\" because related database records depend on it."
+                        };
+                    }
+
+                    TryDeleteUploadFile(filePathToDelete, "~/Uploads/Reports");
+
+                    return new PermanentDeleteResult
+                    {
+                        Status = PermanentDeleteStatus.Deleted,
+                        Message = "Report \"" + reportLabel + "\" was permanently deleted."
+                    };
+                }
+            }
+        }
+
+        public static PermanentDeleteResult DeleteInventoryItemPermanent(int itemId)
+        {
+            string imagePathToDelete = null;
+
+            using (SqlConnection connection = Db.GetConnection())
+            {
+                connection.Open();
+                bool hasImagePath = Db.ColumnExists(connection, "Inventory_Items", "ImagePath");
+
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    string itemLabel;
+                    string selectSql = hasImagePath
+                        ? "SELECT TOP 1 ItemName, ItemCode, ImagePath FROM dbo.Inventory_Items WHERE ItemID = @ItemID;"
+                        : "SELECT TOP 1 ItemName, ItemCode, CAST(NULL AS varchar(500)) AS ImagePath FROM dbo.Inventory_Items WHERE ItemID = @ItemID;";
+
+                    using (SqlCommand selectCmd = new SqlCommand(selectSql, connection, transaction))
+                    {
+                        selectCmd.Parameters.Add("@ItemID", SqlDbType.Int).Value = itemId;
+                        using (SqlDataReader reader = selectCmd.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                reader.Close();
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Inventory item not found."
+                                };
+                            }
+
+                            itemLabel = Convert.ToString(reader["ItemName"]) + " (" + Convert.ToString(reader["ItemCode"]) + ")";
+                            imagePathToDelete = reader["ImagePath"] == DBNull.Value ? null : Convert.ToString(reader["ImagePath"]);
+                        }
+                    }
+
+                    int txCount = CountByIntKey(connection, transaction, "SELECT COUNT(1) FROM dbo.Inventory_Transactions WHERE ItemID = @Id;", itemId);
+                    if (txCount > 0)
+                    {
+                        transaction.Rollback();
+                        return new PermanentDeleteResult
+                        {
+                            Status = PermanentDeleteStatus.BlockedByDependencies,
+                            Message = "Cannot permanently delete inventory item " + itemLabel + " because it has " + txCount + " stock transaction record(s) in history. Deleting it would compromise stock audit integrity."
+                        };
+                    }
+
+                    try
+                    {
+                        using (SqlCommand deleteCmd = new SqlCommand("DELETE FROM dbo.Inventory_Items WHERE ItemID = @Id;", connection, transaction))
+                        {
+                            deleteCmd.Parameters.Add("@Id", SqlDbType.Int).Value = itemId;
+                            if (deleteCmd.ExecuteNonQuery() != 1)
+                            {
+                                transaction.Rollback();
+                                return new PermanentDeleteResult
+                                {
+                                    Status = PermanentDeleteStatus.NotFound,
+                                    Message = "Inventory item not found."
+                                };
+                            }
+                        }
+
+                        transaction.Commit();
+                    }
+                    catch (SqlException ex) when (ex.Number == 547)
+                    {
+                        transaction.Rollback();
+                        return new PermanentDeleteResult
+                        {
+                            Status = PermanentDeleteStatus.BlockedByDependencies,
+                            Message = "Cannot permanently delete inventory item " + itemLabel + " because related records depend on it."
+                        };
+                    }
+
+                    TryDeleteUploadFile(imagePathToDelete, "~/Uploads/Inventory");
+
+                    return new PermanentDeleteResult
+                    {
+                        Status = PermanentDeleteStatus.Deleted,
+                        Message = "Inventory item " + itemLabel + " was permanently deleted."
+                    };
+                }
+            }
+        }
+
+        private static int CountByIntKey(SqlConnection connection, SqlTransaction transaction, string sql, int id)
+        {
+            using (SqlCommand cmd = new SqlCommand(sql, connection, transaction))
+            {
+                cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
+        private static string BuildDependencySummary(params string[] parts)
+        {
+            var nonEmpty = new System.Collections.Generic.List<string>();
+            foreach (string part in parts)
+            {
+                if (!string.IsNullOrWhiteSpace(part))
+                {
+                    nonEmpty.Add(part);
+                }
+            }
+            return string.Join(" and ", nonEmpty);
+        }
+
+        private static void TryDeleteUploadFile(string storedPath, string allowedVirtualDir)
+        {
+            if (string.IsNullOrWhiteSpace(storedPath))
+            {
+                return;
+            }
+
+            try
+            {
+                string trimmed = storedPath.Trim();
+                if (!trimmed.StartsWith("~/", StringComparison.Ordinal) && !trimmed.StartsWith("/", StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                string rootPhysical = System.Web.Hosting.HostingEnvironment.MapPath(allowedVirtualDir);
+                string targetPhysical = System.Web.Hosting.HostingEnvironment.MapPath(trimmed);
+                if (string.IsNullOrWhiteSpace(rootPhysical) || string.IsNullOrWhiteSpace(targetPhysical))
+                {
+                    return;
+                }
+
+                string normalizedRoot = Path.GetFullPath(rootPhysical).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                string normalizedTarget = Path.GetFullPath(targetPhysical);
+                if (normalizedTarget.StartsWith(normalizedRoot, StringComparison.OrdinalIgnoreCase) && File.Exists(normalizedTarget))
+                {
+                    File.Delete(normalizedTarget);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceWarning("Non-fatal cleanup warning deleting file '{0}': {1}", storedPath, ex.Message);
             }
         }
     }

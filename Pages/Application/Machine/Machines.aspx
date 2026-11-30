@@ -2,7 +2,7 @@
     CodeBehind="Machines.aspx.cs" Inherits="GeoTest.Pages.Application.Machine.Machines" %>
 
     <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
-        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/machines.css?v=202611303") %>" type="text/css" />
+        <link rel="stylesheet" href="<%= ResolveUrl("~/Content/GeoTest/machines.css?v=202611304") %>" type="text/css" />
     </asp:Content>
 
     <asp:Content ID="HeaderContent" ContentPlaceHolderID="HeaderContent" runat="server">
@@ -207,6 +207,10 @@
             </div>
 
 
+            <asp:Panel ID="pnlMachineMessage" runat="server" Visible="false" CssClass="machine-message-banner">
+                <asp:Label ID="lblMachineMessage" runat="server" EnableViewState="false" />
+            </asp:Panel>
+
             <!-- ================================
              MACHINES TABLE
              ================================ -->
@@ -255,7 +259,9 @@
 
                     <tbody>
 
-                        <asp:Repeater ID="rptMachines" runat="server">
+                        <asp:Repeater ID="rptMachines" runat="server"
+                            OnItemCommand="rptMachines_ItemCommand"
+                            OnItemDataBound="rptMachines_ItemDataBound">
                             <ItemTemplate>
                                 <tr>
                                     <td><span class="machine-id">
@@ -276,8 +282,19 @@
                                     <td><span class='<%# GetStatusCssClass(Eval("CurrentStatus")) %>'>
                                             <%# Server.HtmlEncode(Convert.ToString(Eval("CurrentStatus"))) %>
                                         </span></td>
-                                    <td><a class="action-btn" href='AddMachine.aspx?id=<%# Eval("MachineID") %>'
-                                            title="Edit Machine"><i class="bi bi-pencil"></i></a></td>
+                                    <td>
+                                        <div class="machine-actions">
+                                            <a class="action-btn" href='AddMachine.aspx?id=<%# Eval("MachineID") %>'
+                                                title="Edit Machine"><i class="bi bi-pencil"></i></a>
+
+                                            <asp:LinkButton ID="btnDeleteMachine" runat="server"
+                                                CssClass="action-btn delete-action" CommandName="DeleteMachine"
+                                                CommandArgument='<%# Eval("MachineID") %>' CausesValidation="false"
+                                                ToolTip="Delete Machine Permanently">
+                                                <i class="bi bi-trash"></i>
+                                            </asp:LinkButton>
+                                        </div>
+                                    </td>
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>
@@ -287,6 +304,41 @@
                 </table>
 
             </div>
+
+            <!-- DELETE MACHINE CONFIRMATION MODAL -->
+            <asp:Panel ID="pnlDeleteMachineConfirm" runat="server" Visible="false" CssClass="confirm-modal-backdrop">
+                <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteMachineHeading">
+                    <div class="confirm-modal-header">
+                        <div class="confirm-modal-icon">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        </div>
+                        <div>
+                            <h3 id="confirmDeleteMachineHeading">Confirm Machine Deletion</h3>
+                            <p class="confirm-modal-subtitle">This permanently removes the machine from the database.</p>
+                        </div>
+                    </div>
+
+                    <asp:HiddenField ID="hfDeleteMachineId" runat="server" />
+
+                    <p class="confirm-modal-body">
+                        <asp:Label ID="lblDeleteMachineConfirmMessage" runat="server" />
+                    </p>
+
+                    <p class="confirm-modal-note">
+                        Note: Deletion is blocked if calibration or maintenance history records reference this machine.
+                    </p>
+
+                    <div class="confirm-modal-actions">
+                        <asp:Button ID="btnCancelDeleteMachine" runat="server" Text="Cancel"
+                            CssClass="confirm-btn-cancel" CausesValidation="false"
+                            OnClick="btnCancelDeleteMachine_Click" />
+
+                        <asp:Button ID="btnConfirmDeleteMachine" runat="server" Text="Delete Permanently"
+                            CssClass="confirm-btn-danger" CausesValidation="false"
+                            OnClick="btnConfirmDeleteMachine_Click" />
+                    </div>
+                </div>
+            </asp:Panel>
 
 
         </div>

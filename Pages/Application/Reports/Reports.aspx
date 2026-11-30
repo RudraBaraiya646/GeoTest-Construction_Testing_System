@@ -5,7 +5,7 @@
 
         <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
 
-            <link href="<%= ResolveUrl("~/Content/GeoTest/reports.css?v=202611303") %>"
+            <link href="<%= ResolveUrl("~/Content/GeoTest/reports.css?v=202611304") %>"
             rel="stylesheet"
             type="text/css" />
 
@@ -97,7 +97,9 @@
 
                 </div>
 
-                <asp:Label ID="lblReportsMessage" runat="server" EnableViewState="false" />
+                <asp:Panel ID="pnlReportsMessage" runat="server" Visible="false" CssClass="reports-message-banner">
+                    <asp:Label ID="lblReportsMessage" runat="server" EnableViewState="false" />
+                </asp:Panel>
 
 
 
@@ -123,7 +125,9 @@
                             </thead>
 
                             <tbody>
-                                <asp:Repeater ID="rptReports" runat="server">
+                                <asp:Repeater ID="rptReports" runat="server"
+                                    OnItemCommand="rptReports_ItemCommand"
+                                    OnItemDataBound="rptReports_ItemDataBound">
                                     <ItemTemplate>
                                         <tr>
                                             <td class="report-name">
@@ -150,6 +154,15 @@
                                                         ToolTip="Download report">
                                                         <i class="bi bi-download"></i>
                                                     </asp:HyperLink>
+
+                                                    <asp:LinkButton ID="btnDeleteReport" runat="server"
+                                                        CssClass="report-action-button report-action-delete"
+                                                        CommandName="DeleteReport"
+                                                        CommandArgument='<%# Eval("ReportsID") %>'
+                                                        CausesValidation="false"
+                                                        ToolTip="Delete report permanently">
+                                                        <i class="bi bi-trash"></i>
+                                                    </asp:LinkButton>
                                                 </div>
                                             </td>
                                         </tr>
@@ -162,6 +175,41 @@
                     </div>
 
                 </div>
+
+                <!-- DELETE REPORT CONFIRMATION MODAL -->
+                <asp:Panel ID="pnlDeleteReportConfirm" runat="server" Visible="false" CssClass="confirm-modal-backdrop">
+                    <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteReportHeading">
+                        <div class="confirm-modal-header">
+                            <div class="confirm-modal-icon">
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                            </div>
+                            <div>
+                                <h3 id="confirmDeleteReportHeading">Confirm Report Deletion</h3>
+                                <p class="confirm-modal-subtitle">This permanently deletes the report and its stored PDF data.</p>
+                            </div>
+                        </div>
+
+                        <asp:HiddenField ID="hfDeleteReportId" runat="server" />
+
+                        <p class="confirm-modal-body">
+                            <asp:Label ID="lblDeleteReportConfirmMessage" runat="server" />
+                        </p>
+
+                        <p class="confirm-modal-note">
+                            Warning: Permanent report deletion cannot be undone.
+                        </p>
+
+                        <div class="confirm-modal-actions">
+                            <asp:Button ID="btnCancelDeleteReport" runat="server" Text="Cancel"
+                                CssClass="confirm-btn-cancel" CausesValidation="false"
+                                OnClick="btnCancelDeleteReport_Click" />
+
+                            <asp:Button ID="btnConfirmDeleteReport" runat="server" Text="Delete Permanently"
+                                CssClass="confirm-btn-danger" CausesValidation="false"
+                                OnClick="btnConfirmDeleteReport_Click" />
+                        </div>
+                    </div>
+                </asp:Panel>
 
             </div>
 

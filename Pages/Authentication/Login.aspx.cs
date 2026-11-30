@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.SqlClient;
 using GeoTest.Helpers;
 
@@ -56,10 +56,18 @@ namespace GeoTest.Pages.Authentication
 
             try
             {
+                bool isInactiveBlocked;
                 AuthenticatedUser user;
                 using (SqlConnection connection = Db.GetConnection())
                 {
-                    user = AuthHelper.Authenticate(connection, email, password);
+                    user = AuthHelper.Authenticate(connection, email, password, out isInactiveBlocked);
+                }
+
+                if (isInactiveBlocked)
+                {
+                    AuthHelper.ClearFailedLogins(email, clientAddress);
+                    lblMessage.Text = "Your employee account is inactive. Please contact an administrator.";
+                    return;
                 }
 
                 if (user == null)

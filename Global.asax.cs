@@ -47,8 +47,10 @@ namespace GeoTest
             if (path.StartsWith("~/DatabaseTest", StringComparison.OrdinalIgnoreCase) && !AuthHelper.IsAdmin)
             {
                 context.Response.StatusCode = 403;
-                context.Response.Redirect("~/Pages/Application/Dashboard/Dashboard.aspx", false);
-                context.Response.SuppressContent = true;
+                context.Response.TrySkipIisCustomErrors = true;
+                context.Response.ContentType = "text/plain; charset=utf-8";
+                context.Response.Write("Access denied: Administrator privileges are required.");
+                context.Response.SuppressContent = false;
                 context.ApplicationInstance.CompleteRequest();
             }
         }

@@ -33,9 +33,9 @@ namespace GeoTest.Pages.Application.Employees
 
         private void ApplyRoleVisibility()
         {
-            bool isAdmin = AuthHelper.IsAdmin;
-            lnkAddEmployee.Visible = isAdmin;
-            thAction.Visible = isAdmin;
+            bool canManage = AuthHelper.CanManageEmployees;
+            lnkAddEmployee.Visible = canManage;
+            thAction.Visible = canManage;
         }
 
         private void LoadDepartments()
@@ -144,31 +144,38 @@ namespace GeoTest.Pages.Application.Employees
                 return;
             }
 
-            bool isAdmin = AuthHelper.IsAdmin;
+            bool canManage = AuthHelper.CanManageEmployees;
             HtmlTableCell actionCell = e.Item.FindControl("tdAction") as HtmlTableCell;
             if (actionCell != null)
             {
-                actionCell.Visible = isAdmin;
+                actionCell.Visible = canManage;
             }
 
-            if (!isAdmin)
+            if (!canManage)
             {
                 return;
             }
 
-            LinkButton deleteButton = e.Item.FindControl("btnDeleteEmployee") as LinkButton;
-            if (deleteButton != null)
+            string rowEmployeeId = Convert.ToString(DataBinder.Eval(e.Item.DataItem, "EmployeeID"));
+            AuthenticatedUser currentUser = AuthHelper.CurrentUser;
+            bool isSelf = currentUser != null &&
+                !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
+                string.Equals(rowEmployeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase);
+
+            LinkButton statusButton = e.Item.FindControl("btnChangeStatus") as LinkButton;
+            if (statusButton != null && isSelf)
             {
-                string rowEmployeeId = Convert.ToString(DataBinder.Eval(e.Item.DataItem, "EmployeeID"));
-                AuthenticatedUser currentUser = AuthHelper.CurrentUser;
-                if (currentUser != null &&
-                    !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
-                    string.Equals(rowEmployeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase))
-                {
-                    deleteButton.Enabled = false;
-                    deleteButton.CssClass = "employee-action-button employee-action-disabled";
-                    deleteButton.ToolTip = "You cannot delete your own employee record";
-                }
+                statusButton.Enabled = false;
+                statusButton.CssClass = "employee-action-button employee-action-disabled";
+                statusButton.ToolTip = "You cannot deactivate your own status";
+            }
+
+            LinkButton deleteButton = e.Item.FindControl("btnDeleteEmployee") as LinkButton;
+            if (deleteButton != null && isSelf)
+            {
+                deleteButton.Enabled = false;
+                deleteButton.CssClass = "employee-action-button employee-action-disabled";
+                deleteButton.ToolTip = "You cannot delete your own employee record";
             }
         }
 
@@ -178,7 +185,7 @@ namespace GeoTest.Pages.Application.Employees
 
             if (e.CommandName == "EditEmployee")
             {
-                if (!AuthHelper.IsAdmin)
+                if (!AuthHelper.CanManageEmployees)
                 {
                     ShowMessage("Access denied: only administrators can edit employees.", false);
                     return;
@@ -195,11 +202,11 @@ namespace GeoTest.Pages.Application.Employees
                 return;
             }
 
-            if (e.CommandName == "DeleteEmployee")
+            if (e.CommandName == "ChangeStatus")
             {
-                if (!AuthHelper.IsAdmin)
+                if (!AuthHelper.CanChangeEmployeeStatus)
                 {
-                    ShowMessage("Access denied: only administrators can delete or deactivate employees.", false);
+                    ShowMessage("Access denied: only administrators can change employee status.", false);
                     return;
                 }
 
@@ -214,7 +221,61 @@ namespace GeoTest.Pages.Application.Employees
                     !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
                     string.Equals(employeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase))
                 {
-                    ShowMessage("You cannot delete or deactivate your own currently logged-in employee record.", false);
+                    ShowMessage("You cannot change your own currently logged-in employee status.", false);
+                    return;
+                }
+
+                try
+                {
+                    Employee target = employeeRepository.GetById(employeeId);
+                    if (target == null)
+                    {
+                        ShowMessage("Employee not found.", false);
+                        LoadEmployees();
+                        return;
+                    }
+
+                    hfStatusEmployeeId.Value = target.EmployeeID;
+                    lblStatusConfirmMessage.Text = "Select the updated status for <strong>" +
+                        Server.HtmlEncode(target.FullName) + " (" + Server.HtmlEncode(target.EmployeeID) + ")</strong>:";
+
+                    ListItem currentStatusItem = ddlModalStatus.Items.FindByValue(target.Status);
+                    if (currentStatusItem != null)
+                    {
+                        ddlModalStatus.ClearSelection();
+                        currentStatusItem.Selected = true;
+                    }
+
+                    pnlDeleteConfirm.Visible = false;
+                    pnlStatusConfirm.Visible = true;
+                }
+                catch (SqlException)
+                {
+                    ShowMessage("Unable to load employee status details right now.", false);
+                }
+                return;
+            }
+
+            if (e.CommandName == "DeleteEmployee")
+            {
+                if (!AuthHelper.CanDeleteEmployees)
+                {
+                    ShowMessage("Access denied: only administrators can delete employees.", false);
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(employeeId))
+                {
+                    ShowMessage("Invalid Employee ID.", false);
+                    return;
+                }
+
+                AuthenticatedUser currentUser = AuthHelper.CurrentUser;
+                if (currentUser != null &&
+                    !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
+                    string.Equals(employeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase))
+                {
+                    ShowMessage("You cannot delete your own currently logged-in employee record.", false);
                     return;
                 }
 
@@ -229,14 +290,79 @@ namespace GeoTest.Pages.Application.Employees
                     }
 
                     hfDeleteEmployeeId.Value = target.EmployeeID;
-                    lblDeleteConfirmMessage.Text = "Are you sure you want to delete <strong>" +
+                    lblDeleteConfirmMessage.Text = "Are you sure you want to permanently delete <strong>" +
                         Server.HtmlEncode(target.FullName) + " (" + Server.HtmlEncode(target.EmployeeID) + ")</strong>?";
+                    pnlStatusConfirm.Visible = false;
                     pnlDeleteConfirm.Visible = true;
                 }
                 catch (SqlException)
                 {
                     ShowMessage("Unable to load employee details for confirmation right now.", false);
                 }
+            }
+        }
+
+        protected void btnCancelStatus_Click(object sender, EventArgs e)
+        {
+            hfStatusEmployeeId.Value = string.Empty;
+            lblStatusConfirmMessage.Text = string.Empty;
+            pnlStatusConfirm.Visible = false;
+        }
+
+        protected void btnConfirmStatus_Click(object sender, EventArgs e)
+        {
+            string employeeId = (hfStatusEmployeeId.Value ?? string.Empty).Trim();
+            string newStatus = (ddlModalStatus.SelectedValue ?? string.Empty).Trim();
+            hfStatusEmployeeId.Value = string.Empty;
+            lblStatusConfirmMessage.Text = string.Empty;
+            pnlStatusConfirm.Visible = false;
+
+            if (!AuthHelper.CanChangeEmployeeStatus)
+            {
+                ShowMessage("Access denied: only administrators can change employee status.", false);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(employeeId))
+            {
+                ShowMessage("Invalid Employee ID.", false);
+                return;
+            }
+
+            if (newStatus != "Active" && newStatus != "Inactive" && newStatus != "On Leave")
+            {
+                ShowMessage("Invalid employee status selected.", false);
+                return;
+            }
+
+            AuthenticatedUser currentUser = AuthHelper.CurrentUser;
+            if (currentUser != null &&
+                !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
+                string.Equals(employeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase))
+            {
+                ShowMessage("You cannot change your own currently logged-in employee status.", false);
+                return;
+            }
+
+            try
+            {
+                Employee target = employeeRepository.GetById(employeeId);
+                if (target == null || !employeeRepository.ChangeStatus(employeeId, newStatus))
+                {
+                    ShowMessage("Employee record not found.", false);
+                }
+                else
+                {
+                    string displayLabel = target.FullName + " (" + target.EmployeeID + ")";
+                    ShowMessage("Status for " + displayLabel + " updated to " + newStatus + ".", true);
+                }
+
+                LoadEmployees();
+            }
+            catch (SqlException ex)
+            {
+                System.Diagnostics.Trace.TraceError("Change employee status error: {0}", ex.Message);
+                ShowMessage("Unable to update employee status right now.", false);
             }
         }
 
@@ -254,9 +380,9 @@ namespace GeoTest.Pages.Application.Employees
             lblDeleteConfirmMessage.Text = string.Empty;
             pnlDeleteConfirm.Visible = false;
 
-            if (!AuthHelper.IsAdmin)
+            if (!AuthHelper.CanDeleteEmployees)
             {
-                ShowMessage("Access denied: only administrators can delete or deactivate employees.", false);
+                ShowMessage("Access denied: only administrators can permanently delete employees.", false);
                 return;
             }
 
@@ -271,7 +397,7 @@ namespace GeoTest.Pages.Application.Employees
                 !string.IsNullOrWhiteSpace(currentUser.EmployeeId) &&
                 string.Equals(employeeId, currentUser.EmployeeId, StringComparison.OrdinalIgnoreCase))
             {
-                ShowMessage("You cannot delete or deactivate your own currently logged-in employee record.", false);
+                ShowMessage("You cannot delete your own currently logged-in employee record.", false);
                 return;
             }
 
@@ -282,19 +408,16 @@ namespace GeoTest.Pages.Application.Employees
                     ? employeeId
                     : target.FullName + " (" + target.EmployeeID + ")";
 
-                EmployeeDeleteOutcome outcome = employeeRepository.DeleteOrDeactivate(employeeId);
+                string blockedReason;
+                EmployeeDeleteOutcome outcome = employeeRepository.DeletePermanent(employeeId, out blockedReason);
                 switch (outcome)
                 {
                     case EmployeeDeleteOutcome.Deleted:
                         ShowMessage("Employee " + displayLabel + " was permanently deleted.", true);
                         break;
 
-                    case EmployeeDeleteOutcome.Deactivated:
-                        ShowMessage("Employee " + displayLabel + " has linked user or history records, so their profile and login account were safely deactivated.", true);
-                        break;
-
-                    case EmployeeDeleteOutcome.AlreadyInactive:
-                        ShowMessage("Employee " + displayLabel + " has linked records and is already inactive.", false);
+                    case EmployeeDeleteOutcome.BlockedByDependencies:
+                        ShowMessage("Cannot permanently delete employee " + displayLabel + " because linked records depend on them (" + blockedReason + "). Use Change Status to deactivate instead.", false);
                         break;
 
                     default:

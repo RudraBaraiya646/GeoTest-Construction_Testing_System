@@ -4,7 +4,7 @@
     <%@ MasterType VirtualPath="~/Site.Master" %>
 
         <asp:Content ID="HeadContent" ContentPlaceHolderID="HeadContent" runat="server">
-            <link href="<%= ResolveUrl("~/Content/GeoTest/employees.css?v=202611303") %>"
+            <link href="<%= ResolveUrl("~/Content/GeoTest/employees.css?v=202611304") %>"
             rel="stylesheet"
             type="text/css" />
         </asp:Content>
@@ -23,8 +23,7 @@
                 <!-- ADD EMPLOYEE -->
                 <div class="employees-top-row">
                     <asp:HyperLink ID="lnkAddEmployee" runat="server"
-                        NavigateUrl="~/Pages/Application/Employees/AddEmployee.aspx"
-                        CssClass="add-employee-button">
+                        NavigateUrl="~/Pages/Application/Employees/AddEmployee.aspx" CssClass="add-employee-button">
                         <i class="bi bi-plus"></i>
                         Add Employees
                     </asp:HyperLink>
@@ -134,8 +133,7 @@
 
                         <tbody>
 
-                            <asp:Repeater ID="rptEmployees" runat="server"
-                                OnItemCommand="rptEmployees_ItemCommand"
+                            <asp:Repeater ID="rptEmployees" runat="server" OnItemCommand="rptEmployees_ItemCommand"
                                 OnItemDataBound="rptEmployees_ItemDataBound">
 
                                 <ItemTemplate>
@@ -186,10 +184,19 @@
                                                     <i class="bi bi-pencil"></i>
                                                 </asp:LinkButton>
 
-                                                <asp:LinkButton ID="btnDeleteEmployee" runat="server"
-                                                    CssClass="employee-action-button employee-action-delete" CommandName="DeleteEmployee"
+                                                <asp:LinkButton ID="btnChangeStatus" runat="server"
+                                                    CssClass="employee-action-button employee-action-status" CommandName="ChangeStatus"
                                                     CommandArgument='<%# Eval("EmployeeID") %>' CausesValidation="false"
-                                                    ToolTip="Delete Employee">
+                                                    ToolTip="Change Employee Status">
+
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </asp:LinkButton>
+
+                                                <asp:LinkButton ID="btnDeleteEmployee" runat="server"
+                                                    CssClass="employee-action-button employee-action-delete"
+                                                    CommandName="DeleteEmployee"
+                                                    CommandArgument='<%# Eval("EmployeeID") %>' CausesValidation="false"
+                                                    ToolTip="Delete Employee Permanently">
 
                                                     <i class="bi bi-trash"></i>
                                                 </asp:LinkButton>
@@ -213,16 +220,61 @@
                         </div>
                     </asp:Panel>
 
+                    <!-- CHANGE STATUS MODAL -->
+                    <asp:Panel ID="pnlStatusConfirm" runat="server" Visible="false" CssClass="confirm-modal-backdrop">
+                        <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmStatusHeading">
+                            <div class="confirm-modal-header">
+                                <div class="confirm-modal-icon confirm-modal-icon-blue">
+                                    <i class="bi bi-person-gear"></i>
+                                </div>
+                                <div>
+                                    <h3 id="confirmStatusHeading">Change Employee Status</h3>
+                                    <p class="confirm-modal-subtitle">Activate, deactivate, or update availability status.</p>
+                                </div>
+                            </div>
+
+                            <asp:HiddenField ID="hfStatusEmployeeId" runat="server" />
+
+                            <p class="confirm-modal-body">
+                                <asp:Label ID="lblStatusConfirmMessage" runat="server" />
+                            </p>
+
+                            <div class="status-modal-field">
+                                <label for="ddlModalStatus">New Status</label>
+                                <asp:DropDownList ID="ddlModalStatus" runat="server" CssClass="employee-filter status-modal-select">
+                                    <asp:ListItem Text="Active" Value="Active" />
+                                    <asp:ListItem Text="Inactive" Value="Inactive" />
+                                    <asp:ListItem Text="On Leave" Value="On Leave" />
+                                </asp:DropDownList>
+                            </div>
+
+                            <p class="confirm-modal-note">
+                                Setting an employee to Inactive also disables their login account until reactivated.
+                            </p>
+
+                            <div class="confirm-modal-actions">
+                                <asp:Button ID="btnCancelStatus" runat="server" Text="Cancel"
+                                    CssClass="confirm-btn-cancel" CausesValidation="false"
+                                    OnClick="btnCancelStatus_Click" />
+
+                                <asp:Button ID="btnConfirmStatus" runat="server" Text="Update Status"
+                                    CssClass="confirm-btn-primary" CausesValidation="false"
+                                    OnClick="btnConfirmStatus_Click" />
+                            </div>
+                        </div>
+                    </asp:Panel>
+
                     <!-- DELETE CONFIRMATION MODAL -->
                     <asp:Panel ID="pnlDeleteConfirm" runat="server" Visible="false" CssClass="confirm-modal-backdrop">
-                        <div class="confirm-modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteHeading">
+                        <div class="confirm-modal-card" role="dialog" aria-modal="true"
+                            aria-labelledby="confirmDeleteHeading">
                             <div class="confirm-modal-header">
                                 <div class="confirm-modal-icon">
                                     <i class="bi bi-exclamation-triangle-fill"></i>
                                 </div>
                                 <div>
-                                    <h3 id="confirmDeleteHeading">Confirm Employee Deletion</h3>
-                                    <p class="confirm-modal-subtitle">This action requires your confirmation.</p>
+                                    <h3 id="confirmDeleteHeading">Confirm Permanent Deletion</h3>
+                                    <p class="confirm-modal-subtitle">This permanently removes the employee record.</p>
                                 </div>
                             </div>
 
@@ -233,7 +285,7 @@
                             </p>
 
                             <p class="confirm-modal-note">
-                                Note: If the employee has linked user accounts or inventory transaction history, they will be safely deactivated (and their login disabled) instead of deleting historical records.
+                                Warning: Permanent deletion cannot be undone. If the employee has linked user accounts, inventory transactions, or reports, deletion will be blocked to protect database integrity.
                             </p>
 
                             <div class="confirm-modal-actions">
@@ -241,7 +293,7 @@
                                     CssClass="confirm-btn-cancel" CausesValidation="false"
                                     OnClick="btnCancelDelete_Click" />
 
-                                <asp:Button ID="btnConfirmDelete" runat="server" Text="Confirm Delete"
+                                <asp:Button ID="btnConfirmDelete" runat="server" Text="Delete Permanently"
                                     CssClass="confirm-btn-danger" CausesValidation="false"
                                     OnClick="btnConfirmDelete_Click" />
                             </div>

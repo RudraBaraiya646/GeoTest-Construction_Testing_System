@@ -45,7 +45,7 @@ namespace GeoTest.Pages.Authentication
             {
                 using (SqlConnection connection = Db.GetConnection())
                 using (SqlCommand command = new SqlCommand(
-                    "UPDATE dbo.User_Accounts SET PasswordHash = @PasswordHash WHERE UserID = @UserID AND isActive = 1;",
+                    "UPDATE U SET U.PasswordHash = @PasswordHash FROM dbo.User_Accounts U LEFT JOIN dbo.Employees E ON E.EmployeeID = U.EmployeeID WHERE U.UserID = @UserID AND U.isActive = 1 AND (E.EmployeeID IS NULL OR UPPER(LTRIM(RTRIM(E.Status))) <> 'INACTIVE');",
                     connection))
                 {
                     command.Parameters.Add("@PasswordHash", SqlDbType.VarChar, 200).Value = AuthHelper.HashPassword(newPassword);

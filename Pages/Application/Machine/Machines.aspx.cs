@@ -1,6 +1,7 @@
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using GeoTest.Helpers;
@@ -13,6 +14,8 @@ namespace GeoTest.Pages.Application.Machine
         {
             SiteMaster master = (SiteMaster)this.Master;
             master.ActiveNavigation = "Machines";
+
+            pnlMachineMessage.Visible = false;
 
             if (!IsPostBack)
             {
@@ -167,6 +170,124 @@ namespace GeoTest.Pages.Application.Machine
 
             rptMachines.DataSource = table;
             rptMachines.DataBind();
+        }
+
+        protected void rptMachines_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            LinkButton deleteButton = e.Item.FindControl("btnDeleteMachine") as LinkButton;
+            if (deleteButton != null)
+            {
+                deleteButton.Visible = AuthHelper.CanDeleteMachines;
+            }
+        }
+
+        protected void rptMachines_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "DeleteMachine")
+            {
+                return;
+            }
+
+            if (!AuthHelper.CanDeleteMachines)
+            {
+                ShowMessage("Access denied: only administrators can permanently delete machines.", false);
+                return;
+            }
+
+            int machineId;
+            if (!int.TryParse(Convert.ToString(e.CommandArgument), out machineId) || machineId <= 0)
+            {
+                ShowMessage("Invalid machine ID.", false);
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection connection = Db.GetConnection())
+                using (SqlCommand command = new SqlCommand(
+                    "SELECT TOP 1 MachineName, MachineCode FROM dbo.Machines WHERE MachineID = @MachineID;",
+                    connection))
+                {
+                    command.Parameters.Add("@MachineID", SqlDbType.Int).Value = machineId;
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (!reader.Read())
+                        {
+                            ShowMessage("Machine record not found.", false);
+                            LoadMachineCounts();
+                            LoadMachines();
+                            return;
+                        }
+
+                        hfDeleteMachineId.Value = machineId.ToString();
+                        lblDeleteMachineConfirmMessage.Text = "Are you sure you want to permanently delete <strong>" +
+                            Server.HtmlEncode(Convert.ToString(reader["MachineName"])) + " (" +
+                            Server.HtmlEncode(Convert.ToString(reader["MachineCode"])) + ")</strong>?";
+                        pnlDeleteMachineConfirm.Visible = true;
+                    }
+                }
+            }
+            catch (SqlException)
+            {
+                ShowMessage("Unable to load machine details for confirmation right now.", false);
+            }
+        }
+
+        protected void btnCancelDeleteMachine_Click(object sender, EventArgs e)
+        {
+            hfDeleteMachineId.Value = string.Empty;
+            lblDeleteMachineConfirmMessage.Text = string.Empty;
+            pnlDeleteMachineConfirm.Visible = false;
+        }
+
+        protected void btnConfirmDeleteMachine_Click(object sender, EventArgs e)
+        {
+            string rawId = (hfDeleteMachineId.Value ?? string.Empty).Trim();
+            hfDeleteMachineId.Value = string.Empty;
+            lblDeleteMachineConfirmMessage.Text = string.Empty;
+            pnlDeleteMachineConfirm.Visible = false;
+
+            if (!AuthHelper.CanDeleteMachines)
+            {
+                ShowMessage("Access denied: only administrators can permanently delete machines.", false);
+                return;
+            }
+
+            int machineId;
+            if (!int.TryParse(rawId, out machineId) || machineId <= 0)
+            {
+                ShowMessage("Invalid machine ID.", false);
+                return;
+            }
+
+            try
+            {
+                PermanentDeleteResult result = ModuleDeleteHelper.DeleteMachinePermanent(machineId);
+                ShowMessage(result.Message, result.Status == PermanentDeleteStatus.Deleted);
+                LoadMachineCounts();
+                LoadMachines();
+            }
+            catch (SqlException ex)
+            {
+                System.Diagnostics.Trace.TraceError("Delete machine error: {0}", ex.Message);
+                ShowMessage("Unable to delete machine right now.", false);
+            }
+        }
+
+        private void ShowMessage(string message, bool isSuccess)
+        {
+            pnlMachineMessage.CssClass = isSuccess
+                ? "machine-message-banner machine-message-success"
+                : "machine-message-banner machine-message-error";
+            pnlMachineMessage.Visible = true;
+            lblMachineMessage.ForeColor = isSuccess ? Color.FromArgb(6, 95, 70) : Color.FromArgb(153, 27, 27);
+            lblMachineMessage.Text = Server.HtmlEncode(message);
         }
     }
 }
